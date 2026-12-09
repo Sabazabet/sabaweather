@@ -16,13 +16,15 @@
 <meta property="og:site_name" content="SabaWeather">
 <meta property="og:title" content="SabaWeather | هواشناسی صبا">
 <meta property="og:description" content="پیش‌بینی دقیق چندمدلی از ساحل خزر تا قله سماموس و سراسر ایران — اجماع ۹ مدل جهانی، رصد زنده فرودگاه، کیفیت هوا و نجوم">
-<meta property="og:image" content="./og-cover.png">
+<link rel="canonical" href="https://sabazabet.github.io/sabaweather/">
+<meta property="og:url" content="https://sabazabet.github.io/sabaweather/">
+<meta property="og:image" content="https://sabazabet.github.io/sabaweather/og-cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SabaWeather | هواشناسی صبا">
 <meta name="twitter:description" content="پیش‌بینی دقیق چندمدلی هواشناسی با اجماع ۹ مدل جهانی، رصد زنده و کیفیت هوا">
-<meta name="twitter:image" content="./og-cover.png">
+<meta name="twitter:image" content="https://sabazabet.github.io/sabaweather/og-cover.png">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -1200,6 +1202,19 @@ body.desk .loc-opt:hover,body.desk .set-row:hover{background:rgba(255,255,255,.0
   body.desk .days-panel .ds-grid{grid-template-columns:repeat(2,1fr)}
 }
 
+
+/* ── v4.7.2: اصلاح جهت نمایش دما، نماد درجه (°C / °F / °) در سمت راست و علامت منفی در سمت چپ ── */
+.hero .big{direction:ltr;unicode-bidi:isolate}
+.metar-temp{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:flex-start;gap:2px}
+.metar-temp .u{margin-top:3px}
+.hero .feels b,.hi-lo .v,.hcell .tv,.dayrow .tv .mn,.dayrow .tv .mx,
+.hrs-tbl .tc,.loc-opt .t,.dsc .v b,.dsc .v .lo,.dp-head .dp-rng b,.dp-head .dp-rng .lo{
+  direction:ltr;unicode-bidi:isolate;
+}
+body.desk .dp-head .dp-rng{display:flex;align-items:baseline;gap:6px}
+body.desk .dp-head .dp-rng .sep{font-size:17px;color:var(--mut2);font-weight:700}
+body.desk .dp-head .dp-rng .lo{font-size:19px;color:#9eb5d4;font-weight:700}
+
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1282,7 +1297,7 @@ body.desk .loc-opt:hover,body.desk .set-row:hover{background:rgba(255,255,255,.0
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/* L13-fix v2.2: مرجع واحد نسخه/مکان/مدل‌ها */
-const APP_INFO = {version: '4.7.1', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
+const APP_INFO = {version: '4.7.2', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
 </script>
 <script>const OFFICIAL_ALERTS = {
   "checked_at": "2026-11-28 ۱۶:۱۶ UTC (شنبه ۷ آذر ۱۴۰۵)",
@@ -1638,8 +1653,11 @@ function fa(x, nd=0){
     s = pyStrF(x, nd).replace(/0+$/,'');
     if (s.endsWith('.')) s = s.slice(0, -1);
   } else s = String(Math.trunc(pyRound(x)));
-  if (s === '' || s === '-') s = '0';
-  return s.replace(/[0-9]/g, d => FAD[+d]).replace('.','٫');
+  if (s === '' || s === '-' || s === '-0') s = '0';
+  const neg = s.startsWith('-');
+  if (neg) s = s.slice(1);
+  const out = s.replace(/[0-9]/g, d => FAD[+d]).replace('.','٫');
+  return neg ? '\u200e−' + out : out;
 }
 function fa2(n){ return ('۰' + fa(+n)).slice(-2); }
 function faT(s){ return String(s === null || s === undefined ? '' : s).replace(/[0-9]/g, d => FAD[+d]); }
@@ -3020,7 +3038,7 @@ function lvl(score){
 }
 function deltaTxt(d){
   if (d === null || d === undefined || Math.abs(d) < 1) return 'مشابه امروز';
-  return (d > 0 ? 'فردا بهتر' : 'فردا بدتر') + ' (' + (d > 0 ? '+' : '−') + fa(Math.abs(d)) + ')';
+  return (d > 0 ? 'فردا بهتر' : 'فردا بدتر') + ' (\u200e' + (d > 0 ? '+' : '−') + fa(Math.abs(d)) + ')';
 }
 function weatherBits(c){
   const b = [];
@@ -3614,7 +3632,7 @@ const IC = {
   scope: '<circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
   gear: '<path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l2-1.5-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.6a7.7 7.7 0 0 0-2.6 1.5l-2.4-1-2 3.4 2 1.5a7.7 7.7 0 0 0 0 3l-2 1.5 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.6h4l.4-2.6a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   clock: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5.2l3.4 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
-  units: '<text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">°F</text>',
+  units: '<text x="12" y="16.5" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" direction="ltr">°F</text>',
   wave: '<g fill="none" stroke="url(#gdrop)" stroke-width="1.8" stroke-linecap="round">'
     + '<path class="sunrays" d="M3 9c1.4-1.4 2.6-1.4 4 0s2.6 1.4 4 0 2.6-1.4 4 0 2.6 1.4 4 0"/>'
     + '<path class="sunrays" d="M5 14.5c1.1-1.1 2-1.1 3.1 0s2 1.1 3.1 0 2-1.1 3.1 0 2 1.1 3.1 0"/>'
@@ -3774,13 +3792,20 @@ function apparentT(T, rh, ws){
 /* v3.1.3: متن هشدارها در خط لولهٔ داده ساخته می‌شود (آن کد دست‌نخورده است)؛ هنگام نمایش فقط
    «کیلومتر بر ساعت» به «متر بر ثانیه» برگردانده می‌شود تا همهٔ واحدهای باد یکی باشند و
    عبارت «میانهٔ مدل‌ها» مثل بقیهٔ متن‌ها «اجماع مدل‌ها» نوشته می‌شود */
+function fixBidiHtml(html){
+  return String(html == null ? '' : html).replace(/(<[^>]+>)|([^<]+)/g, (m, tag, txt) => {
+    if (tag) return tag;
+    return txt.replace(/(^|[\s(«:،·])(?:\u200e)?([−\-+])([۰-۹0-9])/g,
+      (x, pre, sgn, dig) => pre + '\u200e' + (sgn === '-' ? '−' : sgn) + dig);
+  });
+}
 function alertShown(s){
-  return String(s == null ? '' : s)
+  return fixBidiHtml(String(s == null ? '' : s)
     .replace(/(\d+(?:\.\d+)?)\s*کیلومتر بر ساعت/g, (m, n) => fa(+n / 3.6, 1) + ' متر بر ثانیه')
     .replace(/میانهٔ مدل‌ها/g, 'اجماع مدل‌ها')
-    /* v3.1.4: بقیهٔ عددهای متن («16.4 میلی‌متر»، «14 آذر»، «-14.9°») هم با ارقام فارسی نشان داده می‌شوند */
-    .replace(/-(?=\d)/g, '−')
-    .replace(/(\d+)(?:\.(\d+))?/g, (m, a, b) => fa(+(a + (b ? '.' + b : '')), b ? b.length : 0));
+    /* v3.1.4 + v4.7.2: عددهای منفی با \u200e− تا علامت منفی همیشه سمت چپ عدد باشد */
+    .replace(/-(?=\d)/g, '\u200e−')
+    .replace(/(\d+)(?:\.(\d+))?/g, (m, a, b) => fa(+(a + (b ? '.' + b : '')), b ? b.length : 0)));
 }
 /* v3.1.3: خط لولهٔ داده متن‌های آماده (خلاصهٔ امروز، کارت‌های سلامت، سطر روزها) را هنگام آپدیت می‌سازد و
    آن‌ها در حافظه ذخیره می‌شوند. دادهٔ ذخیره‌شدهٔ نسخهٔ قبلی هنوز «… km/h» دارد؛ بعد از ارتقا یک بار به
@@ -3817,11 +3842,14 @@ function dataStale(Lc){ return !!(Lc && Lc.days && Lc.days[0] && !isToday(Lc.day
    به تاریخ واقعی همان روز برمی‌گردند؛ خودِ خط لولهٔ داده دست نمی‌خورد */
 function relTxt(s, Lc){
   if (s == null) return '';
-  if (!dataStale(Lc)) return String(s);
-  const d0 = faT(Lc.days[0].jalali.text);
-  const d1 = Lc.days[1] ? faT(Lc.days[1].jalali.text) : 'روز بعد';
-  const h0 = Lc.hours && Lc.hours[0] && Lc.hours[0].dt ? 'ساعت ' + faT(Lc.hours[0].dt) + ' روزِ ' + d0 + '، ' : 'در آخرین داده، ';
-  return String(s).replace(/الان/g, h0).replace(/امروز/g, d0).replace(/فردا/g, d1);
+  let out = String(s);
+  if (dataStale(Lc)){
+    const d0 = faT(Lc.days[0].jalali.text);
+    const d1 = Lc.days[1] ? faT(Lc.days[1].jalali.text) : 'روز بعد';
+    const h0 = Lc.hours && Lc.hours[0] && Lc.hours[0].dt ? 'ساعت ' + faT(Lc.hours[0].dt) + ' روزِ ' + d0 + '، ' : 'در آخرین داده، ';
+    out = out.replace(/الان/g, h0).replace(/امروز/g, d0).replace(/فردا/g, d1);
+  }
+  return fixBidiHtml(out);
 }
 /* خواندن امن حافظه: وقتی مرورگر دسترسی به localStorage را بسته است برنامه نباید متوقف شود */
 function lsGet(k){ try { return localStorage.getItem(k); } catch (e){ return null; } }
@@ -3859,12 +3887,12 @@ function renderHome(){
   h += '<div class="home-top"><div class="home-hero-col"><div class="hero">'
     + '<div class="wic-wrap glow-' + glowCls + '"><div class="wic">' + wic(heroIc, night) + '</div></div>'
     + '<div class="cond">' + (SKY_FA[h0.sc] || '—') + '</div>'
-    + '<div class="big"><span class="n">' + dispT(h0.tm) + '</span><span class="u">' + tUnit() + '</span></div>'
+    + '<div class="big" dir="ltr"><span class="n">' + dispT(h0.tm) + '</span><span class="u">' + tUnit() + '</span></div>'
     + '<div class="feels"><span class="fk">' + svgIc('thermo') + 'احساس واقعی دما</span><b>' + dispT(feels) + '°</b>'
     + (cur.asof ? '<span class="fs">' + (dataStale(Lc) ? faT(Lc.days[0].jalali.text) + '، ساعت ' : 'ساعت ') + faT(cur.asof) + '</span>' : '') + '</div>'
     + '<div class="src" style="font-size:10.5px;color:var(--mut);margin-top:2px">'
     + (Lc.metar && Lc.metar.nudge && Lc.metar.nudge.applied
-      ? ('اجماع ۹ مدل + اصلاح زنده از ' + esc(Lc.metar.name) + ' (' + (Lc.metar.nudge.delta > 0 ? '+' : '−') + fa(Math.abs(Lc.metar.nudge.delta), 1) + '° برای ۳ ساعت آینده)')
+      ? ('اجماع ۹ مدل + اصلاح زنده از ' + esc(Lc.metar.name) + ' (\u200e' + (Lc.metar.nudge.delta > 0 ? '+' : '−') + fa(Math.abs(Lc.metar.nudge.delta), 1) + '° برای ۳ ساعت آینده)')
       : (Lc.metar && Lc.metar.nudge && !Lc.metar.nudge.applied
         ? 'اجماع ۹ مدل جهانی · هم‌راستا با دماسنج ' + esc(Lc.metar.name)
         : 'برآورد اجماع ۹ مدل جهانی (کالیبره ۴۵ ایستگاه)'))
@@ -3884,12 +3912,12 @@ function renderHome(){
       if (mt.w != null) chips.push('باد ' + fmtWind(mt.w) + (mt.dir_name ? ' ' + mt.dir_name : '') + (mt.g != null ? ' (تندباد ' + fmtWind(mt.g) + ')' : ''));
       if (mt.pr != null) chips.push('فشار ' + fa(mt.pr) + ' hPa');
       if (mt.vis != null) chips.push('دید ' + (mt.vis >= 10000 ? '≥۱۰ km' : (mt.vis >= 1000 ? fa(mt.vis / 1000, 1) + ' km' : fa(mt.vis) + ' m')));
-      if (mt.nudge && mt.nudge.applied) chips.push('تصحیح ۳ ساعته: ' + (mt.nudge.delta > 0 ? '+' : '−') + fa(Math.abs(mt.nudge.delta), 1) + '°');
+      if (mt.nudge && mt.nudge.applied) chips.push('تصحیح ۳ ساعته: \u200e' + (mt.nudge.delta > 0 ? '+' : '−') + fa(Math.abs(mt.nudge.delta), 1) + '°');
       h += '<div class="metar-card" onclick="this.classList.toggle(\'open\')" title="برای دیدن کد خام METAR لمس کنید">'
         + '<div class="metar-top"><span class="metar-dot"></span><span>رصد زنده دماسنج ' + esc(mt.name) + ' (' + esc(mt.icao) + ')</span>'
         + '<span class="tm">ساعت ' + faT(mt.asof) + '</span></div>'
         + '<div class="metar-main">'
-        + '<div class="metar-temp">' + dispT(mt.temp) + '<span class="u">' + tUnit() + '</span></div>'
+        + '<div class="metar-temp" dir="ltr">' + dispT(mt.temp) + '<span class="u">' + tUnit() + '</span></div>'
         + '<div class="metar-mid"><div class="metar-cond">' + esc(mt.cond) + '</div>'
         + '<div class="metar-sub">' + ageTxt + (mt.dist_km >= 1.5 ? ' · فاصله ' + fa(mt.dist_km, 1) + ' کیلومتر' : ' · ایستگاه همین شهر') + ' · کد خام ▾</div></div>'
         + '</div>'
@@ -4131,7 +4159,7 @@ function dayPanelHtml(Lc, i){
       + '<div class="dp-ic">' + wic(dayIconRich(d)) + '</div>'
       + '<div><div class="dp-t">' + (isToday(d) ? 'امروز — ' : '') + d.weekday + ' ' + faT(d.jalali.text) + '</div>'
         + '<div class="dp-s">' + d.sky.cons_text + ' · ' + (pPct >= 5 ? ('شانس بارش ' + fa(pPct) + '٪') : 'عمدتاً خشک') + '</div></div>'
-      + '<div class="dp-rng"><b>' + dispT(d.temp.tmax_med) + '°</b> <span>/ ' + dispT(d.temp.tmin_med) + '°</span></div>'
+      + '<div class="dp-rng"><b>' + dispT(d.temp.tmax_med) + '°</b><span class="sep">/</span><span class="lo">' + dispT(d.temp.tmin_med) + '°</span></div>'
     + '</div>'
     + dayDetail(Lc, i, true)
     + '</div>';
@@ -4267,7 +4295,7 @@ function dayDetail(Lc, i, force){
     metas.push('<span>❄ خط برف: <b>' + flTxt + '</b></span>');
   }
   if (d.outliers && d.outliers.length){
-    metas.push('<span>پرت: ' + d.outliers.map(o => '<b>' + o.model + '</b> (' + (o.diff > 0 ? '+' : '−') + fa(Math.abs(o.diff), 1) + '°)').join('، ') + '</span>');
+    metas.push('<span>پرت: ' + d.outliers.map(o => '<b>' + o.model + '</b> (\u200e' + (o.diff > 0 ? '+' : '−') + fa(Math.abs(o.diff), 1) + '°)').join('، ') + '</span>');
   }
 
   let h = '<div class="dday open">';
@@ -5005,7 +5033,7 @@ function dispT(v){
   const x = SET.unit === 'f' ? v * 9 / 5 + 32 : v;
   return SET.intTemp ? fa(pyRound(x)) : fa(x, 1);
 }
-function tUnit(){ return SET.unit === 'f' ? '°F' : '°C'; }
+function tUnit(){ return SET.unit === 'f' ? '\u200e°F' : '\u200e°C'; }
 
 /* پس‌زمینه زنده مبتنی بر لوکیشن انتخابی (مختصات، ارتفاع و ساعت نجومی دقیق + آب‌وهوای لحظه‌ای همان لوکیشن) */
 function applySky(){
@@ -5112,7 +5140,7 @@ function renderDetails(){
     + st(dispT(Lc.days[hl.warmest_day].temp.tmax_med) + '°', 'گرم‌ترین روز: ' + dname(hl.warmest_day))
     + st(fa(Lc.days[hl.windiest_day].wind.gust_max || Lc.days[hl.windiest_day].wind.speed_max, 1) + ' <span style="font-size:10px">m/s</span>', 'بیشینه تندباد: ' + dname(hl.windiest_day))
     + '</div><div class="note">روند دما: '
-    + (Math.abs(trend) < 0.15 ? 'تقریباً ثابت' : (trend > 0 ? 'گرم‌تر شدن <b>+' + fa(trend * 9, 0) + '°</b> در ۹ روز' : 'سردتر شدن <b>−' + fa(Math.abs(trend) * 9, 0) + '°</b> در ۹ روز'))
+    + (Math.abs(trend) < 0.15 ? 'تقریباً ثابت' : (trend > 0 ? 'گرم‌تر شدن <b dir="ltr">+' + fa(trend * 9, 0) + '°</b> در ۹ روز' : 'سردتر شدن <b dir="ltr">−' + fa(Math.abs(trend) * 9, 0) + '°</b> در ۹ روز'))
     + ' · کمترین اطمینان: <b>' + dname(hl.least_confident_day) + '</b>'
     + (hl.high_spread_days.length ? ' · بیشترین اختلاف مدل‌ها: <b>' + hl.high_spread_days.map(dname).join('، ') + '</b>' : '')
     + '</div></div></div></div>';
@@ -7150,12 +7178,12 @@ function renderSettings(){
           'نمایش اعداد گردشده در نمای اصلی — مثلاً ۱۵ به‌جای ۱۴٫۶')
     + '<div class="set-row" onclick="setUnit(\'c\')">'
     + '<div class="ic">' + svgIc('thermo') + '</div>'
-    + '<div class="tx"><div class="t">واحد دما: سلسیوس °C</div>'
+    + '<div class="tx"><div class="t">واحد دما: سلسیوس <span dir="ltr">°C</span></div>'
     + '<div class="s">واحد نمایش دما در نمای اصلی</div></div>'
     + (SET.unit === 'c' ? '<div class="sw on"></div>' : '<div class="sw"></div>') + '</div>'
     + '<div class="set-row" onclick="setUnit(\'f\')">'
     + '<div class="ic">' + svgIc('units') + '</div>'
-    + '<div class="tx"><div class="t">واحد دما: فارنهایت °F</div>'
+    + '<div class="tx"><div class="t">واحد دما: فارنهایت <span dir="ltr">°F</span></div>'
     + '<div class="s">تبدیل خودکار دمای نمای اصلی</div></div>'
     + (SET.unit === 'f' ? '<div class="sw on"></div>' : '<div class="sw"></div>') + '</div>'
     + row('bgAnim', 'spark', 'پس‌زمینه زنده',
@@ -7190,9 +7218,9 @@ function renderSettings(){
     + '<button class="set-action" onclick="(function(){var i=document.createElement(\'input\');i.type=\'file\';i.accept=\'.json\';i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){importPlaces(r.result)};r.readAsText(f)};i.click()})()">ورودی مکان‌ها</button></div>'
     + LICENSES_HTML
     + '<div class="src">داده‌ها: Open-Meteo (CC BY 4.0 — open-meteo.com) با اجماع ۹ مدل جهانی (ECMWF، AIFS، ICON، UKMO، ARPEGE، GFS، GEM، JMA-GSM و GRAPES)؛ موج خزر از سرویس دریایی Open-Meteo · کیفیت هوا: CAMS اروپا · نجوم: NOAA / Meeus · نقشه و جست‌وجو: © OpenStreetMap contributors (ODbL) · تصویر ماهواره‌ای: © Esri, Maxar, Earthstar Geographics · فونت: Vazirmatn (SIL OFL 1.1) · آیکن‌ها: Meteocons (MIT)<br>این اپ مستقل است و هیچ سرور واسطی ندارد؛ همه محاسبات روی خود گوشی انجام می‌شود.</div>'
-    + '<div class="src" style="margin-top:6px">پیش‌بینی‌ها تقریبی‌اند و برای تصمیم‌های ایمنی (کوهنوردی، دریانوردی) جایگزین هشدار رسمی سازمان هواشناسی نیستند. وضوح شبکهٔ مدل‌ها ۹ تا ۲۵ کیلومتر است؛ برای نقاط کوهستانی ±۳ درجه و ±۵۰٪ بارش عادی است.</div>'
+    + '<div class="src" style="margin-top:6px">پیش‌بینی‌ها تقریبی‌اند و برای تصمیم‌های ایمنی (کوهنوردی، دریانوردی) جایگزین هشدار رسمی سازمان هواشناسی نیستند. وضوح شبکهٔ مدل‌ها ۹ تا ۲۵ کیلومتر است؛ برای نقاط کوهستانی <span dir="ltr">±۳</span> درجه و <span dir="ltr">±۵۰٪</span> بارش عادی است.</div>'
     /* S2/S3-fix v2.2: شفافیت عدم‌قطعیت روزهای دور + نبود Nowcast */
-    + '<div class="src" style="margin-top:4px">از روز ۶ به بعد پیش‌بینی عمدتاً اقلیمی است (نوار «اطمینان پایین» را ببینید). بارش «دقیقه‌به‌دقیقه» ارائه نمی‌شود؛ فقط شانس ساعتی با عدم‌قطعیت — رادار عمومی پایدار برای شمال ایران در دسترس نیست. نسخه ۴.۶ با آرشیو یک‌ساله ۴۵ ایستگاه رسمی هواشناسی گیلان و مازندران (به‌همراه رصد زنده و تصحیح کوتاه‌مدت ۳ ساعته از دماسنج فرودگاه‌ها در شبکه METAR/VATSIM) (۱۵٬۵۱۷ رصد دما، ۳۲ سامانه بارشی در ۵۵۵ رصد و ۲۹۵ گزارش تندباد طی آذر ۱۴۰۴ تا آذر ۱۴۰۵) و درون‌یابی پیوسته مکانی–ارتفاعی کالیبره شده است (دقت ±۲°C در کل شمال: ۸۳٪ بیشینه و ۸۲٪ کمینه دما)؛ با این حال پیش‌بینی‌ها جایگزین هشدار رسمی سازمان هواشناسی نیستند.</div>'
+    + '<div class="src" style="margin-top:4px">از روز ۶ به بعد پیش‌بینی عمدتاً اقلیمی است (نوار «اطمینان پایین» را ببینید). بارش «دقیقه‌به‌دقیقه» ارائه نمی‌شود؛ فقط شانس ساعتی با عدم‌قطعیت — رادار عمومی پایدار برای شمال ایران در دسترس نیست. نسخه ۴.۶ با آرشیو یک‌ساله ۴۵ ایستگاه رسمی هواشناسی گیلان و مازندران (به‌همراه رصد زنده و تصحیح کوتاه‌مدت ۳ ساعته از دماسنج فرودگاه‌ها در شبکه METAR/VATSIM) (۱۵٬۵۱۷ رصد دما، ۳۲ سامانه بارشی در ۵۵۵ رصد و ۲۹۵ گزارش تندباد طی آذر ۱۴۰۴ تا آذر ۱۴۰۵) و درون‌یابی پیوسته مکانی–ارتفاعی کالیبره شده است (دقت <span dir="ltr">±۲°C</span> در کل شمال: ۸۳٪ بیشینه و ۸۲٪ کمینه دما)؛ با این حال پیش‌بینی‌ها جایگزین هشدار رسمی سازمان هواشناسی نیستند.</div>'
     + '</div></div>';
   $('set-body').innerHTML = h;
 }
@@ -7366,7 +7394,7 @@ async function boot(){
 function countUp(el, target, dur, fromVal){
   const start = performance.now();
   const dec = (typeof SET !== 'undefined' && !SET.intTemp) || String(target).includes('.') ? 1 : 0;
-  const from = (fromVal != null && isFinite(fromVal)) ? fromVal : (target > 0 ? Math.max(0, target - 6) : target + 6);
+  const from = (fromVal != null && isFinite(fromVal)) ? fromVal : (target >= 0 ? Math.max(0, target - 6) : target + 6);
   if (Math.abs(target - from) < 0.05){ el.textContent = fa(target, dec); return; }
   const step = now => {
     const p = Math.min(1, (now - start) / dur);
@@ -7381,7 +7409,7 @@ function heroCountUp(){
   const el = document.querySelector('.hero .big .n');
   if (!el) return;
   const txt = el.textContent;
-  const num = +String(txt).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace('−', '-').replace('٫', '.');
+  const num = +String(txt).replace(/[\u200e\u200f\u2066-\u2069\s]/g, '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[−–]/g, '-').replace('٫', '.');
   if (!isNaN(num)){
     const prev = ST._lastHeroT;
     ST._lastHeroT = num;
