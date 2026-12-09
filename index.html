@@ -334,7 +334,7 @@ button:focus-visible,.dayrow:focus-visible,.loc-opt:focus-visible{outline:2px so
 /* ═══════════ نسخه ۱٫۱ — پس‌زمینه زنده، انیمیشن‌ها، تنظیمات ═══════════ */
 
 /* پس‌زمینه آسمان (canvas زیر محتوا) */
-#skybg{position:fixed;inset:0;z-index:-1;display:block}
+#skybg{position:fixed;inset:0;z-index:-1;display:block;filter:blur(1.15px) saturate(1.06);transform:scale(1.025);transform-origin:center;pointer-events:none}
 
 /* هیرو: عدد جامد و درشت (بدون background-clip که در WebView نمی‌نشیند) */
 .hero .big .n{font-size:92px;font-weight:800;line-height:1;letter-spacing:-1px;
@@ -1215,6 +1215,257 @@ body.desk .dp-head .dp-rng{display:flex;align-items:baseline;gap:6px}
 body.desk .dp-head .dp-rng .sep{font-size:17px;color:var(--mut2);font-weight:700}
 body.desk .dp-head .dp-rng .lo{font-size:19px;color:#9eb5d4;font-weight:700}
 
+
+/* ── انیمیشن سوایپ بین تب‌ها ── */
+@keyframes tabSlideNext{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes tabSlidePrev{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+
+/* ═══════════ v4.9.1: دستیار چیبی ناروتو (نشسته روی کاشی احساس واقعی دما + چت هوشمند) ═══════════ */
+.hero,.home-hero-col{overflow:visible}
+.hero .feels{position:relative;overflow:visible}
+body.nr-on .hero .feels{min-width:min(288px,90vw);margin-top:14px}
+body.desk.nr-on .hero .feels{min-width:320px;margin-top:18px}
+
+.nr-perch{
+  position:absolute;right:-8px;bottom:calc(100% - 14px);z-index:26;
+  width:70px;height:86px;pointer-events:none;
+}
+body.desk .nr-perch{right:-6px;bottom:calc(100% - 16px);width:84px;height:104px}
+.nr-perch.hidden{display:none}
+
+.nr-actor{
+  position:relative;width:100%;height:100%;pointer-events:auto;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 5px 10px rgba(2,6,18,.44));
+  transition:transform .45s cubic-bezier(.22,1,.36,1),filter .2s ease;
+  transform-origin:50% 84%;
+}
+.nr-actor:hover{filter:drop-shadow(0 7px 14px rgba(255,152,56,.42))}
+.nr-actor:active{transform:scale(.94)}
+.nr-actor svg.nr-svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* انیمیشن‌های نشسته، دراز کشیدن و تکنیک‌های نینجایی درجا */
+.nr-actor .nr-whole{transform-origin:70px 146px;transition:transform .52s cubic-bezier(.22,1,.36,1)}
+.nr-actor.st-sit .nr-whole{animation:nrBreath 2.8s ease-in-out infinite}
+.nr-actor.st-sit .nr-leg-l{animation:nrDangleL 1.85s ease-in-out infinite;transform-origin:57px 140px}
+.nr-actor.st-sit .nr-leg-r{animation:nrDangleR 1.85s ease-in-out infinite;transform-origin:83px 140px}
+.nr-actor.st-sit .nr-arm-l{animation:nrArmIdleL 2.8s ease-in-out infinite;transform-origin:49px 116px}
+.nr-actor.st-sit .nr-arm-r{animation:nrArmIdleR 2.8s ease-in-out infinite;transform-origin:91px 116px}
+
+/* حالت دراز کشیدن (لم دادن روی کاشی!) */
+.nr-actor.st-lounge .nr-whole{transform:translate(-14px,16px) rotate(-62deg);animation:nrLoungeBreath 3.2s ease-in-out infinite}
+.nr-actor.st-lounge .nr-leg-r{animation:nrLoungeKick 1.5s ease-in-out infinite;transform-origin:83px 140px}
+.nr-actor.st-lounge .nr-leg-l{transform:rotate(12deg);transform-origin:57px 140px}
+.nr-actor.st-lounge .nr-arm-l{transform:rotate(42deg);transform-origin:49px 116px}
+.nr-actor.st-lounge .nr-arm-r{transform:rotate(-26deg);transform-origin:91px 116px}
+
+/* تکنیک مُهر دستی نینجایی (کاگه بونشین) نشسته */
+.nr-actor.st-seals .nr-whole{animation:nrFocusBob 1.1s ease-in-out infinite}
+.nr-actor.st-seals .nr-arm-l{transform:rotate(-34deg) translate(7px,-3px);transform-origin:49px 116px;transition:transform .28s ease}
+.nr-actor.st-seals .nr-arm-r{transform:rotate(34deg) translate(-7px,-3px);transform-origin:91px 116px;transition:transform .28s ease}
+.nr-actor.st-seals .nr-leg-l{transform:rotate(16deg);transform-origin:57px 140px}
+.nr-actor.st-seals .nr-leg-r{transform:rotate(-16deg);transform-origin:83px 140px}
+
+/* راسنگان نشسته */
+.nr-actor.st-rasengan .nr-whole{animation:nrFocusBob .7s ease-in-out infinite}
+.nr-actor.st-rasengan .nr-arm-r{transform:rotate(-36deg) translate(3px,-4px);transform-origin:91px 116px;transition:transform .25s ease}
+.nr-actor.st-rasengan .nr-arm-l{transform:rotate(16deg);transform-origin:49px 116px}
+
+/* رامن ایچیراکو نشسته */
+.nr-actor.st-ramen .nr-whole{animation:nrBreath 2.1s ease-in-out infinite}
+.nr-actor.st-ramen .nr-leg-l{animation:nrDangleL 1.5s ease-in-out infinite;transform-origin:57px 140px}
+.nr-actor.st-ramen .nr-leg-r{animation:nrDangleR 1.5s ease-in-out infinite;transform-origin:83px 140px}
+
+/* سلام و دست تکان دادن نشسته */
+.nr-actor.st-wave .nr-whole{animation:nrWaveBounce .9s ease-in-out infinite}
+.nr-actor.st-wave .nr-arm-r{animation:nrWave .42s ease-in-out infinite;transform-origin:91px 116px}
+.nr-actor.st-wave .nr-leg-l{animation:nrDangleL 1.2s ease-in-out infinite;transform-origin:57px 140px}
+.nr-actor.st-wave .nr-leg-r{animation:nrDangleR 1.2s ease-in-out infinite;transform-origin:83px 140px}
+
+.nr-actor.wx-cold.st-sit .nr-whole{animation:nrShiver .5s ease-in-out infinite}
+
+.nr-tail{transform-origin:103px 76px;animation:nrTail 2.2s ease-in-out infinite}
+.nr-actor.wx-wind .nr-tail,.nr-actor.st-seals .nr-tail,.nr-actor.st-rasengan .nr-tail{animation-duration:.65s}
+.nr-eyes-open{transform-origin:70px 78px;animation:nrBlink 4.6s infinite}
+.nr-actor .nr-eyes-happy,.nr-actor .nr-eyes-sleep,.nr-actor .nr-mouth-talk,.nr-actor .nr-mouth-open{display:none}
+.nr-actor.expr-happy .nr-eyes-open,.nr-actor.expr-sleep .nr-eyes-open{display:none}
+.nr-actor.expr-happy .nr-eyes-happy{display:inline}
+.nr-actor.expr-sleep .nr-eyes-sleep{display:inline}
+.nr-actor.expr-talk .nr-mouth-smile{display:none}
+.nr-actor.expr-talk .nr-mouth-talk{display:inline;transform-origin:70px 95px;animation:nrTalk .22s ease-in-out infinite}
+.nr-actor.expr-wow .nr-mouth-smile,.nr-actor.expr-happy .nr-mouth-smile{display:none}
+.nr-actor.expr-wow .nr-mouth-open,.nr-actor.expr-happy .nr-mouth-open{display:inline}
+
+/* لوازم آب‌وهوایی و تکنیک‌ها */
+.nr-acc{display:none}
+.nr-actor.wx-rain .nr-umbrella{display:inline}
+.nr-actor.wx-cold .nr-scarf{display:inline}
+.nr-actor.wx-sun .nr-sungear{display:inline}
+.nr-actor.wx-storm .nr-bolt{display:inline;animation:nrPulse .75s ease-in-out infinite}
+.nr-actor.st-ramen .nr-ramen{display:inline}
+.nr-actor.st-rasengan .nr-rasengan{display:inline}
+.nr-actor.st-seals .nr-aura{display:inline}
+.nr-actor.expr-sleep .nr-zzz{display:inline}
+.nr-ras-spin{transform-origin:112px 116px;animation:nrSpin .55s linear infinite}
+.nr-aura-ring{transform-origin:70px 104px;animation:nrAura 1.1s ease-in-out infinite}
+.nr-steam{animation:nrSteam 1.6s ease-in-out infinite}
+.nr-drop{animation:nrDrop 1s linear infinite}
+.nr-drop.d2{animation-delay:.35s}
+.nr-drop.d3{animation-delay:.7s}
+.nr-zzz text{animation:nrFloatZ 2.2s ease-in-out infinite}
+
+/* ابرک چاکرا هنگام تکنیک نینجایی */
+.nr-puff{
+  position:absolute;width:34px;height:34px;border-radius:50%;pointer-events:none;z-index:24;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 0%,rgba(148,224,255,.5) 48%,rgba(148,224,255,0) 76%);
+  animation:nrPuff .55s ease-out forwards;
+}
+@keyframes nrPuff{0%{transform:translate(-50%,-50%) scale(.3);opacity:.95}100%{transform:translate(-50%,-50%) scale(1.75);opacity:0}}
+@keyframes nrBreath{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.015)}}
+@keyframes nrLoungeBreath{0%,100%{transform:translate(-14px,16px) rotate(-62deg)}50%{transform:translate(-14px,14.5px) rotate(-60deg)}}
+@keyframes nrLoungeKick{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(20deg)}}
+@keyframes nrFocusBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.02)}}
+@keyframes nrWaveBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+@keyframes nrDangleL{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-10deg)}}
+@keyframes nrDangleR{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(10deg)}}
+@keyframes nrArmIdleL{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+@keyframes nrArmIdleR{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes nrWave{0%,100%{transform:rotate(-56deg)}50%{transform:rotate(-92deg)}}
+@keyframes nrTail{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
+@keyframes nrBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes nrTalk{0%,100%{transform:scaleY(.52)}50%{transform:scaleY(1.12)}}
+@keyframes nrShiver{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.2px)}75%{transform:translateX(1.2px)}}
+@keyframes nrSpin{to{transform:rotate(360deg)}}
+@keyframes nrAura{0%,100%{opacity:.45;transform:scale(.94)}50%{opacity:.95;transform:scale(1.06)}}
+@keyframes nrSteam{0%{opacity:.2;transform:translateY(2px)}50%{opacity:.9;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-9px)}}
+@keyframes nrDrop{0%{opacity:0;transform:translateY(0)}25%{opacity:.95}100%{opacity:0;transform:translateY(26px)}}
+@keyframes nrPulse{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes nrFloatZ{0%{opacity:0;transform:translate(0,4px) scale(.75)}40%{opacity:.95}100%{opacity:0;transform:translate(6px,-14px) scale(1.05)}}
+
+/* حباب چت همیشه روی سر ناروتو — کاملاً کلیک‌پذیر و تضمینی */
+.nr-bubble{
+  position:absolute;bottom:calc(100% + 4px);right:-4px;z-index:28;
+  pointer-events:auto;cursor:pointer;
+  width:max-content;max-width:min(176px,56vw);padding:5.5px 10px;border-radius:14px;
+  background:rgba(13,24,46,.94);color:#f3f8ff;font-size:11px;font-weight:700;line-height:1.55;
+  border:1.3px solid rgba(255,158,68,.68);
+  box-shadow:0 8px 22px rgba(2,6,18,.52),inset 0 1px 0 rgba(255,255,255,.18);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  text-align:center;direction:rtl;white-space:normal;
+  animation:nrBubFloat 3.4s ease-in-out infinite;
+  transition:opacity .32s ease,transform .18s ease,border-color .16s ease;
+}
+.nr-bubble::after{
+  content:'';position:absolute;bottom:-6px;right:24px;width:10px;height:10px;
+  background:rgba(13,24,46,.94);
+  border-right:1.3px solid rgba(255,158,68,.68);border-bottom:1.3px solid rgba(255,158,68,.68);
+  transform:rotate(45deg);border-radius:0 0 2px 0;
+}
+.nr-bubble:hover{border-color:#ffb35c;transform:translateY(-2px)}
+.nr-bubble:active{transform:scale(.95)}
+.nr-bubble.off{opacity:0;pointer-events:none}
+@keyframes nrBubFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+/* ── پنجره چت دستیار هوش مصنوعی ناروتو ── */
+.nr-chat-wrap{position:fixed;inset:0;z-index:115;display:none}
+.nr-chat-wrap.open{display:block}
+.nr-chat-bd{position:absolute;inset:0;background:rgba(3,7,16,.52);backdrop-filter:blur(5px);animation:bdIn .2s ease both}
+.nr-chat{
+  position:fixed;inset-inline:10px;bottom:calc(12px + env(safe-area-inset-bottom));
+  max-width:460px;height:min(76vh,580px);margin:0 auto;
+  display:flex;flex-direction:column;overflow:hidden;border-radius:24px;
+  background:linear-gradient(180deg,rgba(19,32,58,.96),rgba(10,18,34,.98));
+  border:1px solid rgba(255,152,56,.36);
+  box-shadow:0 20px 58px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.16);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  animation:slideUp .26s cubic-bezier(.2,.85,.3,1) both;
+}
+body.desk .nr-chat{
+  inset-inline:auto;left:24px;bottom:24px;margin:0;width:420px;height:min(74vh,610px);
+}
+.nr-ch-hd{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  background:linear-gradient(135deg,rgba(255,138,43,.20),rgba(88,183,245,.12));
+  border-bottom:1px solid rgba(255,255,255,.11);flex-shrink:0;
+}
+.nr-ch-av{
+  width:46px;height:46px;border-radius:15px;flex-shrink:0;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,rgba(255,204,92,.36),rgba(20,36,68,.92));
+  border:1.5px solid rgba(255,156,64,.55);display:grid;place-items:center;
+}
+.nr-ch-av svg{width:44px;height:44px}
+.nr-ch-ti{flex:1;min-width:0}
+.nr-ch-ti .nm{font-size:14px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px}
+.nr-ch-ti .nm .tag{font-size:10px;font-weight:800;padding:1px 7px;border-radius:8px;
+  background:rgba(255,138,43,.22);color:#ffbe78;border:1px solid rgba(255,138,43,.4)}
+.nr-ch-ti .sub{font-size:11px;color:#b7cbe4;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr-ibtn{
+  width:34px;height:34px;min-height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.07);color:#dceaff;display:grid;place-items:center;
+  cursor:pointer;flex-shrink:0;font-size:15px;transition:all .16s;
+}
+.nr-ibtn:active{transform:scale(.92)}
+.nr-ibtn.on{background:rgba(255,138,43,.24);border-color:rgba(255,152,56,.55);color:#ffd199}
+
+.nr-msgs{
+  flex:1;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:9px;
+  scroll-behavior:smooth;
+}
+.nr-msg{max-width:88%;padding:9px 13px;border-radius:16px;font-size:12.8px;line-height:1.85;word-wrap:break-word;animation:fadeUp .22s ease both}
+.nr-msg.bot{
+  align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);
+  border-top-right-radius:5px;color:#edf5ff;
+}
+.nr-msg.bot b{color:#ffd180}
+.nr-msg.usr{
+  align-self:flex-end;background:linear-gradient(135deg,rgba(255,138,43,.32),rgba(255,102,36,.24));
+  border:1px solid rgba(255,152,56,.42);border-top-left-radius:5px;color:#fff;font-weight:700;
+}
+.nr-msg-ft{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:5px}
+.nr-spk{
+  background:rgba(88,183,245,.14);border:1px solid rgba(88,183,245,.3);color:#9fdcff;
+  border-radius:8px;padding:1px 8px;min-height:24px;font-family:inherit;font-size:10.5px;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+}
+.nr-spk:active{transform:scale(.94)}
+
+.nr-chips{
+  display:flex;gap:6px;overflow-x:auto;padding:6px 12px 7px;flex-shrink:0;
+  border-top:1px solid rgba(255,255,255,.07);-ms-overflow-style:none;scrollbar-width:none;
+}
+.nr-chips::-webkit-scrollbar{display:none}
+.nr-chip{
+  flex-shrink:0;min-height:32px;padding:4px 11px;border-radius:99px;
+  border:1px solid rgba(255,152,56,.34);background:rgba(255,138,43,.11);
+  color:#ffd8aa;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:all .15s;
+}
+.nr-chip:hover{background:rgba(255,138,43,.22)}
+.nr-chip:active{transform:scale(.95)}
+
+.nr-form{
+  display:flex;align-items:center;gap:7px;padding:9px 11px 11px;flex-shrink:0;
+  background:rgba(6,12,24,.55);border-top:1px solid rgba(255,255,255,.1);
+}
+.nr-form input{
+  flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:14px;padding:9px 12px;color:#fff;font-family:inherit;font-size:13px;font-weight:600;outline:none;
+}
+.nr-form input:focus{border-color:#ff9b42}
+.nr-form input::placeholder{color:#8da3c2}
+.nr-send{
+  min-height:40px;padding:0 15px;border-radius:13px;border:none;cursor:pointer;flex-shrink:0;
+  background:linear-gradient(135deg,#ff8c2b,#ff5e2b);color:#fff;font-family:inherit;font-size:13px;font-weight:800;
+  box-shadow:0 4px 14px rgba(255,112,32,.35);transition:transform .15s;
+}
+.nr-send:active{transform:scale(.94)}
+.nr-mic{
+  width:40px;height:40px;min-height:40px;border-radius:13px;border:1px solid rgba(88,183,245,.34);
+  background:rgba(88,183,245,.14);color:#8fdcff;display:grid;place-items:center;cursor:pointer;flex-shrink:0;
+  font-size:16px;transition:all .16s;
+}
+.nr-mic.rec{background:rgba(239,83,80,.28);border-color:#ff7b78;color:#fff;animation:nrPulse .8s infinite}
+
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -1297,7 +1548,7 @@ body.desk .dp-head .dp-rng .lo{font-size:19px;color:#9eb5d4;font-weight:700}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/* L13-fix v2.2: مرجع واحد نسخه/مکان/مدل‌ها */
-const APP_INFO = {version: '4.7.2', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
+const APP_INFO = {version: '4.9.2', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
 </script>
 <script>const OFFICIAL_ALERTS = {
   "checked_at": "2026-11-28 ۱۶:۱۶ UTC (شنبه ۷ آذر ۱۴۰۵)",
@@ -4097,6 +4348,7 @@ function renderHome(){
   const hsEl = $('home-hstrip');
   if (hsEl) hsEl.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)){ hsEl.scrollLeft -= e.deltaY; e.preventDefault(); } }, {passive: false});
   if (typeof heroCountUp === 'function') heroCountUp();
+  if (typeof NARUTO !== 'undefined' && NARUTO && NARUTO.mount) NARUTO.mount();
 }
 
 function scrollHstrip(dx){
@@ -4417,59 +4669,60 @@ function dayIcon(d){
 const SKYBG = (() => {
   let cv = null, ctx = null, W = 0, H = 0, raf = null, last = 0, run = true;
   let enabled = true;
-  let pal = [[10, 20, 46], [6, 13, 32], [3, 6, 18]];
+  let pal = [[8, 18, 40], [12, 26, 56], [16, 36, 74]];
   let palA = null, palB = null, tFade = 1;
   const mode = {night: true, cat: 'partly', mm: 0, wind: 4};
   const phase = {alt: -30, horDeg: -0.833, pm: false, dayFrac: 0.5, nightFrac: 0.5, moonFrac: 0.35, moonIllum: 55, elev: 0};
-  let stars = [], clouds = [], drops = [], flakes = [], mists = [], bolts = [], shoot = null;
-  let sunSprite = null, warmSunSprite = null, moonSprite = null, cloudSprite = {};
+  let stars = [], clouds = [], drops = [], bokehDrops = [], flakes = [], mists = [], bolts = [], flashes = [], shoot = null;
+  let sunSprite = null, warmSunSprite = null, moonSprite = null, flareSprite = null;
+  let cloudCache = {}, ridgePts = [];
   let reduced = false, parallax = 0;
 
-  /* v4.6.2: پالت‌های طبیعی و دقیق — شب واقعی (سرمه‌ای تیرهٔ پرستاره)، سپیده‌دم، روز و غروب */
+  /* v4.9: پالت‌های اتمسفریک طبیعی و سینمایی (بدون رنگ‌های فلت و کارتونی) */
   const PALS = {
     day: {
-      sunny:   [[46, 134, 232], [32, 98, 198], [16, 48, 114]],
-      partly:  [[54, 128, 214], [34, 88, 174], [15, 40, 96]],
-      cloudy:  [[78, 114, 158], [44, 72, 116], [18, 34, 68]],
-      fog:     [[114, 134, 162], [68, 84, 112], [28, 38, 60]],
-      drizzle: [[62, 102, 152], [34, 62, 108], [14, 28, 58]],
-      rain:    [[48, 82, 130], [25, 48, 90], [10, 21, 46]],
-      sleet:   [[68, 100, 146], [36, 62, 104], [14, 28, 56]],
-      snow:    [[96, 128, 178], [52, 82, 134], [20, 40, 80]],
-      storm:   [[36, 52, 90], [18, 28, 58], [7, 11, 26]],
+      sunny:   [[24, 78, 158], [52, 126, 206], [126, 178, 224]],
+      partly:  [[30, 76, 144], [58, 114, 184], [118, 156, 198]],
+      cloudy:  [[48, 66, 94],  [72, 92, 120],  [98, 114, 138]],
+      fog:     [[76, 92, 112], [102, 118, 138],[122, 136, 154]],
+      drizzle: [[36, 54, 82],  [56, 78, 108],  [74, 96, 124]],
+      rain:    [[24, 38, 64],  [40, 58, 86],   [54, 72, 98]],
+      sleet:   [[40, 58, 86],  [62, 82, 110],  [82, 100, 126]],
+      snow:    [[58, 80, 114], [86, 110, 144], [116, 138, 168]],
+      storm:   [[14, 22, 42],  [26, 36, 62],   [38, 48, 72]],
     },
     night: {
-      sunny:   [[6, 14, 38], [11, 24, 58], [18, 36, 76]],
-      partly:  [[7, 15, 36], [12, 23, 52], [18, 32, 66]],
-      cloudy:  [[10, 17, 34], [15, 24, 46], [20, 30, 54]],
-      fog:     [[16, 23, 38], [22, 30, 48], [26, 35, 54]],
-      drizzle: [[8, 16, 36], [12, 22, 48], [16, 28, 56]],
-      rain:    [[7, 13, 30], [10, 19, 42], [13, 24, 48]],
-      sleet:   [[10, 18, 38], [14, 24, 50], [18, 31, 58]],
-      snow:    [[14, 24, 52], [20, 34, 68], [28, 44, 82]],
-      storm:   [[5, 8, 22], [9, 14, 34], [12, 18, 42]],
+      sunny:   [[4, 9, 24],    [9, 20, 48],    [18, 36, 72]],
+      partly:  [[5, 11, 26],   [11, 22, 48],   [20, 34, 64]],
+      cloudy:  [[8, 14, 26],   [15, 23, 40],   [24, 34, 54]],
+      fog:     [[14, 20, 32],  [22, 30, 44],   [32, 42, 58]],
+      drizzle: [[6, 12, 26],   [12, 20, 38],   [18, 28, 48]],
+      rain:    [[5, 10, 22],   [10, 17, 34],   [16, 24, 44]],
+      sleet:   [[8, 15, 30],   [15, 24, 44],   [22, 34, 56]],
+      snow:    [[12, 20, 40],  [22, 34, 60],   [34, 48, 76]],
+      storm:   [[3, 6, 16],    [8, 13, 28],    [14, 20, 38]],
     },
     dawn: {
-      sunny:   [[34, 54, 118], [138, 92, 128], [234, 152, 108]],
-      partly:  [[36, 54, 112], [128, 88, 122], [218, 142, 106]],
-      cloudy:  [[44, 58, 102], [110, 84, 108], [166, 116, 104]],
-      fog:     [[56, 68, 104], [118, 98, 114], [164, 128, 118]],
-      drizzle: [[34, 48, 88], [84, 72, 98], [126, 98, 98]],
-      rain:    [[26, 38, 74], [64, 58, 86], [96, 78, 88]],
-      sleet:   [[36, 50, 88], [82, 74, 102], [122, 102, 108]],
-      snow:    [[48, 66, 114], [122, 102, 132], [184, 146, 142]],
-      storm:   [[22, 28, 56], [52, 44, 70], [78, 58, 72]],
+      sunny:   [[18, 32, 74],  [82, 74, 116],  [216, 136, 104]],
+      partly:  [[20, 34, 72],  [78, 72, 110],  [198, 128, 102]],
+      cloudy:  [[28, 38, 66],  [72, 66, 92],   [138, 102, 98]],
+      fog:     [[40, 50, 74],  [88, 82, 102],  [144, 118, 114]],
+      drizzle: [[22, 32, 58],  [56, 54, 78],   [98, 82, 88]],
+      rain:    [[16, 24, 48],  [42, 42, 66],   [74, 64, 76]],
+      sleet:   [[24, 34, 60],  [58, 56, 82],   [96, 84, 94]],
+      snow:    [[34, 48, 82],  [88, 82, 112],  [154, 128, 132]],
+      storm:   [[12, 18, 38],  [34, 32, 54],   [56, 46, 62]],
     },
     dusk: {
-      sunny:   [[26, 40, 102], [132, 70, 114], [228, 124, 88]],
-      partly:  [[28, 42, 96], [122, 68, 108], [210, 116, 88]],
-      cloudy:  [[34, 44, 86], [98, 66, 98], [156, 96, 88]],
-      fog:     [[44, 54, 90], [104, 80, 100], [148, 106, 98]],
-      drizzle: [[26, 38, 76], [72, 58, 88], [112, 80, 84]],
-      rain:    [[20, 30, 62], [54, 46, 76], [84, 64, 76]],
-      sleet:   [[28, 40, 78], [72, 62, 92], [108, 86, 94]],
-      snow:    [[40, 54, 104], [112, 86, 120], [174, 128, 124]],
-      storm:   [[18, 22, 48], [46, 36, 62], [68, 48, 64]],
+      sunny:   [[14, 24, 64],  [88, 54, 98],   [212, 108, 78]],
+      partly:  [[16, 26, 62],  [82, 52, 92],   [192, 102, 78]],
+      cloudy:  [[22, 30, 58],  [66, 52, 80],   [126, 84, 82]],
+      fog:     [[32, 40, 66],  [78, 66, 88],   [128, 96, 94]],
+      drizzle: [[18, 26, 52],  [50, 44, 70],   [88, 68, 76]],
+      rain:    [[14, 20, 42],  [38, 36, 58],   [66, 54, 68]],
+      sleet:   [[20, 28, 54],  [52, 48, 74],   [88, 74, 84]],
+      snow:    [[28, 40, 74],  [80, 68, 100],  [144, 112, 114]],
+      storm:   [[10, 14, 32],  [30, 26, 48],   [50, 38, 54]],
     },
   };
 
@@ -4477,9 +4730,7 @@ const SKYBG = (() => {
   function mixPal(p1, p2, w){
     return [0, 1, 2].map(i => [0, 1, 2].map(k => p1[i][k] + (p2[i][k] - p1[i][k]) * w));
   }
-  /* محاسبهٔ پیوستهٔ پالت بر اساس ارتفاع واقعی خورشید (بدون پرش ناگهانی) */
   function phaseInfo(){
-    /* زاویهٔ مؤثر خورشید نسبت به افق واقعیِ همان مکان (با لحاظ ارتفاع قله) */
     const eff = phase.alt - ((phase.horDeg != null ? phase.horDeg : -0.833) + 0.833);
     if (eff <= -11) return {name: 'night', nightW: 1, twiW: 0, dayW: 0};
     if (eff < -4){
@@ -4504,6 +4755,73 @@ const SKYBG = (() => {
     return PALS[twKey][cat];
   }
 
+  /* ── نویز فرکتالی روان (fBm Value Noise) برای بافت واقعی ابرها و مه ── */
+  function hash2(ix, iy, seed){
+    let n = (ix * 374761393 + iy * 668265263 + seed * 1442695041) | 0;
+    n = (n ^ (n >> 13)) * 1274126177;
+    return ((n ^ (n >> 16)) >>> 0) / 4294967295;
+  }
+  function vnoise(x, y, seed){
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const fx = x - ix, fy = y - iy;
+    const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const a = hash2(ix, iy, seed), b = hash2(ix + 1, iy, seed);
+    const c = hash2(ix, iy + 1, seed), d = hash2(ix + 1, iy + 1, seed);
+    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+  }
+  function fbm(x, y, seed){
+    let v = 0, amp = 0.52, freq = 1;
+    for (let o = 0; o < 4; o++){
+      v += amp * vnoise(x * freq, y * freq, seed + o * 17);
+      freq *= 2.08; amp *= 0.49;
+    }
+    return v;
+  }
+
+  function getVolCloud(variant, tone){
+    const key = variant + '_' + tone;
+    if (cloudCache[key]) return cloudCache[key];
+    const cw = 220, ch = 92;
+    const c = document.createElement('canvas');
+    c.width = cw; c.height = ch;
+    const g = c.getContext('2d');
+    const img = g.createImageData(cw, ch);
+    const d = img.data;
+    const palettes = {
+      day:       {hi: [255, 255, 255], lo: [164, 188, 218], alpha: 0.84},
+      dark:      {hi: [158, 174, 198], lo: [56, 72, 102],   alpha: 0.86},
+      storm:     {hi: [108, 122, 152], lo: [26, 34, 58],    alpha: 0.90},
+      warm:      {hi: [255, 216, 184], lo: [122, 82, 112],  alpha: 0.82},
+      night:     {hi: [132, 158, 204], lo: [22, 34, 62],    alpha: 0.48},
+      nightDark: {hi: [82, 98, 134],   lo: [14, 22, 42],    alpha: 0.54},
+    };
+    const p = palettes[tone] || palettes.day;
+    const seed = 31 + variant * 97;
+    for (let y = 0; y < ch; y++){
+      const ny = (y / ch) * 2 - 1;
+      for (let x = 0; x < cw; x++){
+        const nx = (x / cw) * 2 - 1;
+        const yShape = ny > 0.1 ? ny * 1.48 : ny * 1.08;
+        const dist = Math.hypot(nx * 0.96, yShape + 0.06);
+        if (dist > 1.08) continue;
+        const n1 = fbm(x * 0.032 + variant * 3.1, y * 0.044, seed);
+        const n2 = fbm(x * 0.068 + 11.3, y * 0.072 + 5.7, seed + 53);
+        const density = (1.0 - dist * 0.96) + (n1 - 0.46) * 0.78 + (n2 - 0.5) * 0.24;
+        if (density <= 0.14) continue;
+        const a = Math.min(1, smoothstep((density - 0.14) / 0.52)) * p.alpha;
+        const light = Math.max(0, Math.min(1, (0.58 - ny * 0.55) + (n1 - 0.5) * 0.45));
+        const idx = (y * cw + x) * 4;
+        d[idx]     = (p.lo[0] + (p.hi[0] - p.lo[0]) * light) | 0;
+        d[idx + 1] = (p.lo[1] + (p.hi[1] - p.lo[1]) * light) | 0;
+        d[idx + 2] = (p.lo[2] + (p.hi[2] - p.lo[2]) * light) | 0;
+        d[idx + 3] = (a * 255) | 0;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    cloudCache[key] = c;
+    return c;
+  }
+
   function glowSprite(size, stops){
     const c = document.createElement('canvas');
     c.width = c.height = size;
@@ -4514,277 +4832,376 @@ const SKYBG = (() => {
     g.fillRect(0, 0, size, size);
     return c;
   }
+
   function makeSprites(){
-    sunSprite = glowSprite(340, [[0, 'rgba(255,244,204,.94)'], [0.14, 'rgba(255,220,146,.50)'],
-      [0.42, 'rgba(255,196,112,.14)'], [1, 'rgba(255,196,112,0)']]);
-    warmSunSprite = glowSprite(340, [[0, 'rgba(255,212,156,.92)'], [0.16, 'rgba(255,156,96,.52)'],
-      [0.44, 'rgba(255,118,78,.16)'], [1, 'rgba(255,118,78,0)']]);
-    moonSprite = glowSprite(240, [[0, 'rgba(220,236,255,.85)'], [0.20, 'rgba(164,196,248,.34)'],
-      [0.56, 'rgba(128,168,240,.08)'], [1, 'rgba(128,168,240,0)']]);
+    sunSprite = glowSprite(420, [
+      [0,    'rgba(255,253,242,.98)'],
+      [0.07, 'rgba(255,244,210,.82)'],
+      [0.18, 'rgba(255,224,162,.36)'],
+      [0.42, 'rgba(255,204,132,.12)'],
+      [0.72, 'rgba(180,214,255,.04)'],
+      [1,    'rgba(180,214,255,0)']
+    ]);
+    warmSunSprite = glowSprite(440, [
+      [0,    'rgba(255,242,216,.96)'],
+      [0.09, 'rgba(255,194,136,.76)'],
+      [0.24, 'rgba(255,142,88,.34)'],
+      [0.52, 'rgba(232,102,94,.12)'],
+      [1,    'rgba(232,102,94,0)']
+    ]);
+    moonSprite = glowSprite(280, [
+      [0,    'rgba(232,242,255,.88)'],
+      [0.18, 'rgba(170,204,255,.32)'],
+      [0.48, 'rgba(122,162,235,.09)'],
+      [1,    'rgba(122,162,235,0)']
+    ]);
+    flareSprite = glowSprite(120, [
+      [0,    'rgba(255,236,196,.04)'],
+      [0.65, 'rgba(255,224,174,.14)'],
+      [0.84, 'rgba(182,226,255,.10)'],
+      [1,    'rgba(255,255,255,0)']
+    ]);
   }
-  function cloudPic(w, h, tone){
-    w = Math.max(40, w || 120); h = Math.max(24, h || 60);
-    const key = w + 'x' + h + '_' + tone;
-    if (cloudSprite[key]) return cloudSprite[key];
-    const keys = Object.keys(cloudSprite);
-    if (keys.length > 36) delete cloudSprite[keys[0]];
-    const c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    const g = c.getContext('2d');
-    const cols = {
-      day:       ['rgba(255,255,255,.80)', 'rgba(214,230,248,.44)', 'rgba(150,178,216,0)'],
-      dark:      ['rgba(168,184,210,.68)', 'rgba(112,130,162,.40)', 'rgba(62,80,114,0)'],
-      warm:      ['rgba(255,214,186,.70)', 'rgba(218,142,134,.38)', 'rgba(136,88,118,0)'],
-      night:     ['rgba(118,142,188,.34)', 'rgba(64,86,128,.20)', 'rgba(22,34,62,0)'],
-      nightDark: ['rgba(86,104,142,.36)', 'rgba(46,60,92,.22)', 'rgba(14,22,42,0)'],
-    }[tone] || ['rgba(255,255,255,.76)', 'rgba(206,222,244,.42)', 'rgba(146,172,210,0)'];
-    const puffs = [
-      [0.50, 0.56, 0.29], [0.32, 0.62, 0.23], [0.68, 0.62, 0.23],
-      [0.41, 0.42, 0.20], [0.59, 0.44, 0.19], [0.20, 0.70, 0.17], [0.80, 0.70, 0.17],
-    ];
-    for (const [fx, fy, fr] of puffs){
-      const px = w * fx, py = h * fy, r = Math.min(w * fr, h * (fr * 1.95));
-      const gr = g.createRadialGradient(px, py - r * 0.22, r * 0.08, px, py, r);
-      gr.addColorStop(0, cols[0]);
-      gr.addColorStop(0.55, cols[1]);
-      gr.addColorStop(1, cols[2]);
-      g.fillStyle = gr;
-      g.beginPath();
-      g.arc(px, py, r, 0, Math.PI * 2);
-      g.fill();
+
+  function buildRidges(){
+    ridgePts = [];
+    for (let layer = 0; layer < 3; layer++){
+      const pts = [];
+      const steps = 28;
+      for (let i = 0; i <= steps; i++){
+        const t = i / steps;
+        const h1 = Math.sin(t * Math.PI * (2.6 + layer * 1.4) + layer * 2.1);
+        const h2 = Math.sin(t * Math.PI * (6.2 + layer * 2.3) + layer * 4.7) * 0.42;
+        const h3 = Math.cos(t * Math.PI * (11.5 + layer * 3.1) + layer) * 0.18;
+        pts.push({t, v: (h1 + h2 + h3) * 0.5 + 0.5});
+      }
+      ridgePts.push(pts);
     }
-    cloudSprite[key] = c;
-    return c;
   }
 
   function buildParticles(){
     stars = [];
-    const starTints = ['230,240,255', '200,224,255', '255,244,218', '242,247,255'];
-    for (let i = 0; i < 125; i++)
-      stars.push({x: Math.random() * W, y: Math.random() * H * 0.62,
-                  r: 0.45 + Math.random() * 1.45, ph: Math.random() * 7,
-                  sp: 0.45 + Math.random() * 1.5,
-                  tint: starTints[i % starTints.length]});
+    const starTints = ['232,242,255', '196,222,255', '255,240,210', '255,255,255', '214,228,255'];
+    for (let i = 0; i < 165; i++){
+      const bright = i < 18;
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H * 0.68,
+        r: bright ? (1.2 + Math.random() * 1.1) : (0.35 + Math.random() * 1.05),
+        ph: Math.random() * 7, sp: 0.35 + Math.random() * 1.4,
+        tint: starTints[i % starTints.length], bright
+      });
+    }
     clouds = [];
-    const nMap = {sunny: 1, partly: 4, cloudy: 7, fog: 5, drizzle: 7, rain: 8, sleet: 7, snow: 6, storm: 9};
-    const n = (mode.cat === 'sunny' && phase.alt < -8) ? 0 : (nMap[mode.cat] ?? 5);
+    const nMap = {sunny: 2, partly: 5, cloudy: 8, fog: 6, drizzle: 8, rain: 9, sleet: 8, snow: 7, storm: 10};
+    const n = (mode.cat === 'sunny' && phase.alt < -8) ? 1 : (nMap[mode.cat] ?? 5);
     const pi = phaseInfo();
+    const isStorm = mode.cat === 'storm';
     const gloomy = ['rain', 'drizzle', 'sleet', 'storm', 'cloudy'].includes(mode.cat);
     const tone = pi.nightW >= 0.5 ? (gloomy ? 'nightDark' : 'night')
-      : pi.twiW >= 0.5 ? (gloomy ? 'dark' : 'warm')
+      : isStorm ? 'storm'
+      : pi.twiW >= 0.45 ? (gloomy ? 'dark' : 'warm')
       : (gloomy ? 'dark' : 'day');
+    const windSpd = Math.max(0.55, Math.min(2.6, 0.7 + (mode.wind || 3) * 0.11));
     for (let i = 0; i < n; i++){
       const layer = i % 3;
-      const scale = [0.75, 1.0, 1.3][layer];
-      clouds.push({x: Math.random() * W, y: H * (0.01 + layer * 0.08 + Math.random() * 0.22),
-                   w: (280 + Math.random() * 280) * scale, h: (92 + Math.random() * 74) * scale,
-                   v: [4.5, 10, 16.5][layer] * (Math.random() < 0.35 ? -1 : 1),
-                   a: [0.44, 0.66, 0.86][layer], tone});
+      const scale = [0.85, 1.25, 1.75][layer];
+      const baseW = (300 + Math.random() * 260) * scale;
+      clouds.push({
+        x: Math.random() * (W + baseW) - baseW * 0.5,
+        y: H * (-0.04 + layer * 0.09 + Math.random() * 0.22),
+        w: baseW, h: baseW * (0.34 + Math.random() * 0.12),
+        v: [3.2, 7.2, 12.8][layer] * windSpd * (layer === 0 ? 0.85 : 1),
+        a: (mode.cat === 'sunny' ? 0.30 : [0.46, 0.68, 0.84][layer]),
+        tone, variant: i % 4
+      });
     }
     mists = [];
-    if (mode.cat === 'fog'){
-      for (let i = 0; i < 4; i++)
-        mists.push({x: Math.random() * W, y: H * (0.24 + i * 0.17), w: W * (0.85 + Math.random() * 0.4),
-                    h: 95 + Math.random() * 75, v: (7 + i * 2.8) * (i % 2 ? 1 : -1)});
+    const mistCount = mode.cat === 'fog' ? 6 : (['rain', 'drizzle', 'snow', 'sleet'].includes(mode.cat) ? 3 : 2);
+    for (let i = 0; i < mistCount; i++){
+      mists.push({
+        x: Math.random() * W - W * 0.2,
+        y: H * (mode.cat === 'fog' ? (0.16 + i * 0.13) : (0.56 + i * 0.13)),
+        w: W * (0.95 + Math.random() * 0.45),
+        h: (mode.cat === 'fog' ? 140 : 110) + Math.random() * 90,
+        v: (4 + i * 2.2) * (i % 2 ? 1 : -1),
+        op: mode.cat === 'fog' ? 0.24 : 0.08
+      });
     }
-    drops = [];
-    const nd = mode.cat === 'storm' ? 185
-      : mode.cat === 'rain' ? Math.round(90 + Math.min(130, mode.mm * 9))
-      : mode.cat === 'drizzle' ? 58
-      : mode.cat === 'sleet' ? 52 : 0;
+    drops = []; bokehDrops = [];
+    const nd = mode.cat === 'storm' ? 210
+      : mode.cat === 'rain' ? Math.round(105 + Math.min(135, mode.mm * 10))
+      : mode.cat === 'drizzle' ? 72
+      : mode.cat === 'sleet' ? 58 : 0;
     const fine = mode.cat === 'drizzle' || mode.cat === 'sleet';
     for (let i = 0; i < nd; i++){
-      const near = i % 3 === 0;
-      drops.push({x: Math.random() * W, y: Math.random() * H,
-                  v: (fine ? 360 : (near ? 640 : 420)) + Math.random() * 180,
-                  len: fine ? (7 + Math.random() * 5) : (near ? (16 + Math.random() * 10) : (9 + Math.random() * 6)),
-                  w: fine ? 1.0 : (near ? 1.75 : 1.1)});
+      const depth = i % 3;
+      drops.push({
+        x: Math.random() * (W + 120), y: Math.random() * H,
+        v: (fine ? 340 : [360, 520, 740][depth]) + Math.random() * 160,
+        len: fine ? (7 + Math.random() * 5) : ([9, 15, 24][depth] + Math.random() * 8),
+        depth
+      });
+    }
+    const nb = mode.cat === 'storm' ? 18 : mode.cat === 'rain' ? 14 : mode.cat === 'drizzle' ? 7 : 0;
+    for (let i = 0; i < nb; i++){
+      bokehDrops.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 3.5 + Math.random() * 7.5, v: 24 + Math.random() * 44,
+        a: 0.05 + Math.random() * 0.09
+      });
     }
     flakes = [];
-    const nf = mode.cat === 'snow' ? 85 : mode.cat === 'sleet' ? 46 : 0;
+    const nf = mode.cat === 'snow' ? 115 : mode.cat === 'sleet' ? 54 : 0;
     for (let i = 0; i < nf; i++){
-      const near = i % 3 === 0;
-      flakes.push({x: Math.random() * W, y: Math.random() * H,
-                   r: near ? (2.2 + Math.random() * 1.5) : (1.0 + Math.random() * 1.0),
-                   v: (near ? 36 : 20) + Math.random() * 20, ph: Math.random() * 7,
-                   amp: near ? 18 : 10, o: near ? 0.78 : 0.42});
+      const depth = i % 3;
+      flakes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: [1.1, 2.3, 4.4][depth] + Math.random() * (depth === 2 ? 2.2 : 0.8),
+        v: [18, 32, 48][depth] + Math.random() * 18,
+        ph: Math.random() * 7, amp: [8, 16, 26][depth],
+        o: [0.36, 0.68, 0.24][depth], soft: depth === 2
+      });
     }
-    bolts = [];
-    shoot = null;
+    bolts = []; flashes = []; shoot = null;
   }
 
   function rgb(a){ return 'rgb(' + (a[0] | 0) + ',' + (a[1] | 0) + ',' + (a[2] | 0) + ')'; }
+  function rgba(a, al){ return 'rgba(' + (a[0] | 0) + ',' + (a[1] | 0) + ',' + (a[2] | 0) + ',' + al + ')'; }
   function lerpPal(t){
     return [0, 1, 2].map(i => [0, 1, 2].map(k => palA[i][k] + (palB[i][k] - palA[i][k]) * t));
   }
+
   function drawSky(now){
     const t = Math.min(1, (now - tFade) / 1400);
     pal = t >= 1 ? palB : lerpPal(t);
     const g = ctx.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, rgb(pal[0]));
-    g.addColorStop(0.55, rgb(pal[1]));
-    g.addColorStop(1, rgb(pal[2]));
+    g.addColorStop(0.46, rgb(pal[1]));
+    g.addColorStop(0.84, rgb(pal[2]));
+    g.addColorStop(1, rgb([pal[2][0] * 0.65, pal[2][1] * 0.68, pal[2][2] * 0.78]));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
-    /* هالهٔ اتمسفریک افق متناسب با فاز واقعی ساعت */
+
     const pi = phaseInfo();
-    const hg = ctx.createLinearGradient(0, H * 0.56, 0, H);
-    hg.addColorStop(0, 'rgba(255,255,255,0)');
-    if (pi.twiW > 0.25 && !['rain', 'storm', 'drizzle'].includes(mode.cat))
-      hg.addColorStop(1, 'rgba(255,172,118,' + (0.11 * pi.twiW).toFixed(3) + ')');
-    else if (pi.nightW > 0.5)
-      hg.addColorStop(1, 'rgba(84,132,216,.05)');
-    else
-      hg.addColorStop(1, 'rgba(155,212,255,.06)');
+    const hg = ctx.createRadialGradient(W * 0.5, H * 0.94, W * 0.05, W * 0.5, H * 0.94, Math.max(W, H) * 0.85);
+    if (pi.twiW > 0.2 && !['rain', 'storm'].includes(mode.cat)){
+      hg.addColorStop(0, 'rgba(255,164,108,' + (0.28 * pi.twiW).toFixed(3) + ')');
+      hg.addColorStop(0.48, 'rgba(186,104,132,' + (0.12 * pi.twiW).toFixed(3) + ')');
+      hg.addColorStop(1, 'rgba(0,0,0,0)');
+    } else if (pi.nightW > 0.5){
+      hg.addColorStop(0, 'rgba(66,112,196,.12)');
+      hg.addColorStop(1, 'rgba(0,0,0,0)');
+    } else {
+      hg.addColorStop(0, 'rgba(196,228,255,.16)');
+      hg.addColorStop(1, 'rgba(0,0,0,0)');
+    }
     ctx.fillStyle = hg;
-    ctx.fillRect(0, H * 0.56, W, H * 0.44);
+    ctx.fillRect(0, 0, W, H);
   }
+
   function drawStars(now, dt){
-    const altBoost = phase.elev >= 1800 ? 1.15 : 1; const starVis = Math.min(1, smoothstep((-phase.alt - 3) / 8) * altBoost);
+    const altBoost = phase.elev >= 1800 ? 1.18 : 1;
+    const starVis = Math.min(1, smoothstep((-phase.alt - 3) / 8) * altBoost);
     if (starVis <= 0.01) return;
     const skyF = mode.cat === 'sunny' ? 1 : mode.cat === 'partly' ? 0.72
-      : (mode.cat === 'cloudy' || mode.cat === 'fog') ? 0.14 : 0.08;
+      : (mode.cat === 'cloudy' || mode.cat === 'fog') ? 0.14 : 0.06;
     const vis = starVis * skyF;
-    /* نوار بسیار محو کهکشان راه شیری در شب صاف */
-    if (mode.cat === 'sunny' && starVis > 0.65){
+
+    if (vis > 0.45){
       ctx.save();
-      ctx.translate(W * 0.5, H * 0.28);
-      ctx.rotate(-0.42);
-      const mw = ctx.createLinearGradient(0, -H * 0.14, 0, H * 0.14);
-      mw.addColorStop(0, 'rgba(150,185,245,0)');
-      mw.addColorStop(0.5, 'rgba(165,198,255,' + (0.045 * starVis).toFixed(3) + ')');
-      mw.addColorStop(1, 'rgba(150,185,245,0)');
+      ctx.translate(W * 0.52, H * 0.30);
+      ctx.rotate(-0.46);
+      const mw = ctx.createLinearGradient(0, -H * 0.18, 0, H * 0.18);
+      mw.addColorStop(0, 'rgba(130,170,240,0)');
+      mw.addColorStop(0.36, 'rgba(155,192,255,' + (0.042 * vis).toFixed(3) + ')');
+      mw.addColorStop(0.50, 'rgba(205,222,255,' + (0.062 * vis).toFixed(3) + ')');
+      mw.addColorStop(0.64, 'rgba(148,176,238,' + (0.036 * vis).toFixed(3) + ')');
+      mw.addColorStop(1, 'rgba(130,170,240,0)');
       ctx.fillStyle = mw;
-      ctx.fillRect(-W, -H * 0.14, W * 2, H * 0.28);
+      ctx.fillRect(-W, -H * 0.18, W * 2, H * 0.36);
       ctx.restore();
     }
+
     for (const s of stars){
-      const tw = 0.35 + 0.65 * Math.abs(Math.sin(now / 1000 * s.sp + s.ph));
-      ctx.fillStyle = 'rgba(' + s.tint + ',' + (0.85 * tw * vis).toFixed(2) + ')';
+      const tw = 0.38 + 0.62 * Math.abs(Math.sin(now / 1000 * s.sp + s.ph));
+      const sy = s.y + parallax * 0.25;
+      ctx.fillStyle = 'rgba(' + s.tint + ',' + (0.88 * tw * vis).toFixed(2) + ')';
       ctx.beginPath();
-      ctx.arc(s.x, s.y + parallax * 0.32, s.r, 0, 7);
+      ctx.arc(s.x, sy, s.r, 0, Math.PI * 2);
       ctx.fill();
+      if (s.bright && tw > 0.72){
+        ctx.fillStyle = 'rgba(' + s.tint + ',' + (0.16 * tw * vis).toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(s.x, sy, s.r * 3.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
-    if (vis > 0.55 && !shoot && Math.random() < 0.0012)
-      shoot = {x: Math.random() * W * 0.7, y: Math.random() * H * 0.28, t: 0};
+
+    if (vis > 0.55 && !shoot && Math.random() < 0.0014)
+      shoot = {x: W * (0.12 + Math.random() * 0.65), y: H * (0.04 + Math.random() * 0.22),
+               vx: 290 + Math.random() * 140, vy: 110 + Math.random() * 70, t: 0};
     if (shoot){
       shoot.t += dt * 1000;
-      const p = shoot.t / 850;
+      const p = shoot.t / 760;
       if (p >= 1) shoot = null;
       else {
-        const x = shoot.x + p * 260, y = shoot.y + p * 105;
-        const gr = ctx.createLinearGradient(x - 95, y - 38, x, y);
+        const x = shoot.x + p * shoot.vx, y = shoot.y + p * shoot.vy;
+        const fade = Math.sin(p * Math.PI);
+        const gr = ctx.createLinearGradient(x - shoot.vx * 0.34, y - shoot.vy * 0.34, x, y);
         gr.addColorStop(0, 'rgba(255,255,255,0)');
-        gr.addColorStop(1, 'rgba(255,255,255,' + (0.88 * vis).toFixed(2) + ')');
+        gr.addColorStop(0.75, 'rgba(195,228,255,' + (0.45 * fade * vis).toFixed(2) + ')');
+        gr.addColorStop(1, 'rgba(255,255,255,' + (0.95 * fade * vis).toFixed(2) + ')');
         ctx.strokeStyle = gr;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.moveTo(x - 95, y - 38);
+        ctx.moveTo(x - shoot.vx * 0.34, y - shoot.vy * 0.34);
         ctx.lineTo(x, y);
         ctx.stroke();
       }
     }
   }
+
   function drawSunMoon(now){
     const alt = phase.alt;
     const clearSky = mode.cat === 'sunny' || mode.cat === 'partly';
-    /* ── ماه در شب (با فاز واقعی امشب و حرکت نرم روی قوس شب) ── */
     const hor = phase.horDeg != null ? phase.horDeg : -0.833;
+
     if (alt < hor - 1.2){
       const mAlpha = smoothstep((-alt - 2) / 6);
-      const nf = Math.max(0.05, Math.min(0.95, phase.nightFrac));
-      const mx = W * (0.86 - nf * 0.72);
-      const my = H * (0.28 - Math.sin(nf * Math.PI) * 0.19) - parallax * 0.12;
-      const il = Math.max(0.18, (phase.moonIllum || 50) / 100);
+      const nf = Math.max(0.06, Math.min(0.94, phase.nightFrac));
+      const mx = W * (0.84 - nf * 0.68);
+      const my = H * (0.27 - Math.sin(nf * Math.PI) * 0.17) - parallax * 0.10;
+      const il = Math.max(0.20, (phase.moonIllum || 50) / 100);
       if (clearSky){
         ctx.save();
-        ctx.globalAlpha = mAlpha * (0.45 + 0.55 * il);
-        ctx.drawImage(moonSprite, mx - 120, my - 120, 240, 240);
+        ctx.globalAlpha = mAlpha * (0.48 + 0.52 * il);
+        ctx.drawImage(moonSprite, mx - 140, my - 140, 280, 280);
         ctx.globalAlpha = mAlpha;
-        const R = 17;
-        /* دیسک تاریک ماه (نور زمین‌تاب بسیار ملایم) */
-        ctx.fillStyle = 'rgba(20,34,64,.82)';
+        const R = 19;
+        ctx.fillStyle = 'rgba(16,28,54,.84)';
         ctx.beginPath(); ctx.arc(mx, my, R, 0, Math.PI * 2); ctx.fill();
-        /* بخش روشن ماه مطابق فاز واقعی (moonFrac: 0=نو، 0.5=بدر) */
         ctx.save();
         ctx.beginPath(); ctx.arc(mx, my, R, 0, Math.PI * 2); ctx.clip();
         const mf = phase.moonFrac || 0.5;
         const waxing = mf < 0.5;
-        const cosP = Math.cos(mf * Math.PI * 2);  // +1 نو، -1 بدر
-        ctx.fillStyle = '#eef4ff';
+        const cosP = Math.cos(mf * Math.PI * 2);
+        const mg = ctx.createRadialGradient(mx - 4, my - 4, 2, mx, my, R * 1.2);
+        mg.addColorStop(0, '#f8fbff'); mg.addColorStop(0.75, '#dce7fa'); mg.addColorStop(1, '#b6c8e8');
+        ctx.fillStyle = mg;
         ctx.beginPath();
         ctx.arc(mx, my, R, waxing ? -Math.PI / 2 : Math.PI / 2, waxing ? Math.PI / 2 : 3 * Math.PI / 2, false);
         ctx.ellipse(mx, my, Math.abs(cosP) * R, R, 0, waxing ? Math.PI / 2 : -Math.PI / 2, waxing ? -Math.PI / 2 : Math.PI / 2, (waxing ? cosP > 0 : cosP < 0));
         ctx.fill();
-        /* دهانه‌های ظریف روی بخش روشن */
-        ctx.fillStyle = 'rgba(135,162,210,.26)';
-        ctx.beginPath(); ctx.arc(mx - 4.5, my - 3.5, 3.2, 0, 7); ctx.fill();
-        ctx.beginPath(); ctx.arc(mx + 5.2, my + 4.2, 2.3, 0, 7); ctx.fill();
-        ctx.beginPath(); ctx.arc(mx + 1.5, my - 7.5, 1.7, 0, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(118,142,188,.24)';
+        ctx.beginPath(); ctx.ellipse(mx - 5, my - 3, 5.5, 4.2, -0.3, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(mx + 5, my + 4, 4.2, 3.2, 0.4, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(mx + 1.5, my - 8, 2.2, 0, 7); ctx.fill();
         ctx.restore();
         ctx.restore();
       } else {
-        ctx.globalAlpha = 0.16 * mAlpha * il;
-        ctx.drawImage(moonSprite, mx - 95, my - 95, 190, 190);
+        ctx.globalAlpha = 0.22 * mAlpha * il;
+        ctx.drawImage(moonSprite, mx - 115, my - 115, 230, 230);
         ctx.globalAlpha = 1;
       }
       return;
     }
-    /* ── خورشید در روز / طلوع / غروب ── */
+
     const sAlpha = smoothstep((alt + 4) / 7);
     if (sAlpha <= 0.01) return;
-    const df = Math.max(0.02, Math.min(0.98, phase.dayFrac));
-    const sx = W * (0.88 - df * 0.76);
-    const sy = H * (0.34 - Math.sin(df * Math.PI) * 0.26) - parallax * 0.12;
-    const warm = alt < 10;
+    const df = Math.max(0.04, Math.min(0.96, phase.dayFrac));
+    const sx = W * (0.85 - df * 0.70);
+    const sy = H * (0.32 - Math.sin(df * Math.PI) * 0.23) - parallax * 0.10;
+    const warm = alt < 11;
+    const halo = warm ? warmSunSprite : sunSprite;
+    const breathe = 1 + 0.025 * Math.sin(now / 2600);
+
     if (clearSky){
       ctx.save();
-      ctx.globalAlpha = sAlpha;
-      const pulse = 1 + 0.04 * Math.sin(now / 1500);
-      const halo = warm ? warmSunSprite : sunSprite;
-      ctx.drawImage(halo, sx - 175 * pulse, sy - 175 * pulse, 350 * pulse, 350 * pulse);
-      const rot = now / 24000;
-      const nRays = 10, rayR = warm ? 38 : 34, rayLen = warm ? 12 : 10;
-      ctx.strokeStyle = warm ? 'rgba(255,212,150,.72)' : 'rgba(255,234,168,.76)';
-      ctx.lineWidth = 4.4;
-      ctx.lineCap = 'round';
-      for (let i = 0; i < nRays; i++){
-        const a1 = rot + i * Math.PI * 2 / nRays;
+      ctx.globalCompositeOperation = 'screen';
+      const rayAlpha = (mode.cat === 'partly' ? 0.12 : 0.08) * sAlpha;
+      const rayCol = warm ? '255,198,142' : '232,244,255';
+      for (let i = 0; i < 5; i++){
+        const ang = 0.52 + i * 0.26 + Math.sin(now / 9000 + i * 1.4) * 0.05;
+        const spread = 0.075 + (i % 2) * 0.04;
+        const len = Math.max(W, H) * 0.95;
+        const rg = ctx.createLinearGradient(sx, sy, sx + Math.cos(ang) * len, sy + Math.sin(ang) * len);
+        rg.addColorStop(0, 'rgba(' + rayCol + ',' + rayAlpha.toFixed(3) + ')');
+        rg.addColorStop(0.55, 'rgba(' + rayCol + ',' + (rayAlpha * 0.32).toFixed(3) + ')');
+        rg.addColorStop(1, 'rgba(' + rayCol + ',0)');
+        ctx.fillStyle = rg;
         ctx.beginPath();
-        ctx.moveTo(sx + Math.cos(a1) * rayR, sy + Math.sin(a1) * rayR);
-        ctx.lineTo(sx + Math.cos(a1) * (rayR + rayLen), sy + Math.sin(a1) * (rayR + rayLen));
-        ctx.stroke();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + Math.cos(ang - spread) * len, sy + Math.sin(ang - spread) * len);
+        ctx.lineTo(sx + Math.cos(ang + spread) * len, sy + Math.sin(ang + spread) * len);
+        ctx.closePath();
+        ctx.fill();
       }
-      ctx.fillStyle = warm ? '#ffdfb2' : '#fff0be';
-      ctx.beginPath(); ctx.arc(sx, sy, warm ? 23 : 20, 0, 7); ctx.fill();
+      ctx.globalAlpha = sAlpha * 0.95;
+      const sz = (warm ? 460 : 410) * breathe;
+      ctx.drawImage(halo, sx - sz / 2, sy - sz / 2, sz, sz);
+      const cx = W * 0.5, cy = H * 0.5;
+      const fx1 = sx + (cx - sx) * 0.55, fy1 = sy + (cy - sy) * 0.55;
+      const fx2 = sx + (cx - sx) * 1.18, fy2 = sy + (cy - sy) * 1.18;
+      ctx.globalAlpha = sAlpha * 0.34;
+      ctx.drawImage(flareSprite, fx1 - 42, fy1 - 42, 84, 84);
+      ctx.globalAlpha = sAlpha * 0.22;
+      ctx.drawImage(flareSprite, fx2 - 26, fy2 - 26, 52, 52);
       ctx.restore();
     } else {
-      ctx.globalAlpha = 0.14 * sAlpha;
-      ctx.drawImage(warm ? warmSunSprite : sunSprite, sx - 120, sy - 120, 240, 240);
-      ctx.globalAlpha = 1;
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = 0.22 * sAlpha;
+      ctx.drawImage(halo, sx - 190, sy - 190, 380, 380);
+      ctx.restore();
     }
   }
+
+  function drawHorizonLandscape(){
+    if (!ridgePts.length) return;
+    const pi = phaseInfo();
+    const isMount = (phase.elev || 0) >= 350;
+    const baseCol = pi.nightW >= 0.5 ? [10, 18, 36]
+      : pi.twiW >= 0.4 ? [38, 32, 56]
+      : ['rain', 'storm', 'cloudy'].includes(mode.cat) ? [28, 42, 66] : [32, 62, 108];
+    for (let layer = 0; layer < 3; layer++){
+      const pts = ridgePts[layer];
+      const baseY = H * (0.76 + layer * 0.065) - parallax * (0.04 + layer * 0.03);
+      const amp = H * (isMount ? (0.11 - layer * 0.022) : (0.035 - layer * 0.007));
+      const shade = 1 - layer * 0.24;
+      const al = (mode.cat === 'fog' ? 0.16 : 0.26) + layer * 0.10;
+      ctx.fillStyle = rgba([baseCol[0] * shade, baseCol[1] * shade, baseCol[2] * shade], al.toFixed(2));
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      for (let i = 0; i < pts.length; i++){
+        ctx.lineTo(pts[i].t * W, baseY - pts[i].v * amp);
+      }
+      ctx.lineTo(W, H);
+      ctx.closePath();
+      ctx.fill();
+    }
+  }
+
   function drawClouds(dt){
     for (let i = 0; i < clouds.length; i++){
       const c = clouds[i];
       c.x += c.v * dt;
-      if (c.x > W + c.w * 0.4) c.x = -c.w;
-      if (c.x < -c.w * 1.1) c.x = W + c.w * 0.2;
-      const pic = cloudPic(Math.round(c.w / 24) * 24, Math.round(c.h / 20) * 20, c.tone);
+      if (c.x > W + c.w * 0.25) c.x = -c.w * 1.05;
+      if (c.x < -c.w * 1.15) c.x = W + c.w * 0.15;
+      const pic = getVolCloud(c.variant, c.tone);
       ctx.globalAlpha = c.a;
-      ctx.drawImage(pic, c.x, c.y + parallax * 0.18, c.w, c.h);
+      ctx.drawImage(pic, c.x, c.y + parallax * 0.16, c.w, c.h);
     }
     if (mists.length){
       const pi = phaseInfo();
-      const mCol = pi.nightW >= 0.5 ? '140,164,200' : '212,226,246';
-      const mOp  = pi.nightW >= 0.5 ? 0.11 : 0.17;
+      const mCol = pi.nightW >= 0.5 ? '118,144,186' : pi.twiW >= 0.45 ? '212,172,168' : '206,222,242';
       for (const m of mists){
         m.x += m.v * dt;
         if (m.x > W) m.x = -m.w;
         if (m.x < -m.w) m.x = W;
-        const gr = ctx.createLinearGradient(m.x, m.y, m.x + m.w, m.y);
-        gr.addColorStop(0, 'rgba(' + mCol + ',0)');
-        gr.addColorStop(0.5, 'rgba(' + mCol + ',' + mOp + ')');
+        const gr = ctx.createRadialGradient(m.x + m.w * 0.5, m.y + m.h * 0.5, m.h * 0.1,
+                                            m.x + m.w * 0.5, m.y + m.h * 0.5, m.w * 0.52);
+        gr.addColorStop(0, 'rgba(' + mCol + ',' + m.op + ')');
+        gr.addColorStop(0.6, 'rgba(' + mCol + ',' + (m.op * 0.45).toFixed(3) + ')');
         gr.addColorStop(1, 'rgba(' + mCol + ',0)');
         ctx.fillStyle = gr;
         ctx.fillRect(m.x, m.y, m.w, m.h);
@@ -4792,69 +5209,121 @@ const SKYBG = (() => {
     }
     ctx.globalAlpha = 1;
   }
+
   function drawRain(dt){
     if (!drops.length) return;
-    const slant = Math.min(2.0, mode.wind / 24);
-    const nightDim = phaseInfo().nightW >= 0.5 ? 0.72 : 1;
-    for (let pass = 0; pass < 2; pass++){
-      const near = pass === 1;
-      ctx.strokeStyle = near
-        ? ('rgba(186,226,255,' + (0.64 * nightDim).toFixed(2) + ')')
-        : ('rgba(148,198,244,' + (0.32 * nightDim).toFixed(2) + ')');
-      ctx.lineWidth = near ? 1.65 : 1.0;
+    const slant = Math.min(2.2, 0.28 + (mode.wind || 0) / 18);
+    const nightDim = phaseInfo().nightW >= 0.5 ? 0.68 : 1;
+    const alphas = [0.18, 0.36, 0.56];
+    const widths = [0.8, 1.2, 1.7];
+    for (let depth = 0; depth < 3; depth++){
+      ctx.strokeStyle = 'rgba(186,224,255,' + (alphas[depth] * nightDim).toFixed(2) + ')';
+      ctx.lineWidth = widths[depth];
       ctx.beginPath();
       for (const d of drops){
-        if ((d.w > 1.4) !== near) continue;
+        if (d.depth !== depth) continue;
         ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x - slant * d.len * 0.36, d.y + d.len);
+        ctx.lineTo(d.x - slant * d.len * 0.34, d.y + d.len);
         d.y += d.v * dt;
-        d.x -= slant * d.v * dt * 0.36;
-        if (d.y > H){ d.y = -14; d.x = Math.random() * (W + 80); }
-        if (d.x < -20) d.x = W + 10;
+        d.x -= slant * d.v * dt * 0.34;
+        if (d.y > H){ d.y = -20; d.x = Math.random() * (W + 120); }
+        if (d.x < -30) d.x = W + 20;
       }
       ctx.stroke();
     }
+    for (const b of bokehDrops){
+      b.y += b.v * dt;
+      if (b.y > H + b.r){ b.y = -b.r; b.x = Math.random() * W; }
+      const gr = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+      gr.addColorStop(0, 'rgba(210,236,255,' + (b.a * nightDim).toFixed(3) + ')');
+      gr.addColorStop(0.7, 'rgba(170,214,255,' + (b.a * 0.5 * nightDim).toFixed(3) + ')');
+      gr.addColorStop(1, 'rgba(170,214,255,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    }
   }
+
   function drawSnow(now, dt){
     if (!flakes.length) return;
-    ctx.fillStyle = '#edf7ff';
     for (const f of flakes){
-      const sway = Math.sin(now / 1100 + f.ph) * f.amp;
-      ctx.globalAlpha = f.o;
+      const sway = Math.sin(now / 1200 + f.ph) * f.amp;
+      const sx = f.x + sway;
+      if (f.soft){
+        const gr = ctx.createRadialGradient(sx, f.y, 0, sx, f.y, f.r);
+        gr.addColorStop(0, 'rgba(242,250,255,' + f.o + ')');
+        gr.addColorStop(1, 'rgba(242,250,255,0)');
+        ctx.fillStyle = gr;
+      } else {
+        ctx.fillStyle = 'rgba(240,248,255,' + f.o + ')';
+      }
       ctx.beginPath();
-      ctx.arc(f.x + sway, f.y, f.r, 0, 7);
+      ctx.arc(sx, f.y, f.r, 0, Math.PI * 2);
       ctx.fill();
       f.y += f.v * dt;
-      if (f.y > H + 6){ f.y = -6; f.x = Math.random() * W; }
+      if (f.y > H + f.r){ f.y = -f.r; f.x = Math.random() * W; }
     }
-    ctx.globalAlpha = 1;
   }
+
   function drawBolts(now){
-    if (mode.cat === 'storm' && !bolts.length && Math.random() < 0.0038){
-      const x = W * (0.15 + Math.random() * 0.7);
-      const pts = [[x, 0]];
-      let y = 0, cx = x;
-      while (y < H * (0.3 + Math.random() * 0.3)){
-        y += 26 + Math.random() * 34;
-        cx += (Math.random() - 0.5) * 46;
-        pts.push([cx, y]);
+    if (mode.cat === 'storm'){
+      if (!flashes.length && Math.random() < 0.0085){
+        flashes.push({x: W * (0.15 + Math.random() * 0.7), y: H * (0.08 + Math.random() * 0.24),
+                      r: Math.max(W, H) * (0.28 + Math.random() * 0.2), t: now, dur: 280 + Math.random() * 220});
       }
-      bolts.push({pts, t: now, dur: 260 + Math.random() * 190});
+      if (!bolts.length && Math.random() < 0.0032){
+        const x = W * (0.18 + Math.random() * 0.64);
+        const pts = [[x, 0]], branches = [];
+        let y = 0, cx = x;
+        while (y < H * (0.34 + Math.random() * 0.26)){
+          y += 22 + Math.random() * 30;
+          cx += (Math.random() - 0.5) * 44;
+          pts.push([cx, y]);
+          if (Math.random() < 0.35 && y > 40){
+            const br = [[cx, y]];
+            let bx = cx, by = y;
+            for (let k = 0; k < 3; k++){ by += 16 + Math.random() * 20; bx += (Math.random() < 0.5 ? -1 : 1) * (14 + Math.random() * 24); br.push([bx, by]); }
+            branches.push(br);
+          }
+        }
+        bolts.push({pts, branches, t: now, dur: 290 + Math.random() * 180});
+      }
+    }
+    for (let i = flashes.length - 1; i >= 0; i--){
+      const f = flashes[i], p = (now - f.t) / f.dur;
+      if (p >= 1){ flashes.splice(i, 1); continue; }
+      const a = Math.sin(p * Math.PI) * (p < 0.35 ? 1 : 0.55);
+      const gr = ctx.createRadialGradient(f.x, f.y, 10, f.x, f.y, f.r);
+      gr.addColorStop(0, 'rgba(205,222,255,' + (0.32 * a).toFixed(3) + ')');
+      gr.addColorStop(0.5, 'rgba(146,174,235,' + (0.12 * a).toFixed(3) + ')');
+      gr.addColorStop(1, 'rgba(120,150,220,0)');
+      ctx.fillStyle = gr;
+      ctx.fillRect(0, 0, W, H);
     }
     for (let i = bolts.length - 1; i >= 0; i--){
-      const b = bolts[i];
-      const p = (now - b.t) / b.dur;
+      const b = bolts[i], p = (now - b.t) / b.dur;
       if (p >= 1){ bolts.splice(i, 1); continue; }
-      const a = p < 0.15 ? p / 0.15 : 1 - (p - 0.15) / 0.85;
-      ctx.fillStyle = 'rgba(204,224,255,' + (0.09 * a).toFixed(3) + ')';
+      const a = p < 0.14 ? p / 0.14 : Math.pow(1 - (p - 0.14) / 0.86, 1.5);
+      ctx.fillStyle = 'rgba(208,226,255,' + (0.11 * a).toFixed(3) + ')';
       ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(242,248,255,' + (0.85 * a).toFixed(2) + ')';
+      ctx.save();
+      ctx.shadowColor = 'rgba(145,196,255,.9)';
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = 'rgba(246,250,255,' + (0.92 * a).toFixed(2) + ')';
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       b.pts.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
       ctx.stroke();
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = 'rgba(218,236,255,' + (0.65 * a).toFixed(2) + ')';
+      b.branches.forEach(br => {
+        ctx.beginPath();
+        br.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.stroke();
+      });
+      ctx.restore();
     }
   }
+
   let dprQ = 1, slowN = 0, lastDraw = 0;
   function frame(now){
     if (!run){ raf = null; return; }
@@ -4867,15 +5336,15 @@ const SKYBG = (() => {
     drawStars(now, dt);
     drawSunMoon(now);
     drawClouds(dt);
+    drawHorizonLandscape();
     drawRain(dt);
     drawSnow(now, dt);
     drawBolts(now);
-    /* لایهٔ خوانایی ملایم‌تر در شب تا عمق واقعی آسمان شب حفظ شود */
     const isDark = phaseInfo().nightW >= 0.5;
     const sc = ctx.createLinearGradient(0, 0, 0, H);
-    sc.addColorStop(0, isDark ? 'rgba(4,8,18,.12)' : 'rgba(8,15,28,.18)');
-    sc.addColorStop(0.55, isDark ? 'rgba(4,8,18,.18)' : 'rgba(8,15,28,.24)');
-    sc.addColorStop(1, isDark ? 'rgba(3,6,14,.28)' : 'rgba(6,12,24,.32)');
+    sc.addColorStop(0, isDark ? 'rgba(4,9,20,.16)' : 'rgba(7,15,30,.24)');
+    sc.addColorStop(0.52, isDark ? 'rgba(4,9,20,.22)' : 'rgba(7,15,30,.30)');
+    sc.addColorStop(1, isDark ? 'rgba(3,6,14,.34)' : 'rgba(5,11,22,.42)');
     ctx.fillStyle = sc;
     ctx.fillRect(0, 0, W, H);
     if (gap > 65){ slowN++; } else if (slowN > 0){ slowN--; }
@@ -4886,10 +5355,11 @@ const SKYBG = (() => {
   }
 
   function resize(){
-    W = cv.width = Math.floor(innerWidth * Math.min(2, devicePixelRatio || 1) * (dprQ || 1));
-    H = cv.height = Math.floor(innerHeight * Math.min(2, devicePixelRatio || 1) * (dprQ || 1));
+    W = cv.width = Math.floor(innerWidth * Math.min(1.6, devicePixelRatio || 1) * (dprQ || 1));
+    H = cv.height = Math.floor(innerHeight * Math.min(1.6, devicePixelRatio || 1) * (dprQ || 1));
     cv.style.width = innerWidth + 'px';
     cv.style.height = innerHeight + 'px';
+    buildRidges();
     buildParticles();
   }
   function setWeather(o){
@@ -4919,7 +5389,6 @@ const SKYBG = (() => {
     reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     makeSprites();
     resize();
-    /* هماهنگی فوری با ساعت واقعیِ مکان انتخابی کاربر از همان فریم اول */
     const loc0 = (typeof savedInitialLoc === 'function') ? savedInitialLoc() : {lat: 36.901, lon: 50.6758, elev: 0};
     const sNow = (typeof solarNowFor === 'function') ? solarNowFor(loc0) : {alt: -20, horDeg: -0.833, pm: false, dayFrac: 0.5, nightFrac: 0.5, moonFrac: 0.5, moonIllum: 50, elev: 0};
     setWeather({cat: 'partly', alt: sNow.alt, horDeg: sNow.horDeg, pm: sNow.pm, dayFrac: sNow.dayFrac, nightFrac: sNow.nightFrac, moonFrac: sNow.moonFrac, moonIllum: sNow.moonIllum, elev: sNow.elev});
@@ -4962,7 +5431,7 @@ const SKYBG = (() => {
 
 /* ---------- تنظیمات برنامه ---------- */
 const SET = {intTemp: true, unit: 'c', bgAnim: true, pageFlip: true, autoUpd: true, auto30: false, defLoc: null,
-             windUnit: 'ms', presUnit: 'hPa', rainUnit: 'mm', viewMode: 'auto'};   /* v4.7: viewMode = auto | desktop | mobile */
+             windUnit: 'ms', presUnit: 'hPa', rainUnit: 'mm', viewMode: 'auto', mascot: true, mascotVoice: true};   /* v4.7: viewMode = auto | desktop | mobile */
 function loadSet(){
   try { Object.assign(SET, JSON.parse(localStorage.getItem('nw_set') || '{}')); } catch (e){}
   SET.windUnit = 'ms';   /* v3.1.3: واحد باد همیشه متر بر ثانیه است؛ انتخاب قدیمی نادیده گرفته می‌شود */
@@ -5016,6 +5485,7 @@ function applySet(){
   if (typeof SKYBG !== 'undefined' && SKYBG) SKYBG.setEnabled(SET.bgAnim);
   if (SET.auto30 && ST.data){ startAuto30(); } else stopAuto30();
   applyViewMode(false);
+  if (typeof NARUTO !== 'undefined' && NARUTO) NARUTO.applyVis();
 }
 /* نمایش دما مطابق تنظیمات: عدد صحیح + واحد */
 /* U4-fix: مخزن واحدها — داخل برنامه همه SI؛ نمایش از اینجا عبور می‌کند */
@@ -6493,9 +6963,16 @@ function renderHealth(){
 }
 
 /* ═══════════ ناوبری و نوار بالا ═══════════ */
-function goPage(p){
+function goPage(p, slideDir){
   ST.page = p;
-  document.querySelectorAll('.page').forEach(e => e.classList.toggle('on', e.id === 'pg-' + p));
+  document.querySelectorAll('.page').forEach(e => {
+    const on = e.id === 'pg-' + p;
+    e.classList.toggle('on', on);
+    if (on && slideDir && SET.pageFlip !== false){
+      e.style.animation = (slideDir > 0 ? 'tabSlideNext' : 'tabSlidePrev') + ' .26s cubic-bezier(.22,1,.36,1) both';
+      setTimeout(() => { e.style.animation = ''; }, 300);
+    }
+  });
   document.querySelectorAll('.btab, .dtab').forEach(e => e.classList.toggle('on', e.dataset.p === p));
   if (p === 'days') renderDays();
   if (p === 'details') renderDetails();
@@ -6503,6 +6980,7 @@ function goPage(p){
   if (p === 'astro') renderAstro();
   if (p === 'map') renderMap();
   window.scrollTo({top: 0});
+  if (typeof NARUTO !== 'undefined' && NARUTO && NARUTO.onPageChange) NARUTO.onPageChange();
 }
 function renderTopbar(){
   const Lc = L();
@@ -7053,6 +7531,7 @@ function renderAll(){
   if (ST.page === 'map') renderMap();
   if (ST.page === 'astro') renderAstro();
   applySky();
+  if (typeof NARUTO !== 'undefined' && NARUTO) NARUTO.syncWeather();
 }
 
 /* A2 — پل Back اندروید: MainActivity این تابع را صدا می‌زند.
@@ -7062,6 +7541,7 @@ window.__appBack = function(){
     const ls = document.getElementById('loc-sheet'), ss = document.getElementById('set-sheet');
     if (ls && ls.classList.contains('open')){ closeSheet(); return 'closed'; }
     if (ss && ss.classList.contains('open')){ closeSet(); return 'closed'; }
+    if (typeof NARUTO !== 'undefined' && NARUTO && NARUTO.isOpen()){ NARUTO.closeChat(); return 'closed'; }
     if (typeof ST !== 'undefined' && ST.data && ST.page && ST.page !== 'home'){
       goPage('home'); return 'closed';
     }
@@ -7189,7 +7669,11 @@ function renderSettings(){
     + row('bgAnim', 'spark', 'پس‌زمینه زنده',
           'آسمان متحرک مطابق وضعیت فعلی و ساعت روز (خورشید، ماه، ابر، بارش، برف، ستاره) — خاموش‌کردن باتری را کمتر مصرف می‌کند')
     + row('pageFlip', 'chart', 'انیمیشن ورق‌خوردن',
-          'جابه‌جایی نرم صفحه‌ها هنگام تعویض مکان و سوایپ')
+          'جابه‌جایی نرم صفحه‌ها هنگام سوایپ بین تب‌ها و تعویض مکان')
+    + row('mascot', 'spark', 'دستیار انیمه‌ای (ناروتو)',
+          'نمایش ناروتوی نشسته روی کاشی احساس واقعی دما و چت هوشمند هواشناسی')
+    + row('mascotVoice', 'wind', 'پخش صوتی پاسخ‌های ناروتو',
+          'خواندن خودکار جواب‌ها با صدای فارسی (در مرورگرهای پشتیبانی‌کننده)')
     + '<div class="set-group">مکان و آپدیت</div>'
     + '<div class="set-row" onclick="pickDefLoc()">'
     + '<div class="ic">' + svgIc('pin') + '</div>'
@@ -7359,34 +7843,37 @@ async function boot(){
   }
 }
 
-/* ═══ سوایپ افقی بین مکان‌ها (سبک اکوودر) ═══ */
+/* ═══ v4.9: سوایپ افقی برای جابه‌جایی بین تب‌ها (به‌جای تعویض مکان) ═══ */
 (function(){
-  let sx = null, sy = null, swiping = false;
+  const TABS = ['home', 'days', 'details', 'map', 'astro', 'health'];
+  let sx = null, sy = null, swiping = false, blocked = false;
   document.addEventListener('touchstart', e => {
-    if (e.touches.length !== 1) { sx = null; return; }
+    if (e.touches.length !== 1){ sx = null; return; }
+    const el = e.target;
+    blocked = !!(el && el.closest && el.closest('.mgscroll, .hstrip, .mtx, .mapview, .nr-actor, .nr-chat, .nr-chips, input, .rsl, select, textarea'));
+    if (blocked){ sx = null; return; }
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = false;
   }, {passive: true});
   document.addEventListener('touchmove', e => {
-    if (sx === null) return;
+    if (sx === null || blocked) return;
     const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6){
-      /* فقط اگر روی عنصر اسکرولی افقی نیست */
-      const el = document.elementFromPoint(e.touches[0].clientX, e.touches[0].clientY);
-      if (!el || !el.closest('.mgscroll, .hstrip, .mtx, .mapview, input, .rsl')) swiping = true;
-    }
+    if (Math.abs(dy) > 36 && Math.abs(dy) > Math.abs(dx)){ blocked = true; swiping = false; return; }
+    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.65) swiping = true;
   }, {passive: true});
   document.addEventListener('touchend', e => {
-    if (!swiping || sx === null || !ST.data || ST.page === 'map' || sheetOpen()) { sx = null; swiping = false; return; }
+    const narutoOpen = (typeof NARUTO !== 'undefined' && NARUTO && NARUTO.isOpen());
+    if (!swiping || blocked || sx === null || !ST.data || sheetOpen() || narutoOpen){
+      sx = null; swiping = false; blocked = false; return;
+    }
     const dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) < 70){ sx = null; swiping = false; return; }
-    const n = ST.data.locations.length;
-    if (n <= 1){ sx = null; swiping = false; return; }
-    /* راست‌به‌چپ: کشیدن به راست = مکان بعدی (در RTL جهت طبیعی) */
-    const dir = dx < 0 ? -1 : 1;
-    const next = (ST.loc + dir + n) % n;
-    pickLocIndex(next);
-    toast(ST.data.locations[next].name);
-    sx = null; swiping = false;
+    if (Math.abs(dx) < 64){ sx = null; swiping = false; return; }
+    const cur = TABS.indexOf(ST.page || 'home');
+    /* در چیدمان راست‌به‌چپ: تب‌ها از راست به چپ (خانه → روزها → جزئیات → نقشه → نجوم → سلامت)؛
+       کشیدن صفحه به راست = رفتن به تب بعدی (سمت چپ)، کشیدن به چپ = برگشت به تب قبلی (سمت راست) */
+    const step = dx > 0 ? 1 : -1;
+    const next = cur + step;
+    if (next >= 0 && next < TABS.length) goPage(TABS[next], step);
+    sx = null; swiping = false; blocked = false;
   }, {passive: true});
 })();
 
@@ -7444,7 +7931,891 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   });
 }
 
-window.addEventListener('DOMContentLoaded', boot);
+
+/* ═══════════ v4.9.1: دستیار چیبی ناروتو (سبک شیپودن بانمک، نشسته روی کاشی احساس واقعی دما) ═══════════ */
+const NARUTO = (() => {
+  let perch, actor, bubble, chatWrap, msgsEl, inpEl, subEl, spkBtn, micBtn;
+  let open = false, voiceOn = true, talking = false, speaking = false;
+  let state = 'sit', loopTimer = null, revertTimer = null, quipTimer = null, bubbleHideTimer = null, lastReaction = '', greeted = false;
+  const STATE_INTERVAL_MS = 30000;   // تغییر حالت و واکنش هر ۳۰ ثانیه بدون متن
+  const BUBBLE_INTERVAL_MS = 40000;  // نمایش پیام ثابت هر ۴۰ ثانیه
+  const BUBBLE_DURATION_MS = 6000;   // مدت نمایش حباب پیام روی صفحه
+  const BUBBLE_MSG = 'هر سوالی داری ازم بپرس';
+  let wxMood = 'partly', isNight = false, recog = null, listening = false;
+  let audioCtx = null;
+
+  /* ── آواتار چیبی ناروتو شیپودن (مطابق طرح مرجع: کت مشکی-نارنجی با زیپ، هدبند مشکی با پلاک فلزی و ۳ پرچ، چشم‌های درشت آبی براق) ── */
+  function narutoSVG(mini){
+    const uid = mini ? 'nrm' : 'nrf';
+    const vb = mini ? '14 8 112 126' : '0 0 140 176';
+    return '<svg class="nr-svg" viewBox="' + vb + '" aria-hidden="true">'
+      + '<defs>'
+      + '<linearGradient id="' + uid + '_hair" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0%" stop-color="#ffec78"/><stop offset="52%" stop-color="#f8c838"/><stop offset="100%" stop-color="#e39e1a"/></linearGradient>'
+      + '<linearGradient id="' + uid + '_skin" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0%" stop-color="#ffedd9"/><stop offset="72%" stop-color="#fbd6b5"/><stop offset="100%" stop-color="#f0bd94"/></linearGradient>'
+      + '<linearGradient id="' + uid + '_org" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0%" stop-color="#f78e31"/><stop offset="100%" stop-color="#db6516"/></linearGradient>'
+      + '<linearGradient id="' + uid + '_blk" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0%" stop-color="#3a3638"/><stop offset="100%" stop-color="#221f21"/></linearGradient>'
+      + '<linearGradient id="' + uid + '_plate" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0%" stop-color="#f5f8fc"/><stop offset="48%" stop-color="#d2dae4"/><stop offset="100%" stop-color="#9ca7b5"/></linearGradient>'
+      + '<linearGradient id="' + uid + '_iris" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0%" stop-color="#175278"/><stop offset="52%" stop-color="#2984b2"/><stop offset="100%" stop-color="#60c4ea"/></linearGradient>'
+      + '<radialGradient id="' + uid + '_blush" cx="50%" cy="50%" r="50%">'
+      + '<stop offset="0%" stop-color="#ff8c9e" stop-opacity=".42"/><stop offset="100%" stop-color="#ff8c9e" stop-opacity="0"/></radialGradient>'
+      + '<radialGradient id="' + uid + '_ras" cx="50%" cy="50%" r="50%">'
+      + '<stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#7ce8ff"/><stop offset="85%" stop-color="#1cb5ff" stop-opacity=".75"/><stop offset="100%" stop-color="#1cb5ff" stop-opacity="0"/></radialGradient>'
+      + '</defs>'
+      + '<g class="nr-whole">'
+      /* هاله چاکرای آبی هنگام تکنیک مُهر دستی */
+      + '<g class="nr-acc nr-aura">'
+      + '<ellipse class="nr-aura-ring" cx="70" cy="98" rx="54" ry="64" fill="url(#' + uid + '_ras)" opacity=".45"/>'
+      + '</g>'
+      /* بند مشکی پشت هدبند (سمت راست مثل طرح مرجع) */
+      + '<g class="nr-tail">'
+      + '<path d="M103 70 Q116 83 115 107 Q105 102 99 82 Z" fill="url(#' + uid + '_blk)" stroke="#3b2514" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '</g>'
+      /* ── پاهای چیبی نشسته با شلوار نارنجی، بانداژ ران و صندل شینوبی ── */
+      + '<g class="nr-leg-l">'
+      + '<path d="M49 138 L67 138 L66 156 Q58 159 50 156 Z" fill="url(#' + uid + '_org)" stroke="#3b2514" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '<rect x="50" y="154" width="15" height="9" rx="3.2" fill="url(#' + uid + '_blk)" stroke="#3b2514" stroke-width="2.2"/>'
+      + '<ellipse cx="57.5" cy="164" rx="7.5" ry="4.2" fill="url(#' + uid + '_skin)" stroke="#3b2514" stroke-width="2"/>'
+      + '<path d="M51 162.5 Q57.5 160.5 64 162.5" fill="none" stroke="#221f21" stroke-width="2.4" stroke-linecap="round"/>'
+      + '</g>'
+      + '<g class="nr-leg-r">'
+      + '<path d="M73 138 L91 138 L90 156 Q82 159 74 156 Z" fill="url(#' + uid + '_org)" stroke="#3b2514" stroke-width="2.4" stroke-linejoin="round"/>'
+      /* بانداژ و غلاف کونای روی ران (مطابق تصویر) */
+      + '<rect x="74" y="143" width="16" height="7" rx="1.4" fill="#f3eee6" stroke="#3b2514" stroke-width="1.6"/>'
+      + '<line x1="74.5" y1="146.5" x2="89.5" y2="146.5" stroke="#3b2514" stroke-width="2.2"/>'
+      + '<rect x="89" y="142" width="4.5" height="10" rx="2" fill="#2b282a" stroke="#3b2514" stroke-width="1.6"/>'
+      + '<rect x="75" y="154" width="15" height="9" rx="3.2" fill="url(#' + uid + '_blk)" stroke="#3b2514" stroke-width="2.2"/>'
+      + '<ellipse cx="82.5" cy="164" rx="7.5" ry="4.2" fill="url(#' + uid + '_skin)" stroke="#3b2514" stroke-width="2"/>'
+      + '<path d="M76 162.5 Q82.5 160.5 89 162.5" fill="none" stroke="#221f21" stroke-width="2.4" stroke-linecap="round"/>'
+      + '</g>'
+      /* ── دست چپ (آستین مشکی + دست گرد چیبی) ── */
+      + '<g class="nr-arm-l">'
+      + '<path d="M48 110 Q36 116 36 131 Q41 135 48 132 L51 118 Z" fill="url(#' + uid + '_blk)" stroke="#3b2514" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '<circle cx="41.5" cy="134.5" r="6.5" fill="url(#' + uid + '_skin)" stroke="#3b2514" stroke-width="2.2"/>'
+      + '</g>'
+      /* ── تنه کت شیپودن (بالا مشکی، پایین نارنجی، زیپ نقره‌ای وسط + یقه کش‌باف مشکی) ── */
+      + '<path d="M47 108 Q70 102 93 108 L95 138 Q70 144 45 138 Z" fill="url(#' + uid + '_blk)" stroke="#3b2514" stroke-width="2.6" stroke-linejoin="round"/>'
+      /* پنل‌های نارنجی جلو سینه و شکم */
+      + '<path d="M48 121 L66.5 121 L66.5 137.5 Q56 138 47 135 Z" fill="url(#' + uid + '_org)" stroke="#3b2514" stroke-width="1.8" stroke-linejoin="round"/>'
+      + '<path d="M73.5 121 L92 121 L93 135 Q84 138 73.5 137.5 Z" fill="url(#' + uid + '_org)" stroke="#3b2514" stroke-width="1.8" stroke-linejoin="round"/>'
+      /* زیپ نقره‌ای عمودی وسط کت */
+      + '<rect x="67" y="109" width="6" height="31" rx="1.6" fill="#cbd5e1" stroke="#3b2514" stroke-width="1.8"/>'
+      + '<line x1="70" y1="110" x2="70" y2="139" stroke="#64748b" stroke-width="1"/>'
+      /* حاشیه مشکی پایین کت */
+      + '<path d="M45 135 Q70 141 95 135 L95 140 Q70 146 45 140 Z" fill="#2a2729" stroke="#3b2514" stroke-width="2.2"/>'
+      /* یقه کش‌باف بلند مشکی */
+      + '<path d="M51 101 Q70 107 89 101 L89 111 Q70 116 51 111 Z" fill="url(#' + uid + '_blk)" stroke="#3b2514" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '<g stroke="#4b464a" stroke-width="1.3" opacity=".8"><line x1="57" y1="104" x2="57" y2="112"/><line x1="63" y1="105" x2="63" y2="113"/><line x1="77" y1="105" x2="77" y2="113"/><line x1="83" y1="104" x2="83" y2="112"/></g>'
+      + '<rect x="68" y="108" width="4" height="6.2" rx="1.5" fill="#dde5ee" stroke="#3b2514" stroke-width="1.4"/>'
+      /* ── دست راست (با نشان گرد مارپیچ روی شانه مثل طرح مرجع!) ── */
+      + '<g class="nr-arm-r">'
+      + '<path d="M92 110 Q104 116 104 131 Q99 135 92 132 L89 118 Z" fill="url(#' + uid + '_blk)" stroke="#3b2514" stroke-width="2.4" stroke-linejoin="round"/>'
+      + '<ellipse cx="99.5" cy="119" rx="4.2" ry="5.2" fill="#e8dcc8" stroke="#3b2514" stroke-width="1.6"/>'
+      + '<path d="M98.5 119 a1.4 1.6 0 1 1 2 1.2" fill="none" stroke="#8b3a2b" stroke-width="1.2" stroke-linecap="round"/>'
+      + '<circle cx="98.5" cy="134.5" r="6.5" fill="url(#' + uid + '_skin)" stroke="#3b2514" stroke-width="2.2"/>'
+      + '</g>'
+      /* شال‌گردن زمستانی */
+      + '<g class="nr-acc nr-scarf">'
+      + '<path d="M49 101 Q70 112 91 101 Q93 109 86 112 Q70 120 54 112 Q47 109 49 101 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>'
+      + '<path d="M77 108 L85 125 L75 127 L71 111 Z" fill="#f87171" stroke="#7f1d1d" stroke-width="1.8"/>'
+      + '</g>'
+      /* ── موهای طلایی سیخ‌سیخی پرحجم (مطابق دقیق سیلوئت طرح مرجع) ── */
+      + '<path d="M29 66 L19 52 L30 45 L21 31 L39 30 L40 15 L56 24 L69 9 L81 24 L98 15 L99 30 L118 30 L108 45 L121 53 L109 66 L113 78 L103 82 L105 94 L94 94 L46 94 L35 94 L37 82 L27 78 Z" fill="url(#' + uid + '_hair)" stroke="#3b2514" stroke-width="2.6" stroke-linejoin="round"/>'
+      /* گوش‌های بامزه */
+      + '<ellipse cx="31" cy="79" rx="6.4" ry="7.4" fill="url(#' + uid + '_skin)" stroke="#3b2514" stroke-width="2.3"/>'
+      + '<path d="M30 76 Q33.5 79 31 82.5" fill="none" stroke="#8b5a3c" stroke-width="1.5" stroke-linecap="round"/>'
+      + '<ellipse cx="109" cy="79" rx="6.4" ry="7.4" fill="url(#' + uid + '_skin)" stroke="#3b2514" stroke-width="2.3"/>'
+      + '<path d="M110 76 Q106.5 79 109 82.5" fill="none" stroke="#8b5a3c" stroke-width="1.5" stroke-linecap="round"/>'
+      /* صورت گرد و تپل چیبی */
+      + '<path d="M33 67 C33 40 107 40 107 67 C107 93 91 104 70 104 C49 104 33 93 33 67 Z" fill="url(#' + uid + '_skin)" stroke="#3b2514" stroke-width="2.5"/>'
+      /* زلف‌های طلایی کوچک بغل گوش (زیر هدبند، دقیقاً مثل طرح مرجع) */
+      + '<path d="M33 61 L35 76 L40 68 L42 74 L44 61 Z" fill="url(#' + uid + '_hair)" stroke="#3b2514" stroke-width="1.9" stroke-linejoin="round"/>'
+      + '<path d="M107 61 L105 76 L100 68 L98 74 L96 61 Z" fill="url(#' + uid + '_hair)" stroke="#3b2514" stroke-width="1.9" stroke-linejoin="round"/>'
+      /* ── هدبند مشکی کونوها با پلاک فلزی خمیده و ۳ پرچ هر سمت ── */
+      + '<path d="M30 63 Q70 53 110 63 L111 49 Q70 38 29 49 Z" fill="url(#' + uid + '_blk)" stroke="#3b2514" stroke-width="2.5" stroke-linejoin="round"/>'
+      + '<path d="M45 45 Q70 39 95 45 L95 59 Q70 54 45 59 Z" fill="url(#' + uid + '_plate)" stroke="#3b2514" stroke-width="2.2" stroke-linejoin="round"/>'
+      + '<path d="M51 44 L59 43 L54 57 L47 58 Z" fill="#ffffff" opacity=".46"/>'
+      + '<g fill="#7b8796" stroke="#3b2514" stroke-width=".9">'
+      + '<circle cx="49" cy="47.8" r="1.45"/><circle cx="49" cy="51.8" r="1.45"/><circle cx="49" cy="55.8" r="1.45"/>'
+      + '<circle cx="91" cy="47.8" r="1.45"/><circle cx="91" cy="51.8" r="1.45"/><circle cx="91" cy="55.8" r="1.45"/>'
+      + '</g>'
+      /* نماد مارپیچ برگ کونوها */
+      + '<path d="M62.5 53.6 Q70 43.2 76.8 49.4 Q76.2 54.6 69.5 54 Q66.2 53.2 67.6 50.2 Q70.4 48.2 72.5 50.8 M76.8 49.4 L80.5 48.8 M62.5 53.6 L59.6 55.2" fill="none" stroke="#2c3138" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>'
+      /* چتری‌های سیخ‌سیخی بالای هدبند */
+      + '<path d="M27 50 L37 59 L42 44 L47 50 L50 38 Q70 33 90 38 L93 50 L98 44 L103 59 L113 50 Q94 31 70 30 Q46 31 27 50 Z" fill="url(#' + uid + '_hair)" stroke="#3b2514" stroke-width="2.2" stroke-linejoin="round"/>'
+      + '<path d="M47 36 Q70 29 93 36" fill="none" stroke="#fff9c4" stroke-width="2.5" stroke-linecap="round" opacity=".68"/>'
+      /* عینک آفتابی روی هدبند در هوای آفتابی */
+      + '<g class="nr-acc nr-sungear">'
+      + '<rect x="46" y="25" width="18" height="11" rx="4.8" fill="#1e40af" stroke="#fbbf24" stroke-width="1.8"/>'
+      + '<rect x="76" y="25" width="18" height="11" rx="4.8" fill="#1e40af" stroke="#fbbf24" stroke-width="1.8"/>'
+      + '<path d="M64 30.5 Q70 28 76 30.5" fill="none" stroke="#fbbf24" stroke-width="2"/>'
+      + '<line x1="49" y1="33" x2="55" y2="27" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" opacity=".88"/>'
+      + '<line x1="79" y1="33" x2="85" y2="27" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round" opacity=".88"/>'
+      + '</g>'
+      /* گونه‌های گل‌انداخته و ۳ خط سبیل بانمک ناروتو */
+      + '<ellipse cx="44" cy="87" rx="7.5" ry="4.5" fill="url(#' + uid + '_blush)"/>'
+      + '<ellipse cx="96" cy="87" rx="7.5" ry="4.5" fill="url(#' + uid + '_blush)"/>'
+      + '<g stroke="#6e4326" stroke-width="1.7" stroke-linecap="round" opacity=".82">'
+      + '<path d="M35.5 84.5 L44.5 85.4 M35 89 L44.5 89.2 M37.5 93.4 L45.5 92.5"/>'
+      + '<path d="M104.5 84.5 L95.5 85.4 M105 89 L95.5 89.2 M102.5 93.4 L94.5 92.5"/>'
+      + '</g>'
+      /* ── چشم‌های درشت و آبی براق دقیقاً مطابق طرح مرجع ── */
+      + '<g class="nr-eyes-open">'
+      + '<path d="M43 66.5 Q51.5 63.2 59.5 68.2" fill="none" stroke="#9e6210" stroke-width="2.3" stroke-linecap="round"/>'
+      + '<path d="M97 66.5 Q88.5 63.2 80.5 68.2" fill="none" stroke="#9e6210" stroke-width="2.3" stroke-linecap="round"/>'
+      /* چشم چپ */
+      + '<ellipse cx="52" cy="77.5" rx="8.8" ry="9.4" fill="#ffffff" stroke="#3b2514" stroke-width="1.4"/>'
+      + '<ellipse cx="52.6" cy="78" rx="6.6" ry="7.4" fill="url(#' + uid + '_iris)"/>'
+      + '<circle cx="52.6" cy="77.8" r="3.1" fill="#102536"/>'
+      + '<path d="M48.8 82.2 Q52.6 85.2 56.4 82.2" fill="none" stroke="#a6f0ff" stroke-width="2.1" stroke-linecap="round" opacity=".92"/>'
+      + '<circle cx="49.4" cy="74.4" r="2.7" fill="#ffffff"/>'
+      + '<circle cx="55.6" cy="81.6" r="1.15" fill="#ffffff"/>'
+      + '<path d="M42.2 75.8 Q52 65.5 61 74.8" fill="none" stroke="#2c1b10" stroke-width="3.1" stroke-linecap="round"/>'
+      /* چشم راست */
+      + '<ellipse cx="88" cy="77.5" rx="8.8" ry="9.4" fill="#ffffff" stroke="#3b2514" stroke-width="1.4"/>'
+      + '<ellipse cx="87.4" cy="78" rx="6.6" ry="7.4" fill="url(#' + uid + '_iris)"/>'
+      + '<circle cx="87.4" cy="77.8" r="3.1" fill="#102536"/>'
+      + '<path d="M83.6 82.2 Q87.4 85.2 91.2 82.2" fill="none" stroke="#a6f0ff" stroke-width="2.1" stroke-linecap="round" opacity=".92"/>'
+      + '<circle cx="84.2" cy="74.4" r="2.7" fill="#ffffff"/>'
+      + '<circle cx="90.4" cy="81.6" r="1.15" fill="#ffffff"/>'
+      + '<path d="M79 74.8 Q88 65.5 97.8 75.8" fill="none" stroke="#2c1b10" stroke-width="3.1" stroke-linecap="round"/>'
+      + '</g>'
+      /* چشم‌های خندان ^ ^ */
+      + '<g class="nr-eyes-happy" fill="none" stroke="#3b2514" stroke-width="3.1" stroke-linecap="round">'
+      + '<path d="M44 79 Q52 70 60 79"/><path d="M80 79 Q88 70 96 79"/>'
+      + '</g>'
+      /* چشم‌های خواب‌آلود و لم‌داده */
+      + '<g class="nr-eyes-sleep" fill="none" stroke="#4a2e1a" stroke-width="2.6" stroke-linecap="round">'
+      + '<path d="M44 78 Q52 83.5 60 78"/><path d="M80 78 Q88 83.5 96 78"/>'
+      + '</g>'
+      /* لبخند شیرین و دقیق مثل طرح مرجع */
+      + '<path class="nr-mouth-smile" d="M61 93.2 Q70 97.8 79 93.2" fill="none" stroke="#4d2c19" stroke-width="2.2" stroke-linecap="round"/>'
+      + '<g class="nr-mouth-open">'
+      + '<path d="M60 92 Q70 102.5 80 92 Q70 93.8 60 92 Z" fill="#e85d68" stroke="#4d2c19" stroke-width="1.8" stroke-linejoin="round"/>'
+      + '<path d="M65 97.8 Q70 95.4 75 97.8 Q70 100.2 65 97.8 Z" fill="#ffa3b5"/>'
+      + '</g>'
+      + '<ellipse class="nr-mouth-talk" cx="70" cy="95" rx="5.6" ry="4.2" fill="#e85d68" stroke="#4d2c19" stroke-width="1.7"/>'
+      /* ── چتر بارانی ── */
+      + '<g class="nr-acc nr-umbrella">'
+      + '<line x1="103" y1="132" x2="103" y2="12" stroke="#d8e6f6" stroke-width="2.6" stroke-linecap="round"/>'
+      + '<path d="M40 20 Q72 -8 128 20 Q114 14 103 19 Q88 14 74 19 Q58 14 40 20 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"/>'
+      + '<path d="M74 19 Q88 -1 103 19 Q88 14 74 19 Z" fill="#f78e31"/>'
+      + '<circle class="nr-drop" cx="50" cy="27" r="2.2" fill="#7fd4ff"/>'
+      + '<circle class="nr-drop d2" cx="118" cy="28" r="2.2" fill="#7fd4ff"/>'
+      + '<circle class="nr-drop d3" cx="24" cy="36" r="2" fill="#7fd4ff"/>'
+      + '</g>'
+      /* ── راسنگان درخشان نشسته ── */
+      + '<g class="nr-acc nr-rasengan">'
+      + '<circle cx="112" cy="116" r="18" fill="url(#' + uid + '_ras)"/>'
+      + '<g class="nr-ras-spin" fill="none" stroke="#e0f9ff" stroke-width="1.9" stroke-linecap="round">'
+      + '<path d="M103 116 A9 9 0 0 1 119 109"/><path d="M121 116 A9 9 0 0 1 105 123"/>'
+      + '<circle cx="112" cy="116" r="4.8" fill="#fff" opacity=".9"/>'
+      + '</g></g>'
+      /* ── کاسه رامن ایچیراکو ── */
+      + '<g class="nr-acc nr-ramen">'
+      + '<path d="M84 124 h30 a14 12 0 0 1 -30 0 z" fill="#fff" stroke="#ea580c" stroke-width="2"/>'
+      + '<line x1="86" y1="128" x2="112" y2="128" stroke="#ef4444" stroke-width="2.2"/>'
+      + '<circle cx="99" cy="123" r="4.5" fill="#ffe4e6" stroke="#fb7185" stroke-width="1.2"/>'
+      + '<line x1="103" y1="122" x2="118" y2="111" stroke="#c8925a" stroke-width="2" stroke-linecap="round"/>'
+      + '<line x1="101" y1="121" x2="116" y2="108" stroke="#c8925a" stroke-width="2" stroke-linecap="round"/>'
+      + '<path class="nr-steam" d="M93 116 Q91 109 94 104 M100 115 Q102 108 99 103" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".82"/>'
+      + '</g>'
+      /* جرقه رعدوبرق */
+      + '<g class="nr-acc nr-bolt">'
+      + '<polygon points="114,14 105,30 113,30 107,44 123,25 115,25" fill="#ffd166" stroke="#f57c00" stroke-width="1.4"/>'
+      + '</g>'
+      /* خواب شبانه */
+      + '<g class="nr-acc nr-zzz" fill="#a5d8ff" font-weight="900">'
+      + '<text x="106" y="28" font-size="14">Z</text><text x="118" y="18" font-size="10.5" opacity=".82">z</text>'
+      + '</g>'
+      + '</g></svg>';
+  }
+
+  function chirp(f1, f2, dur){
+    if (!voiceOn) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f1, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(f2, audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(0.032, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch (e){}
+  }
+
+  /* ── خواندن صوتی فارسی ── */
+  let faVoice = null;
+  function findFaVoice(){
+    if (!('speechSynthesis' in window)) return null;
+    const vs = window.speechSynthesis.getVoices() || [];
+    faVoice = vs.find(v => /^fa[-_]?IR/i.test(v.lang))
+           || vs.find(v => /^fa/i.test(v.lang))
+           || vs.find(v => /persian|farsi/i.test(v.name || ''))
+           || null;
+    return faVoice;
+  }
+  if ('speechSynthesis' in window){
+    findFaVoice();
+    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined')
+      window.speechSynthesis.onvoiceschanged = findFaVoice;
+  }
+  function cleanForSpeech(txt){
+    return String(txt || '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}✦•·]/gu, ' ')
+      .replace(/\u200e−/g, ' منفی ')
+      .replace(/−(?=[۰-۹0-9])/g, ' منفی ')
+      .replace(/°C/g, ' درجه سانتی‌گراد ')
+      .replace(/°F/g, ' درجه فارنهایت ')
+      .replace(/°/g, ' درجه ')
+      .replace(/m\/s/gi, ' متر بر ثانیه ')
+      .replace(/km\/h/gi, ' کیلومتر بر ساعت ')
+      .replace(/mm/gi, ' میلی‌متر ')
+      .replace(/cm/gi, ' سانتی‌متر ')
+      .replace(/AQI/gi, ' شاخص کیفیت هوا ')
+      .replace(/METAR/gi, ' رصد فرودگاه ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function stopSpeak(){
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e){}
+    speaking = false; updateExpr();
+  }
+  function speak(txt, manual){
+    if (!('speechSynthesis' in window)){
+      if (manual) toast('این مرورگر از خواندن صوتی پشتیبانی نمی‌کند');
+      return;
+    }
+    stopSpeak();
+    if (!voiceOn && !manual) return;
+    const v = findFaVoice();
+    if (!v){
+      if (manual) toast('صدای فارسی روی این مرورگر نصب نیست؛ روی کروم موبایل یا Edge ویندوز پخش می‌شود');
+      return;
+    }
+    const clean = cleanForSpeech(txt);
+    if (!clean) return;
+    try {
+      const u = new SpeechSynthesisUtterance(clean);
+      u.voice = v; u.lang = v.lang || 'fa-IR';
+      u.rate = 1.05; u.pitch = 1.12; u.volume = 1;
+      u.onstart = () => { speaking = true; updateExpr(); };
+      u.onend = u.onerror = () => { speaking = false; updateExpr(); };
+      window.speechSynthesis.speak(u);
+    } catch (e){ speaking = false; updateExpr(); }
+  }
+
+  /* ── میکروفون ── */
+  function toggleMic(){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR){ toast('میکروفون در این مرورگر پشتیبانی نمی‌شود؛ سوالت را بنویس رفیق!'); return; }
+    if (listening && recog){ try { recog.stop(); } catch (e){} return; }
+    try {
+      recog = new SR();
+      recog.lang = 'fa-IR'; recog.interimResults = false; recog.maxAlternatives = 1;
+      recog.onstart = () => { listening = true; if (micBtn) micBtn.classList.add('rec'); };
+      recog.onend = () => { listening = false; if (micBtn) micBtn.classList.remove('rec'); };
+      recog.onerror = () => { listening = false; if (micBtn) micBtn.classList.remove('rec'); toast('صدا دریافت نشد؛ دوباره امتحان کن یا بنویس'); };
+      recog.onresult = e => {
+        const q = e.results && e.results[0] && e.results[0][0] ? e.results[0][0].transcript : '';
+        if (q){ if (inpEl) inpEl.value = q; ask(q); }
+      };
+      recog.start();
+    } catch (e){ toast('دسترسی به میکروفون برقرار نشد'); }
+  }
+
+  /* ── مغز هوشمند محلی (لحن پرانرژی ناروتو) ── */
+  function normFa(s){
+    return String(s || '')
+      .replace(/[يی]/g, 'ی').replace(/[كک]/g, 'ک').replace(/[أإآ]/g, 'ا')
+      .replace(/[ةه]/g, 'ه').replace(/\u200c/g, ' ')
+      .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .toLowerCase().trim();
+  }
+  function pickTargetLoc(q){
+    const cur = L();
+    if (!ST.data || !ST.data.locations) return cur;
+    for (const loc of ST.data.locations){
+      const nm = normFa(loc.name);
+      if (nm.length >= 2 && q.includes(nm)) return loc;
+    }
+    return cur;
+  }
+  function tStr(v){ return dispT(v) + '°'; }
+  function pChance(d){ return Math.round(d.precip.wet_share != null ? d.precip.wet_share : (100 * d.precip.n_yes / Math.max(1, d.precip.n_total || 1))); }
+
+  function detectDayIdx(q, Lc){
+    if (/پس\s*فردا|دو\s*روز\s*بعد/.test(q)) return Math.min(2, Lc.days.length - 1);
+    if (/فردا/.test(q)) return Math.min(1, Lc.days.length - 1);
+    if (/امروز|امشب|عصر|الان|فعلی|حالا/.test(q)) return 0;
+    const wds = [
+      ['پنجشنبه', 'پنج‌شنبه'], ['چهارشنبه', 'چهارشنبه'], ['سه شنبه', 'سه‌شنبه'],
+      ['دوشنبه', 'دوشنبه'], ['یکشنبه', 'یکشنبه'], ['جمعه', 'جمعه'], ['شنبه', 'شنبه']
+    ];
+    for (const [pat, wfa] of wds){
+      if (q.includes(pat) || q.includes(normFa(wfa))){
+        const idx = Lc.days.findIndex((d, i) => i > 0 && normFa(d.weekday) === normFa(wfa));
+        if (idx >= 0) return idx;
+        const idx0 = Lc.days.findIndex(d => normFa(d.weekday) === normFa(wfa));
+        if (idx0 >= 0) return idx0;
+      }
+    }
+    const m = q.match(/(\d+)\s*روز\s*(?:دیگه|دیگر|بعد)/);
+    if (m){ const n = +m[1]; if (n >= 0 && n < Lc.days.length) return n; }
+    return null;
+  }
+  function dayLabel(Lc, i){
+    if (i === 0) return 'امروز (' + faT(Lc.days[0].weekday + ' ' + Lc.days[0].jalali.text) + ')';
+    if (i === 1) return 'فردا (' + faT(Lc.days[1].weekday + ' ' + Lc.days[1].jalali.text) + ')';
+    if (i === 2) return 'پس‌فردا (' + faT(Lc.days[2].weekday + ' ' + Lc.days[2].jalali.text) + ')';
+    return faT(Lc.days[i].weekday + ' ' + Lc.days[i].jalali.text);
+  }
+  function clothingTip(hi, lo, pr, mm, gust, elev){
+    const parts = [];
+    if (lo <= 0) parts.push('کاپشن زمستانی گرم، کلاه و دستکش');
+    else if (lo <= 7) parts.push('کاپشن یا سویشرت گرم مخصوصاً برای صبح و شب');
+    else if (hi <= 16) parts.push('ژاکت یا هودی سبک چندلایه');
+    else if (hi <= 24) parts.push('لباس بهاری راحت و سبک');
+    else parts.push('لباس خنک و نخی با عینک آفتابی و ضدآفتاب');
+    if (pr >= 40 || mm >= 1) parts.push('چتر یا بارانی یادت نره');
+    if (gust >= 10) parts.push('بادگیر هم عالیه چون باد می‌وزه');
+    if (elev >= 1500) parts.push('توی ارتفاعات هوا سریع سرد می‌شه');
+    return parts.join(' + ');
+  }
+  function formatDayReport(Lc, i, intro){
+    const d = Lc.days[i];
+    if (!d) return 'آخ! برای اون روز داده‌ای توی طومارم نیست رفیق!';
+    const hi = d.temp.tmax_med, lo = d.temp.tmin_med;
+    const pr = pChance(d), mm = d.precip.med || 0, pHi = hiOf(d.precip) || 0;
+    const sn = d.snow.med || 0, g = d.wind.gust_max || d.wind.speed_max || 0;
+    const conf = Math.round((d.confidence ? d.confidence.score : 0.7) * 100);
+    const sky = d.sky ? d.sky.cons_text : 'نامشخص';
+
+    let out = (intro || 'یو! گزارش نینجایی من برای <b>' + esc(Lc.name) + '</b> در <b>' + dayLabel(Lc, i) + '</b>! 🍥') + '<br>';
+    out += '🌤️ <b>آسمان:</b> ' + sky + '<br>';
+    out += '🌡️ <b>دما:</b> بیشینه <b>' + tStr(hi) + '</b> و کمینه <b>' + tStr(lo) + '</b><br>';
+    if (pr >= 25 || mm >= 0.3 || sn >= 0.3){
+      out += '🌧️ <b>بارش:</b> شانس <b>' + fa(pr) + '٪</b> · مقدار اجماع <b>' + fa(mm, 1) + ' mm</b>'
+          + (pHi > mm + 0.5 ? ' (حد بالا تا ' + fa(pHi, 1) + ' mm)' : '')
+          + (sn >= 0.3 ? ' · ❄️ برف حدود <b>' + fa(sn, 1) + ' cm</b>' : '') + '<br>';
+    } else {
+      out += '☀️ <b>بارش:</b> تقریباً خشک (شانس ' + fa(pr) + '٪)<br>';
+    }
+    out += '💨 <b>باد:</b> ' + (d.wind.dir_name || '') + ' تا <b>' + fa(g, 1) + ' m/s</b> · توافق ۹ مدل: <b>' + fa(conf) + '٪</b><br>';
+
+    if (sn >= 2) out += '❄️ آخ جون برف‌بازی! ولی یخ نزنی، لباس خیلی گرم بپوش!';
+    else if (pr >= 55 || mm >= 5) out += '☔ چترت یادت نره وگرنه حسابی خیس می‌شی! بعدش یه کاسه رامن داغ می‌چسبه!';
+    else if (g >= 12) out += '🌪️ بادش از راسن‌شوریکن منم تندتره! مواظب باش!';
+    else if (hi >= 27) out += '😎 هوا حسابی گرمه! آب زیاد بخور و عینک آفتابی بزن رفیق!';
+    else out += '✨ هواش ردیفه! ' + clothingTip(hi, lo, pr, mm, g, Lc.elev) + '!';
+    return out;
+  }
+
+  function answer(rawQ){
+    const q = normFa(rawQ);
+    if (!q) return 'هی! چیزی ننوشتی که! هر چی دربارهٔ هوا می‌خوای ازم بپرس! 😄';
+
+    if (/^(سلام|درود|چطوری|خوبی|هی|یو|صبح بخیر|عصر بخیر|شب بخیر)/.test(q) && q.length < 28){
+      const Lc = L();
+      return 'یووو! سلام رفیق! 🦊 من <b>ناروتو اوزوماکی</b>‌ام، دستیار هوشمند <b>هواشناسی صبا</b>!<br>'
+        + (Lc ? 'الان روی <b>' + esc(Lc.name) + '</b> هستی. ازم بپرس «فردا هوا چطوره؟»، «کی بارون میاد؟»، «لباس چی بپوشم؟» یا هر چی تو سایته!' : 'یه لحظه داده‌ها بیاد تا گزارش نینجایی بدم!');
+    }
+    if (/کی هستی|اسمت چیه|معرفی|خودتو معرفی|چیکار میکنی|چه کارهایی/.test(q)){
+      return 'من <b>ناروتو</b>‌ام، هوکاگهٔ آیندهٔ <b>هواشناسی صبا</b>! 🍥 با تکنیک <b>کاگه بونشین</b> ۹ تا مدل جهانی هواشناسی رو هم‌زمان چک می‌کنم!<br>'
+        + 'می‌تونی ازم بپرسی: هوای الان، فردا یا هر روز هفته، زمان شروع بارون و برف، پیشنهاد لباس، رصد زندهٔ فرودگاه، موج دریا، کیفیت هوا، نجوم و ستاره‌بینی، یا امتیاز کوهنوردی و رانندگی!';
+    }
+    if (/رامن|غذا|گشنه|گرسنه|ایچیراکو/.test(q)){
+      return 'آخ گفتی رامن!! 🍜 دهنم آب افتاد رفیق! بذار گزارش هوا رو بدم بعد با هم بریم یه کاسه رامن ایچیراکو داغ بزنیم!';
+    }
+    if (/راسنگان|چاکرا|ساسکه|ساکورا|کاکاشی|هوکاگه|نینجا|کاگه بونشین/.test(q)){
+      return 'هه‌هه! 🌀 <b>کاگه بونشین نو جوتسو!</b> دقیقاً مثل ۹ تا مدل هواشناسی همین سایت که هر کدوم از یه گوشهٔ دنیا هوا رو پیش‌بینی می‌کنن! هیچ ابری از دست من درنمیره!';
+    }
+    if (/مرسی|ممنون|دمت گرم|عالی|ایول|دستت درد نکنه|خوشم اومد/.test(q)){
+      return 'قابلی نداره رفیق! 😁 وظیفهٔ هوکاگهٔ هواشناسی همینه! هر وقت بازم سوال داشتی صدام کن! 👍';
+    }
+    if (!ST.data || !ST.data.locations || !ST.data.locations.length){
+      return 'اوه! هنوز داده‌های هواشناسی دانلود نشده! دکمهٔ به‌روزرسانی بالا رو بزن تا سریع برات چک کنم! ⚡';
+    }
+
+    const Lc = pickTargetLoc(q) || L();
+    const niCur = !dataStale(Lc) ? nowCell(Lc, 24) : 0;
+    const h0 = Lc.hours[niCur >= 0 ? niCur : 0] || Lc.hours[0] || {};
+    const cur = (Lc.ex || {}).current || {};
+    const d0 = Lc.days[0];
+    const dIdx = detectDayIdx(q, Lc);
+
+    if (/مقایسه|سردتر|گرمتر|گرم تر|کجا بهتر|بین شهر/.test(q) && ST.data.locations.length >= 2){
+      const lines = ST.data.locations.map(loc => {
+        const hh = loc.hours[0] || {}, dd = loc.days[0];
+        return '📍 <b>' + esc(loc.name) + '</b>: الان ' + tStr(hh.tm) + ' · امروز ' + tStr(dd.temp.tmin_med) + ' تا ' + tStr(dd.temp.tmax_med) + ' · شانس بارش ' + fa(pChance(dd)) + '٪';
+      });
+      return 'بیا مقایسهٔ نینجایی مکان‌های فعلی رو ببین! ⚡<br>' + lines.join('<br>');
+    }
+    if (/فرودگاه|متار|metar|رصد زنده|واقعی الان/.test(q)){
+      if (!Lc.metar) return 'برای <b>' + esc(Lc.name) + '</b> الان گزارش زندهٔ فرودگاه (METAR) در دسترس نیست؛ ولی اجماع ۹ مدل جهانی فعاله!';
+      const mt = Lc.metar;
+      return '✈️ گزارش زندهٔ <b>' + esc(mt.name) + '</b> (فاصله ' + fa(mt.distKm, 1) + ' کیلومتر)!<br>'
+        + '🌡️ دمای واقعی ثبت‌شده: <b>' + tStr(mt.temp) + '</b>' + (mt.rh != null ? ' · رطوبت <b>' + fa(mt.rh) + '٪</b>' : '') + '<br>'
+        + '🌤️ وضعیت: <b>' + esc(mt.cond || 'نامشخص') + '</b>'
+        + (mt.wind_ms != null ? ' · باد <b>' + fa(mt.wind_ms, 1) + ' m/s</b>' : '')
+        + (mt.vis_km != null ? ' · دید <b>' + fa(mt.vis_km, 1) + ' کیلومتر</b>' : '')
+        + (mt.nudge && mt.nudge.applied ? '<br>⚡ روی پیش‌بینی ۳ ساعت آینده هم اعمالش کردیم!' : '');
+    }
+    if (/دریا|موج|شنا|ساحل|کاسپین|خزر/.test(q)){
+      if (!Lc.wave) return 'اینجا (' + esc(Lc.name) + ') ایستگاه ساحلی دریا نیست رفیق! اگه می‌خوای موج دریای خزر رو ببینی، شهر <b>رامسر</b> یا یه نقطهٔ ساحلی انتخاب کن! 🌊';
+      const w = Lc.wave;
+      const calm = w.h < 0.5 ? 'دریا آروم و عالیه!' : w.h < 1.2 ? 'موج ملایمه، حواست باشه!' : 'موجش بلنده، واسه شنا احتیاط کن رفیق!';
+      return '🌊 وضعیت دریای خزر در <b>' + esc(Lc.name) + '</b>:<br>'
+        + 'ارتفاع موج: <b>' + fa(w.h, 1) + ' متر</b>'
+        + (w.per != null ? ' · دورهٔ موج: <b>' + fa(w.per, 1) + ' ثانیه</b>' : '')
+        + (w.dir != null ? ' · جهت: <b>' + fa(w.dir) + '°</b>' : '') + '<br>' + calm;
+    }
+    if (/کیفیت هوا|الودگی|آلودگی|شاخص|ماسک|گرد و غبار|aqi|هوا تمیز|هوا پاک/.test(q)){
+      if (!Lc.aq) return 'فعلاً دادهٔ کیفیت هوا برای <b>' + esc(Lc.name) + '</b> نیومده رفیق!';
+      const aq = Lc.aq;
+      return '🍃 کیفیت هوای <b>' + esc(Lc.name) + '</b> همین الان:<br>'
+        + 'شاخص AQI: <b>' + fa(aq.aqi) + ' (' + aq.cat + ')</b>'
+        + (aq.dom_fa ? ' · آلاینده غالب: <b>' + aq.dom_fa + '</b>' : '') + '<br>'
+        + aq.advice + (aq.aqi <= 50 ? ' نفس عمیق بکش و بزن بریم بیرون!' : ' هوای خودتو داشته باش!');
+    }
+    if (/ماه|ستاره|نجوم|رصد|طلوع|غروب|طلایی|شهاب|اسمان شب|آسمان شب/.test(q)){
+      const s0 = (Lc.sun || [])[dIdx != null ? dIdx : 0] || {};
+      const A = Lc.astro || {};
+      const sg = Lc.stargaze != null ? Lc.stargaze : 5;
+      let out = '🌙 گزارش نجومی <b>' + esc(Lc.name) + '</b>!<br>';
+      if (s0.rise) out += '☀️ طلوع آفتاب: <b>' + faT(s0.rise) + '</b> · غروب: <b>' + faT(s0.set) + '</b>' + (s0.daylen ? ' (' + fa(s0.daylen, 1) + ' ساعت روز)' : '') + '<br>';
+      if (s0.moon) out += '🌕 فاز ماه: <b>' + s0.moon + '</b> (روشنایی ' + fa(s0.illum || 0) + '٪)<br>';
+      if (A.golden && A.golden.eve) out += '📸 ساعت طلایی غروب: <b>' + faT(A.golden.eve[0]) + ' تا ' + faT(A.golden.eve[1]) + '</b><br>';
+      out += '✨ امتیاز ستاره‌بینی امشب: <b>' + fa(sg, 1) + ' از ۱۰</b> — ' + (sg >= 7 ? 'آسمونش محشره واسه ستاره دیدن!' : sg >= 4.5 ? 'بدک نیست ولی کمی ابر یا نور ماه هست.' : 'امشب برای رصد خیلی مساعد نیست.');
+      return out;
+    }
+    const healthMap = [
+      ['hike', /کوه|کوهنوردی|صعود|طبیعت|جنگل/],
+      ['run', /دویدن|پیاده|پیاده‌روی|ورزش|تمرین/],
+      ['bike', /دوچرخه/],
+      ['camp', /کمپ|چادر|پیک نیک|پیک‌نیک/],
+      ['drive', /رانندگی|جاده|سفر|مسافرت|بیرون شهر/],
+      ['carwash', /کارواش|شستن ماشین|شستشو|شست‌وشو|ماشین بشورم/],
+      ['photo', /عکاسی|عکس بگیرم/],
+      ['asthma', /اسم|آسم|تنفس|ریه/],
+      ['allergy', /الرژی|آلرژی|حساسیت/],
+      ['flu', /سرماخوردگی|انفولانزا|آنفولانزا|مریض/],
+      ['arthritis', /ارتروز|آرتروز|مفاصل|زانو/],
+      ['migraine', /میگرن|سردرد/],
+      ['frost', /سرمازدگی|یخبندان/],
+    ];
+    for (const [cid, re] of healthMap){
+      if (re.test(q)){
+        const card = (Lc.health || []).find(c => c.id === cid);
+        if (card){
+          return '🎯 نظر نینجایی من دربارهٔ <b>' + card.title + '</b> در <b>' + esc(Lc.name) + '</b>:<br>'
+            + 'امتیاز امروز: <b>' + fa(card.score, 1) + ' از ۱۰ (' + card.level + ')</b><br>'
+            + '📌 دلیل: ' + card.reason + '<br>'
+            + '🔄 نسبت به فردا: <b>' + card.delta + '</b>'
+            + (card.score >= 7 ? ' — بزن بریم، وقتشه! 🔥' : ' — با احتیاط برنامه‌ریزی کن رفیق!');
+        }
+      }
+    }
+    if (/لباس|بپوشم|چی بپوش|کاپشن|چتر ببرم|سردمه|گرمه بپوشم/.test(q)){
+      const ti = dIdx != null ? dIdx : 0;
+      const d = Lc.days[ti];
+      const tip = clothingTip(d.temp.tmax_med, d.temp.tmin_med, pChance(d), d.precip.med || 0, d.wind.gust_max || 0, Lc.elev);
+      return '🧥 پیشنهاد تیپ نینجایی برای <b>' + esc(Lc.name) + '</b> در <b>' + dayLabel(Lc, ti) + '</b>!<br>'
+        + 'دما بین <b>' + tStr(d.temp.tmin_med) + '</b> تا <b>' + tStr(d.temp.tmax_med) + '</b> و شانس بارش <b>' + fa(pChance(d)) + '٪</b> هست.<br>'
+        + '✅ پیشنهادم: <b>' + tip + '</b>!';
+    }
+    if (/بارون|باران|بارش|چتر|برف|خط برف|خیس/.test(q)){
+      const frz = (ST.data.meta && ST.data.meta.frz && ST.data.meta.frz.days) ? ST.data.meta.frz.days : [];
+      if (dIdx != null){
+        const d = Lc.days[dIdx];
+        const pr = pChance(d), mm = d.precip.med || 0, pHi = hiOf(d.precip) || 0, sn = d.snow.med || 0;
+        let out = '🌧️ وضعیت بارش <b>' + esc(Lc.name) + '</b> در <b>' + dayLabel(Lc, dIdx) + '</b>:<br>';
+        if (pr >= 25 || mm >= 0.3 || sn >= 0.3){
+          out += 'شانس بارش <b>' + fa(pr) + '٪</b> (' + fa(d.precip.n_yes) + ' از ' + fa(d.precip.n_total) + ' مدل) · مقدار اجماع <b>' + fa(mm, 1) + ' mm</b>'
+              + (pHi > mm + 0.5 ? ' و حد بالا تا <b>' + fa(pHi, 1) + ' mm</b>' : '') + '.<br>';
+          if (sn >= 0.3) out += '❄️ برف حدود <b>' + fa(sn, 1) + ' cm</b> پیش‌بینی شده!<br>';
+          out += '☔ خلاصه چترت دم دست باشه رفیق!';
+        } else {
+          out += 'خبر خوب! تقریباً خشکه (شانس بارش فقط <b>' + fa(pr) + '٪</b>). بدون چتر راحت برو بیرون! ☀️';
+        }
+        if (frz[dIdx] && frz[dIdx].min && /برف/.test(q)) out += '<br>🏔️ ارتفاع خط برف: حدود <b>' + fa(frz[dIdx].min) + ' تا ' + fa(frz[dIdx].max) + ' متر</b>.';
+        return out;
+      }
+      const on = Lc.onset;
+      const wdays = (Lc.wet_days || []).length;
+      let out = '🌧️ چک کردم! وضعیت بارش <b>' + esc(Lc.name) + '</b>:<br>';
+      if (on){
+        const od = Lc.days.find(x => x.date === on.date);
+        const kind = on.k === 'snow' ? 'برف ❄️' : 'باران 🌧️';
+        out += 'نزدیک‌ترین شروع ' + kind + ': <b>' + (od ? (od.date === d0.date ? 'امروز' : faT(od.weekday + ' ' + od.jalali.text)) : '') + ' ساعت ' + faT(on.dt) + '</b> (شانس ' + fa(on.pr) + '٪).<br>';
+      } else {
+        out += 'تا ۷۲ ساعت آینده خبری از بارون جدی نیست و هوا خشکه! ☀️<br>';
+      }
+      out += 'جمع بارش ۱۰ روز آینده: <b>' + fa(Lc.total_mm || 0, 1) + ' mm</b> در <b>' + fa(wdays) + ' روز</b> بارشی.';
+      if (frz[0] && frz[0].min && /برف/.test(q)) out += '<br>🏔️ خط برف امروز: حدود <b>' + fa(frz[0].min) + ' تا ' + fa(frz[0].max) + ' متر</b>.';
+      return out;
+    }
+    if (/باد|تندباد|طوفان|وزش/.test(q)){
+      const ti = dIdx != null ? dIdx : 0;
+      const d = Lc.days[ti];
+      const g = d.wind.gust_max || d.wind.speed_max || 0;
+      return '💨 وضعیت باد <b>' + esc(Lc.name) + '</b> در <b>' + dayLabel(Lc, ti) + '</b>:<br>'
+        + (ti === 0 ? 'الان سرعت باد <b>' + fa(h0.w || 0, 1) + ' m/s</b> و ' : '')
+        + 'بیشینهٔ تندباد تا <b>' + fa(g, 1) + ' m/s</b> از سمت <b>' + (d.wind.dir_name || 'متغیر') + '</b>.<br>'
+        + (g >= 14 ? '🌪️ باد حسابی شدیده! مواظب وسایل سبک و شاخه‌ها باش!' : g >= 9 ? 'باد نسبتاً محسوسه ولی خطرناک نیست.' : 'باد آروم و ملایمه، خیال راحت! 🍃');
+    }
+    if (/هشدار|خطر|مراقب|اخطار/.test(q)){
+      if (!Lc.alerts || !Lc.alerts.length) return '✅ هورا! هیچ هشدار جوی خاصی برای <b>' + esc(Lc.name) + '</b> در ۱۰ روز آینده ثبت نشده!';
+      return '⚠️ هشدارهای فعال <b>' + esc(Lc.name) + '</b>:<br>'
+        + Lc.alerts.map(a => '• <b>' + a.title + ':</b> ' + alertShown(a.detail)).join('<br>')
+        + '<br>حواستو جمع کن رفیق!';
+    }
+    if (/مدل|دقت|اطمینان|توافق|ecmwf|aifs|icon|gfs/.test(q)){
+      const ti = dIdx != null ? dIdx : 0;
+      const d = Lc.days[ti];
+      const conf = Math.round((d.confidence ? d.confidence.score : 0.7) * 100);
+      return '🧠 توی هواشناسی صبا با <b>۹ مدل جهانی مستقل</b> (ECMWF، هوش مصنوعی AIFS، ICON آلمان، UKMO، ARPEGE، GFS، GEM، JMA و GRAPES) اجماع می‌گیریم و روی ۴۵ ایستگاه شمال کالیبره‌ش کردیم!<br>'
+        + 'توافق مدل‌ها برای <b>' + dayLabel(Lc, ti) + '</b> در ' + esc(Lc.name) + ': <b>' + fa(conf) + '٪</b>'
+        + (conf >= 72 ? ' (توافق خیلی بالا و مطمئن! ✨)' : conf >= 52 ? ' (توافق متوسط)' : ' (مدل‌ها کمی اختلاف دارن؛ نزدیک‌تر بشیم دقیق‌تر می‌شه)');
+    }
+    if (/ده روز|10 روز|هفته|چند روز|خلاصه|روند|اینده|آینده/.test(q)){
+      const coldD = Lc.days.reduce((a, b) => b.temp.tmin_med < a.temp.tmin_med ? b : a, Lc.days[0]);
+      const warmD = Lc.days.reduce((a, b) => b.temp.tmax_med > a.temp.tmax_med ? b : a, Lc.days[0]);
+      const wetD  = Lc.days.reduce((a, b) => (b.precip.med || 0) > (a.precip.med || 0) ? b : a, Lc.days[0]);
+      let out = '📅 خلاصهٔ ۱۰ روزهٔ <b>' + esc(Lc.name) + '</b>!<br>';
+      out += '🔥 گرم‌ترین روز: <b>' + faT(warmD.weekday + ' ' + warmD.jalali.text) + '</b> (' + tStr(warmD.temp.tmax_med) + ')<br>';
+      out += '🥶 سردترین شب: <b>' + faT(coldD.weekday + ' ' + coldD.jalali.text) + '</b> (' + tStr(coldD.temp.tmin_med) + ')<br>';
+      out += '🌧️ جمع بارش: <b>' + fa(Lc.total_mm || 0, 1) + ' mm</b> در ' + fa((Lc.wet_days || []).length) + ' روز'
+          + ((wetD.precip.med || 0) >= 0.5 ? ' (پربارش‌ترین: ' + faT(wetD.weekday + ' ' + wetD.jalali.text) + ' با ' + fa(wetD.precip.med, 1) + ' mm)' : '') + '<br>';
+      if (Lc.window && Lc.window.days && Lc.window.days.length){
+        out += '✨ بهترین روزهای آرام: <b>' + Lc.window.days.map(i => faT(Lc.days[i].weekday + ' ' + Lc.days[i].jalali.text)).join(' و ') + '</b>!';
+      }
+      return out;
+    }
+    if (/الان|حالا|فعلی|همین الان|الانش|دمای الان/.test(q)){
+      const feels = apparentT(h0.tm, (cur.humid != null ? cur.humid : 70), h0.w);
+      let out = '⚡ وضعیت همین الانِ <b>' + esc(Lc.name) + '</b>!<br>';
+      out += '🌡️ دما: <b>' + tStr(h0.tm) + '</b> (احساس واقعی: <b>' + tStr(feels) + '</b>)<br>';
+      out += '🌤️ آسمان: <b>' + (SKY_FA[h0.sc] || '—') + '</b>'
+          + (cur.humid != null ? ' · رطوبت: <b>' + fa(cur.humid) + '٪</b>' : '')
+          + ' · باد: <b>' + fa(h0.w || 0, 1) + ' m/s</b><br>';
+      out += 'امروز بیشینه <b>' + tStr(d0.temp.tmax_med) + '</b> و کمینه <b>' + tStr(d0.temp.tmin_med) + '</b> هست.';
+      if (Lc.metar) out += '<br>✈️ رصد زندهٔ ' + esc(Lc.metar.name) + ': <b>' + tStr(Lc.metar.temp) + '</b>.';
+      return out;
+    }
+    if (/امشب|تا شب|ساعت|ساعتی|عصر/.test(q)){
+      const slice = (Lc.hours || []).slice(niCur, niCur + 8);
+      if (slice.length){
+        const lines = slice.filter((_, idx) => idx % 2 === 0).map(hh =>
+          '🕒 ساعت <b>' + faT(hh.dt) + '</b>: ' + tStr(hh.tm) + ' · ' + (SKY_FA[hh.sc] || '') + ((hh.pr || 0) >= 25 ? ' (بارش ' + fa(hh.pr) + '٪)' : '')
+        );
+        return '⏱️ روند ساعات آینده در <b>' + esc(Lc.name) + '</b>!<br>' + lines.join('<br>');
+      }
+    }
+    if (dIdx != null) return formatDayReport(Lc, dIdx);
+    if (/هوا|دما|چطور|وضعیت|سرد|گرم|آفتاب|افتار|ابری/.test(q)){
+      return formatDayReport(Lc, 0, 'یو! اینم وضعیت امروزِ <b>' + esc(Lc.name) + '</b>! 🦊');
+    }
+
+    return 'هه‌هه! 🤔 این یکی خارج از طومار هواشناسی من بود، ولی دربارهٔ هوا هر چی بپرسی پایه‌ام!<br>'
+      + 'مثلاً ازم بپرس: <b>«فردا هوا چطوره؟»</b>، <b>«کی بارون میاد؟»</b>، <b>«لباس چی بپوشم؟»</b>، <b>«کیفیت هوا چطوره؟»</b> یا <b>«موج دریا چقدره؟»</b> 🍥';
+  }
+
+  function spawnPuff(px, py){
+    if (!perch) return;
+    const p = document.createElement('div');
+    p.className = 'nr-puff';
+    p.style.left = px + '%'; p.style.top = py + '%';
+    perch.appendChild(p);
+    setTimeout(() => p.remove(), 580);
+  }
+
+  function setState(st){
+    state = st;
+    if (!actor) return;
+    actor.classList.remove('st-sit','st-lounge','st-seals','st-rasengan','st-ramen','st-wave');
+    actor.classList.add('st-' + st);
+    updateExpr();
+  }
+  function updateExpr(){
+    if (!actor) return;
+    actor.classList.remove('expr-happy','expr-sleep','expr-talk','expr-wow');
+    if (speaking || talking) actor.classList.add('expr-talk');
+    else if (state === 'wave' || state === 'ramen') actor.classList.add('expr-happy');
+    else if (state === 'lounge' && isNight) actor.classList.add('expr-sleep');
+    else if (state === 'lounge') actor.classList.add('expr-happy');
+    else if (state === 'rasengan' || state === 'seals') actor.classList.add('expr-wow');
+  }
+  function hideBubble(){
+    clearTimeout(bubbleHideTimer);
+    if (bubble) bubble.classList.add('off');
+  }
+  function showPromptBubble(){
+    if (!bubble || open || SET.mascot === false) return;
+    bubble.textContent = BUBBLE_MSG;
+    bubble.classList.remove('off');
+    clearTimeout(bubbleHideTimer);
+    bubbleHideTimer = setTimeout(() => {
+      if (bubble) bubble.classList.add('off');
+    }, BUBBLE_DURATION_MS);
+  }
+
+  /* ── چرخهٔ تغییر حالت و واکنش‌ها هر ۳۰ ثانیه (کاملاً بدون متن) ── */
+  const REACTIONS = [
+    { st: 'lounge',   dur: 5200 },
+    { st: 'seals',    dur: 3400, puffs: [[18, 52], [88, 50]] },
+    { st: 'rasengan', dur: 3200, puffs: [[82, 62]] },
+    { st: 'ramen',    dur: 3800 },
+    { st: 'wave',     dur: 2400 },
+  ];
+  function scheduleAction(){
+    clearInterval(loopTimer);
+    loopTimer = setInterval(() => {
+      if (SET.mascot === false || open || !actor) return;
+      const choices = REACTIONS.filter(x => x.st !== lastReaction);
+      const pick = choices[Math.floor(Math.random() * choices.length)];
+      lastReaction = pick.st;
+      clearTimeout(revertTimer);
+      setState(pick.st);
+      if (pick.puffs) pick.puffs.forEach(([px, py]) => spawnPuff(px, py));
+      revertTimer = setTimeout(() => {
+        if (state === pick.st && !open) setState('sit');
+      }, pick.dur);
+    }, STATE_INTERVAL_MS);
+  }
+
+  /* ── چرخهٔ نمایش تنها پیام ثابت حباب هر ۴۰ ثانیه ── */
+  function scheduleBubble(){
+    clearInterval(quipTimer);
+    quipTimer = setInterval(() => {
+      if (SET.mascot === false || open || !actor) return;
+      showPromptBubble();
+    }, BUBBLE_INTERVAL_MS);
+  }
+
+  function syncWeather(){
+    if (!actor) return;
+    const Lc = L();
+    if (!Lc) return;
+    const ni = !dataStale(Lc) ? nowCell(Lc, 24) : 0;
+    const h0 = Lc.hours[ni >= 0 ? ni : 0] || Lc.hours[0] || {};
+    const ic = hourIconRich(h0);
+    isNight = !dataStale(Lc) ? !solarNowFor(Lc).isDay : isNightAt(Lc, h0.dt || '12:00', h0.date);
+
+    actor.classList.remove('wx-rain', 'wx-cold', 'wx-sun', 'wx-storm', 'wx-wind');
+    if (ic === 'storm'){ wxMood = 'storm'; actor.classList.add('wx-storm', 'wx-rain'); }
+    else if (ic === 'rain' || ic === 'drizzle'){ wxMood = 'rain'; actor.classList.add('wx-rain'); }
+    else if (ic === 'snow' || ic === 'sleet' || (h0.tm != null && h0.tm <= 5)){ wxMood = 'cold'; actor.classList.add('wx-cold'); }
+    else if (ic === 'sunny' && !isNight){ wxMood = 'sun'; actor.classList.add('wx-sun'); }
+    else { wxMood = 'partly'; }
+    if ((h0.w || 0) >= 8 || (h0.g || 0) >= 11) actor.classList.add('wx-wind');
+
+    if (subEl) subEl.textContent = Lc.name + ' · ' + (SKY_FA[h0.sc] || '') + ' · ' + tStr(h0.tm);
+  }
+
+  /* ── پنجره چت و تایپ زنده ── */
+  function addMsg(role, htmlText, speakNow){
+    if (!msgsEl) return;
+    const div = document.createElement('div');
+    div.className = 'nr-msg ' + role;
+    if (role === 'usr'){
+      div.textContent = htmlText;
+      msgsEl.appendChild(div);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+      return;
+    }
+    const body = document.createElement('div');
+    div.appendChild(body);
+    msgsEl.appendChild(div);
+
+    const tokens = htmlText.match(/<[^>]+>|[^<]/g) || [];
+    let idx = 0;
+    talking = true; updateExpr();
+    const timer = setInterval(() => {
+      const step = Math.max(2, Math.ceil(tokens.length / 24));
+      let chunk = '';
+      for (let k = 0; k < step && idx < tokens.length; k++, idx++) chunk += tokens[idx];
+      body.innerHTML += chunk;
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+      if (idx >= tokens.length){
+        clearInterval(timer);
+        talking = false; updateExpr();
+        const ft = document.createElement('div');
+        ft.className = 'nr-msg-ft';
+        const sb = document.createElement('button');
+        sb.type = 'button'; sb.className = 'nr-spk';
+        sb.innerHTML = '🔊 بشنو';
+        sb.onclick = () => speak(htmlText, true);
+        ft.appendChild(sb);
+        div.appendChild(ft);
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      }
+    }, 24);
+    if (speakNow) speak(htmlText, false);
+  }
+
+  function ask(q){
+    const txt = String(q || '').trim();
+    if (!txt) return;
+    if (inpEl) inpEl.value = '';
+    addMsg('usr', txt, false);
+    chirp(520, 760, 0.08);
+    setState('wave');
+    setTimeout(() => {
+      setState('sit');
+      const rep = answer(txt);
+      addMsg('bot', rep, voiceOn);
+    }, 200);
+  }
+
+  function openChat(){
+    if (!chatWrap) return;
+    open = true;
+    chatWrap.classList.add('open');
+    clearTimeout(revertTimer);
+    hideBubble();
+    setState('wave');
+    chirp(480, 720, 0.09);
+    syncWeather();
+    if (!greeted){
+      greeted = true;
+      const Lc = L();
+      const greet = 'یووو! 🦊 من <b>ناروتو</b>‌ام، دستیار هوشمند <b>هواشناسی صبا</b>!<br>'
+        + (Lc ? 'الان روی <b>' + esc(Lc.name) + '</b> هستیم. ازم بپرس فردا هوا چطوره، کی بارون میاد یا لباس چی بپوشی — هم می‌نویسم هم برات می‌خونم!'
+              : 'هر سوالی دربارهٔ هواشناسی داری بپرس!');
+      addMsg('bot', greet, false);
+    }
+    setTimeout(() => { if (inpEl && document.body.classList.contains('desk')) inpEl.focus(); }, 240);
+  }
+  function closeChat(){
+    open = false;
+    stopSpeak();
+    if (chatWrap) chatWrap.classList.remove('open');
+    clearTimeout(revertTimer);
+    setState('sit');
+    hideBubble();
+  }
+
+  function toggleVoice(){
+    voiceOn = !voiceOn;
+    SET.mascotVoice = voiceOn;
+    saveSet();
+    if (!voiceOn) stopSpeak();
+    if (spkBtn){
+      spkBtn.classList.toggle('on', voiceOn);
+      spkBtn.textContent = voiceOn ? '🔊' : '🔇';
+      spkBtn.title = voiceOn ? 'خاموش کردن صدای ناروتو' : 'روشن کردن صدای ناروتو';
+    }
+    toast(voiceOn ? 'صدای ناروتو روشن شد 🔊' : 'صدای ناروتو بی‌صدا شد 🔇');
+  }
+
+  /* ── نشاندن ناروتو روی سمت راست کاشی «احساس واقعی دما» در صفحه اول ── */
+  function mount(){
+    if (!perch) init();
+    const on = SET.mascot !== false;
+    document.body.classList.toggle('nr-on', on);
+    if (!perch) return;
+    const feelsEl = document.querySelector('#pg-home .hero .feels');
+    if (feelsEl && perch.parentElement !== feelsEl) feelsEl.appendChild(perch);
+    perch.classList.toggle('hidden', !on);
+    if (open || !on) hideBubble();
+    syncWeather();
+  }
+
+  function applyVis(){
+    voiceOn = SET.mascotVoice !== false;
+    if (spkBtn){
+      spkBtn.classList.toggle('on', voiceOn);
+      spkBtn.textContent = voiceOn ? '🔊' : '🔇';
+    }
+    const on = SET.mascot !== false;
+    document.body.classList.toggle('nr-on', on);
+    if (perch) perch.classList.toggle('hidden', !on);
+    if (!on) closeChat();
+    else mount();
+  }
+
+  function init(){
+    if (perch) return;
+    voiceOn = SET.mascotVoice !== false;
+
+    perch = document.createElement('div');
+    perch.className = 'nr-perch';
+    perch.innerHTML =
+      '<div class="nr-bubble off" id="nr-bubble" role="button" tabindex="0" aria-label="چت با ناروتو">هر سوالی داری ازم بپرس</div>'
+      + '<div class="nr-actor st-sit" id="nr-actor" role="button" tabindex="0" aria-label="دستیار هوش مصنوعی ناروتو">'
+      + narutoSVG(false)
+      + '</div>';
+
+    chatWrap = document.createElement('div');
+    chatWrap.className = 'nr-chat-wrap';
+    chatWrap.id = 'nr-chat-wrap';
+    const quick = ['فردا هوا چطوره؟','الان هوا چطوره؟','کی بارون میاد؟','لباس چی بپوشم؟','کوهنوردی و بیرون؟','کیفیت هوا','نجوم و ماه','گزارش ۱۰ روزه'];
+    chatWrap.innerHTML =
+      '<div class="nr-chat-bd" id="nr-chat-bd"></div>'
+      + '<div class="nr-chat" role="dialog" aria-label="چت با ناروتو">'
+      + '<div class="nr-ch-hd">'
+      + '<div class="nr-ch-av">' + narutoSVG(true) + '</div>'
+      + '<div class="nr-ch-ti">'
+      + '<div class="nm">ناروتو <span class="tag">دستیار هوشمند</span></div>'
+      + '<div class="sub" id="nr-sub">هوکاگهٔ هواشناسی صبا</div>'
+      + '</div>'
+      + '<button type="button" class="nr-ibtn' + (voiceOn ? ' on' : '') + '" id="nr-spk-btn" title="پخش صوتی">' + (voiceOn ? '🔊' : '🔇') + '</button>'
+      + '<button type="button" class="nr-ibtn" id="nr-close-btn" title="بستن">✕</button>'
+      + '</div>'
+      + '<div class="nr-msgs" id="nr-msgs"></div>'
+      + '<div class="nr-chips">' + quick.map(q => '<button type="button" class="nr-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div>'
+      + '<form class="nr-form" id="nr-form">'
+      + '<button type="button" class="nr-mic" id="nr-mic" title="سوال صوتی با میکروفون">🎤</button>'
+      + '<input type="text" id="nr-inp" placeholder="از ناروتو بپرس... (مثلاً فردا هوا چطوره؟)" autocomplete="off">'
+      + '<button type="submit" class="nr-send">بپرس</button>'
+      + '</form>'
+      + '</div>';
+    document.body.appendChild(chatWrap);
+
+    actor = perch.querySelector('#nr-actor');
+    bubble = perch.querySelector('#nr-bubble');
+    msgsEl = $('nr-msgs');
+    inpEl = $('nr-inp');
+    subEl = $('nr-sub');
+    spkBtn = $('nr-spk-btn');
+    micBtn = $('nr-mic');
+
+    $('nr-chat-bd').addEventListener('click', closeChat);
+    $('nr-close-btn').addEventListener('click', closeChat);
+    spkBtn.addEventListener('click', toggleVoice);
+    micBtn.addEventListener('click', toggleMic);
+    $('nr-form').addEventListener('submit', e => { e.preventDefault(); ask(inpEl.value); });
+    chatWrap.querySelectorAll('.nr-chip').forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+
+    /* کلیک ساده، سریع و کاملاً مطمئن روی خود ناروتو و حباب چت بالای سرش */
+    const onTap = e => { e.stopPropagation(); e.preventDefault(); openChat(); };
+    actor.addEventListener('click', onTap);
+    bubble.addEventListener('click', onTap);
+    actor.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openChat(); } });
+    bubble.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openChat(); } });
+
+    mount();
+    applyVis();
+    scheduleAction();
+    scheduleBubble();
+  }
+
+  return { init, mount, openChat, closeChat, isOpen: () => open, syncWeather, applyVis, ask };
+})();
+
+window.addEventListener('DOMContentLoaded', () => { boot(); NARUTO.init(); });
 
 </script>
 </body>
