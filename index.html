@@ -1551,7 +1551,7 @@ body.desk .nr-chat{
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/* L13-fix v2.2: مرجع واحد نسخه/مکان/مدل‌ها */
-const APP_INFO = {version: '4.9.4', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
+const APP_INFO = {version: '4.9.5', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
 </script>
 <script>const OFFICIAL_ALERTS = {
   "checked_at": "2026-11-28 ۱۶:۱۶ UTC (شنبه ۷ آذر ۱۴۰۵)",
@@ -1822,6 +1822,7 @@ const SKY = {
 };
 const SKY_CAT_TEXT = {sunny:'صاف / کمی ابری', partly:'نیمه‌ابری', cloudy:'ابری', fog:'مه', rain:'باران', snow:'برف', storm:'رعدوبرق', unknown:'نامشخص'};
 const SKY_FA = {sunny:'آفتابی', partly:'نیمه‌ابری', cloudy:'ابری', rain:'بارانی', snow:'برفی', fog:'مه‌آلود', storm:'رعدوبرق', unknown:'نامشخص'};
+function skyFa(sc, night){ return (sc === 'sunny' && night) ? 'آسمان صاف' : (SKY_FA[sc] || '—'); }
 /* L11-fix: تابع امن — کد ناشناخته نه کرش می‌دهد نه «ابری» جعل می‌کند */
 function skyOf(c){
   if (SKY[c]) return SKY[c];
@@ -4261,7 +4262,7 @@ function renderHome(){
   const asofTxt = n24.isLive ? (h0.dt || cur.asof || '') : (cur.asof || h0.dt || '');
   h += '<div class="home-top"><div class="home-hero-col"><div class="hero">'
     + '<div class="wic-wrap glow-' + glowCls + '"><div class="wic">' + wic(heroIc, night) + '</div></div>'
-    + '<div class="cond">' + (SKY_FA[h0.sc] || '—') + '</div>'
+    + '<div class="cond">' + skyFa(h0.sc, night) + '</div>'
     + '<div class="big" dir="ltr"><span class="n">' + dispT(h0.tm) + '</span><span class="u">' + tUnit() + '</span></div>'
     + '<div class="feels"><span class="fk">' + svgIc('thermo') + 'احساس واقعی دما</span><b>' + dispT(feels) + '°</b>'
     + (asofTxt ? '<span class="fs">' + (!n24.isLive ? faT(Lc.days[0].jalali.text) + '، ساعت ' : 'ساعت ') + faT(asofTxt) + '</span>' : '') + '</div>'
@@ -6163,7 +6164,8 @@ function mgSelect(Lc, i){
           + ' · شانس ' + fa(pPct) + '٪ · دما ' + dispT(d.temp.tmin_med) + ' تا ' + dispT(d.temp.tmax_med) + '°</div>';
       }
     }
-    info.innerHTML = '<div><b>' + (dName ? dName + ' ' : '') + faT(hh.dt) + '</b> · ' + (SKY_FA[hh.sc] || '') + '</div>'
+    const hhNight = isNightAt(Lc, hh.dt || '12:00', hh.date);
+    info.innerHTML = '<div><b>' + (dName ? dName + ' ' : '') + faT(hh.dt) + '</b> · ' + skyFa(hh.sc, hhNight) + '</div>'
       + '<div class="chips">'
       + (hh.tm != null ? chip('دما', dispT(hh.tm) + '°') : '')
       + chip('بارش', fa(hh.p || 0, 1) + ' mm')
@@ -7381,7 +7383,9 @@ function renderLocList(){
       h += '<div class="sr-empty">هنوز مکانی را نشان‌گذاری نکرده‌اید. روی ⭐ کنار هر مکان بزنید.</div>';
     list.forEach(Lc => {
       const i = ST.data.locations.indexOf(Lc);
-      const h0 = Lc.hours[0] || {};
+      const n24L = typeof next24Info === 'function' ? next24Info(Lc) : null;
+      const h0 = (n24L && n24L.h0) || Lc.hours[0] || {};
+      const lNight = (n24L && n24L.isLive) ? !solarNowFor(Lc).isDay : isNightAt(Lc, h0.dt || '12:00', h0.date);
       const sel = i === ST.loc ? ' sel' : '';
       const ic = Lc.elev >= 2500 ? 'mount' : Lc.type === 'city' ? 'city' : Lc.elev >= 1200 ? 'mount' : 'scope';
       h += '<div class="loc-opt' + sel + '" onclick="setLoc(' + i + ')">'
@@ -7390,7 +7394,7 @@ function renderLocList(){
         + (Lc.custom ? '<button class="del" onclick="event.stopPropagation();removeCustomLoc(\'' + escJs(Lc.id) + '\')" title="حذف">✕</button>' : '')
         + '<button class="favb' + (isFav(Lc.id) ? ' on' : '') + '" onclick="event.stopPropagation();toggleFav(\'' + escJs(Lc.id) + '\')" title="علاقه‌مندی">⭐</button>'
         + '<div class="t">' + dispT(h0.tm) + '°</div>'
-        + '<div class="s">' + (SKY_FA[h0.sc] || '') + '</div></div>';
+        + '<div class="s">' + skyFa(h0.sc, lNight) + '</div></div>';
     });
   }
   box.innerHTML = h;
@@ -7732,7 +7736,7 @@ window.__widgetReq = function(){
     return JSON.stringify({
       city: Lc.name || '',
       temp: h0.tm != null ? Math.round(h0.tm) : (d0.temp && d0.temp.tmax_med != null ? Math.round(d0.temp.tmax_med) : null),
-      cond: SKY_FA[h0.sc] || '',
+      cond: skyFa(h0.sc, (n24 && n24.isLive) ? !solarNowFor(Lc).isDay : isNightAt(Lc, h0.dt || '12:00', h0.date)),
       rainp: (n24 ? n24.pPct : (h0.pr != null ? Math.round(h0.pr) : (d0.precip ? d0.precip.wet_share : 0))),
       wind: h0.w != null ? Math.round(h0.w * 3.6) : null,
       days: wd,
@@ -8716,7 +8720,8 @@ const NARUTO = (() => {
       const feels = apparentT(h0.tm, (cur.humid != null ? cur.humid : 70), h0.w);
       let out = '⚡ وضعیت همین الانِ <b>' + esc(Lc.name) + '</b>!<br>';
       out += '🌡️ دما: <b>' + tStr(h0.tm) + '</b> (احساس واقعی: <b>' + tStr(feels) + '</b>)<br>';
-      out += '🌤️ آسمان: <b>' + (SKY_FA[h0.sc] || '—') + '</b>'
+      const isNowNight = !dataStale(Lc) ? !solarNowFor(Lc).isDay : isNightAt(Lc, h0.dt || '12:00', h0.date);
+      out += (isNowNight && h0.sc === 'sunny' ? '🌙' : '🌤️') + ' آسمان: <b>' + skyFa(h0.sc, isNowNight) + '</b>'
           + (cur.humid != null ? ' · رطوبت: <b>' + fa(cur.humid) + '٪</b>' : '')
           + ' · باد: <b>' + fa(h0.w || 0, 1) + ' m/s</b><br>';
       out += 'امروز بیشینه <b>' + tStr(d0.temp.tmax_med) + '</b> و کمینه <b>' + tStr(d0.temp.tmin_med) + '</b> هست.';
@@ -8727,7 +8732,7 @@ const NARUTO = (() => {
       const slice = (Lc.hours || []).slice(niCur, niCur + 8);
       if (slice.length){
         const lines = slice.filter((_, idx) => idx % 2 === 0).map(hh =>
-          '🕒 ساعت <b>' + faT(hh.dt) + '</b>: ' + tStr(hh.tm) + ' · ' + (SKY_FA[hh.sc] || '') + ((hh.pr || 0) >= 25 ? ' (بارش ' + fa(hh.pr) + '٪)' : '')
+          '🕒 ساعت <b>' + faT(hh.dt) + '</b>: ' + tStr(hh.tm) + ' · ' + skyFa(hh.sc, isNightAt(Lc, hh.dt || '12:00', hh.date)) + ((hh.pr || 0) >= 25 ? ' (بارش ' + fa(hh.pr) + '٪)' : '')
         );
         return '⏱️ روند ساعات آینده در <b>' + esc(Lc.name) + '</b>!<br>' + lines.join('<br>');
       }
@@ -8830,7 +8835,7 @@ const NARUTO = (() => {
     else { wxMood = 'partly'; }
     if ((h0.w || 0) >= 8 || (h0.g || 0) >= 11) actor.classList.add('wx-wind');
 
-    if (subEl) subEl.textContent = Lc.name + ' · ' + (SKY_FA[h0.sc] || '') + ' · ' + tStr(h0.tm);
+    if (subEl) subEl.textContent = Lc.name + ' · ' + skyFa(h0.sc, isNight) + ' · ' + tStr(h0.tm);
   }
 
   /* ── پنجره چت و تایپ زنده ── */
