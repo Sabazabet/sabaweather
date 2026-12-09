@@ -1551,7 +1551,7 @@ body.desk .nr-chat{
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/* L13-fix v2.2: مرجع واحد نسخه/مکان/مدل‌ها */
-const APP_INFO = {version: '4.9.3', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
+const APP_INFO = {version: '4.9.4', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
 </script>
 <script>const OFFICIAL_ALERTS = {
   "checked_at": "2026-11-28 ۱۶:۱۶ UTC (شنبه ۷ آذر ۱۴۰۵)",
@@ -4130,15 +4130,127 @@ function nowCell(Lc, n){
   return ni;
 }
 const GRID_NOTE = '<div class="gcard"><div class="note">جدول مدل‌ها (بارش، برف، تندباد و آسمان) در دادهٔ ذخیره‌شدهٔ این دستگاه نیستند. یک‌بار «آپدیت» را بزنید تا کامل شوند.</div></div>';
+/* v4.9.4: پنجرهٔ ۲۴ ساعتهٔ لغزان دقیقاً از همین ساعتِ باز شدن صفحه (برای هم‌خوانی کامل صفحهٔ اول با مترولوگرام) */
+function hourProb(hh){
+  if (!hh) return 0;
+  const v = (hh.prE != null && isFinite(hh.prE)) ? hh.prE : (hh.pr || 0);
+  return Math.max(0, Math.min(100, Math.round(v)));
+}
+function nowHourIdx(Lc){
+  const hs = (Lc && Lc.hours) || [];
+  if (!hs.length) return -1;
+  const t = tehNowMin();
+  for (let i = 0; i < hs.length; i++){
+    const a = omMin(hs[i].date + 'T' + hs[i].dt);
+    const b = hs[i + 1] ? omMin(hs[i + 1].date + 'T' + hs[i + 1].dt) : a + 60;
+    if (a <= t && t < b) return i;
+  }
+  const first = omMin(hs[0].date + 'T' + hs[0].dt);
+  if (t < first) return 0;
+  return -1;
+}
+function next24Info(Lc){
+  const hs = (Lc && Lc.hours) || [];
+  const d0 = (Lc && Lc.days && Lc.days[0]) || {temp:{}, precip:{}, wind:{}};
+  const idx0 = nowHourIdx(Lc);
+  const startIdx = idx0 >= 0 ? idx0 : 0;
+  const isLive = idx0 >= 0 && !dataStale(Lc);
+  const hrs24 = hs.slice(startIdx, startIdx + 24);
+  const h0 = hrs24[0] || hs[0] || {};
+  const tms = hrs24.map(x => x.tm).filter(v => v != null && isFinite(v));
+  const tmax = tms.length ? Math.max(...tms) : d0.temp.tmax_med;
+  const tmin = tms.length ? Math.min(...tms) : d0.temp.tmin_med;
+  let pmm = 0, snow = 0, pPct = 0, maxW = 0, maxG = 0, firstWet = null;
+  hrs24.forEach(hh => {
+    const p = Math.max(0, hh.p || 0);
+    const s = Math.max(0, hh.s || 0);
+    const pr = hourProb(hh);
+    pmm += p;
+    snow += s;
+    if (pr > pPct) pPct = pr;
+    if ((hh.w || 0) > maxW) maxW = hh.w || 0;
+    if ((hh.g || hh.w || 0) > maxG) maxG = hh.g || hh.w || 0;
+    if (!firstWet && ((p >= 0.1 && pr >= 30) || (pr >= 40 && p >= 0.05))) firstWet = hh;
+  });
+  pmm = Math.round(pmm * 10) / 10;
+  snow = Math.round(snow * 10) / 10;
+  const exCur = (Lc && Lc.ex && Lc.ex.current) || {};
+  const exHr = (Lc && Lc.ex && Lc.ex.hours && h0.date && h0.dt)
+    ? (Lc.ex.hours[h0.date + ' ' + h0.dt.slice(0, 2)] || null) : null;
+  const cur = exHr ? Object.assign({}, exCur, exHr, {asof: h0.dt || exCur.asof}) : exCur;
+  return {idx0, startIdx, isLive, hrs24, h0, tmax, tmin, pmm, snow, pPct, maxW, maxG, firstWet, cur};
+}
+function homeSummary24(Lc, n24){
+  if (!Lc || !n24 || !n24.hrs24.length) return Lc && Lc.summary ? Lc.summary : {html: '', final: ''};
+  const items = [];
+  const tot10 = Lc.total_mm || 0, wdays = (Lc.wet_days || []).length;
+  const snowDays = Lc.snow_days || [];
+  /* ۱) بارش در ۲۴ ساعت آینده */
+  if (n24.pmm >= 0.1 || n24.pPct >= 40){
+    const fw = n24.firstWet;
+    const fDay = fw ? Lc.days.find(d => d.date === fw.date) : null;
+    const fLbl = fw ? ((fDay && isToday(fDay)) ? 'امروز' : (fDay ? fDay.weekday : '')) + ' ساعت <b>' + faT(fw.dt) + '</b>' : '';
+    let rLine = '<b>بارش ۲۴ ساعت آینده:</b> '
+      + (n24.pmm >= 0.1 ? ('حدود <b>' + fa(n24.pmm, 1) + ' mm</b> ') : 'پراکنده ')
+      + '(اوج شانس <b>' + fa(n24.pPct) + '٪</b>' + (fLbl ? ' · شروع ' + fLbl : '') + ')';
+    if (n24.snow >= 0.5) rLine += ' · برف حدود <b>' + fa(n24.snow, 1) + ' cm</b>';
+    if (wdays) rLine += ' · جمع ۱۰ روز: <b>' + fa(tot10, 1) + ' mm</b>';
+    items.push(rLine + '.');
+  } else {
+    const onLater = (Lc.hours || []).slice(n24.startIdx + 24).find(hh => (hh.p || 0) >= 0.3 && hourProb(hh) >= 40);
+    let rLine = '<b>بارش ۲۴ ساعت آینده:</b> بدون بارش قابل‌توجه' + (n24.pPct >= 5 ? ' (اوج شانس ' + fa(n24.pPct) + '٪)' : '');
+    if (onLater){
+      const od = Lc.days.find(d => d.date === onLater.date);
+      rLine += ' · نخستین بارش بعدی: ' + (od ? faT(od.weekday + ' ' + od.jalali.text) : '') + ' ساعت ' + faT(onLater.dt);
+    } else if (wdays){
+      rLine += ' · جمع ۱۰ روز: <b>' + fa(tot10, 1) + ' mm</b> (' + fa(wdays) + ' روز)';
+    }
+    items.push(rLine + '.');
+  }
+  /* ۲) دما در ۲۴ ساعت آینده */
+  let tLine = '<b>دما (۲۴ ساعت آینده):</b> بین <b>' + dispT(n24.tmin) + '°</b> تا <b>' + dispT(n24.tmax) + '°</b>';
+  const min10 = Math.min(...Lc.days.map(x => x.temp.tmin_med));
+  if (isFinite(min10)) tLine += ' · سردترین شب ۱۰ روزه: <b>' + dispT(min10) + '°</b>';
+  items.push(tLine + '.');
+  /* ۳) باد در ۲۴ ساعت آینده */
+  if (n24.maxG >= 10)
+    items.push('<b>باد (۲۴ ساعت آینده):</b> تندباد تا <b>' + fmtWind(n24.maxG) + '</b> (باد پایدار تا ' + fmtWind(n24.maxW) + ').');
+  else
+    items.push('<b>باد (۲۴ ساعت آینده):</b> آرام تا ملایم (اوج تندباد <b>' + fmtWind(n24.maxG) + '</b>).');
+  /* ۴) خط برف در صورت ارتفاع بالا یا بارش */
+  const frz = ST.data && ST.data.meta ? ST.data.meta.frz : null;
+  const fd = frz && frz.days ? frz.days[0] : null;
+  if (fd && fd.min && (Lc.elev >= 500 || n24.pmm >= 0.3 || snowDays.length > 0)){
+    const rng = fd.min === fd.max ? 'حدود <b>' + fa(fd.min) + ' متر</b>'
+      : '<b>' + fa(fd.min) + ' تا ' + fa(fd.max) + ' متر</b>';
+    items.push('<b>خط برف:</b> ' + rng + '.');
+  }
+  /* ۵) کیفیت هوا */
+  if (Lc.aq) items.push('<b>کیفیت هوا:</b> <b>' + Lc.aq.cat + '</b> (AQI ' + fa(Lc.aq.aqi) + ').');
+  /* جمع‌بندی عملی ۲۴ ساعته */
+  let fin;
+  if (n24.pmm >= 3 || n24.snow >= 1){
+    fin = 'در ۲۴ ساعت آینده ' + (n24.snow >= 1 ? 'برف و بارش' : 'بارش مؤثر') + ' در پیش است؛ چتر یا پوشش ضدباران همراه داشته باشید.';
+  } else if (n24.pmm >= 0.3 || n24.pPct >= 45){
+    fin = 'در ۲۴ ساعت آینده احتمال بارش سبک یا رگبار پراکنده هست؛ احتیاطی پوشش مناسب همراه داشته باشید.';
+  } else if (n24.maxG >= 13){
+    fin = 'تا ۲۴ ساعت آینده بارش جدی نیست، اما وزش باد قابل‌توجه خواهد بود.';
+  } else {
+    fin = 'تا ۲۴ ساعت آینده هوا خشک و برای برنامه‌های بیرون مساعد است' + (Lc.elev >= 1500 ? '؛ لباس گرم همراه داشته باشید.' : '.');
+  }
+  return {html: '<ul class="sum-list">' + items.map(x => '<li>' + x + '</li>').join('') + '</ul>', final: fin};
+}
 function renderHome(){
   const Lc = L();
   if (!Lc) return;
-  const niCur = !dataStale(Lc) ? nowCell(Lc, 24) : 0;
-  const h0 = Lc.hours[niCur >= 0 ? niCur : 0] || Lc.hours[0] || {};
+  const n24 = next24Info(Lc);
+  const h0 = n24.h0;
+  const sol = solarNowFor(Lc);
   const s0 = (Lc.sun || [])[0] || {};
-  const cur = (Lc.ex || {}).current || {};
+  const sUv = (n24.isLive && !sol.isDay && sol.pm && Lc.sun && Lc.sun[1] && Lc.sun[1].uv != null) ? Lc.sun[1] : s0;
+  const cur = n24.cur;
   const d0 = Lc.days[0];
-  const night = !dataStale(Lc) ? !solarNowFor(Lc).isDay : isNightAt(Lc, h0.dt || '12:00', h0.date);
+  const night = n24.isLive ? !sol.isDay : isNightAt(Lc, h0.dt || '12:00', h0.date);
   /* L9-fix: احساس دما از دما/رطوبت/بادِ همان اجماع (Steadman) — همگن با دمای بزرگ */
   const feels = apparentT(h0.tm, (cur.humid != null ? cur.humid : 70), h0.w);
   let h = '';
@@ -4146,12 +4258,13 @@ function renderHome(){
   /* هیرو با هالهٔ نوری زنده متناسب با وضعیت هوا */
   const heroIc = hourIconRich(h0);
   const glowCls = (heroIc === 'sunny' && night) ? 'night' : heroIc;
+  const asofTxt = n24.isLive ? (h0.dt || cur.asof || '') : (cur.asof || h0.dt || '');
   h += '<div class="home-top"><div class="home-hero-col"><div class="hero">'
     + '<div class="wic-wrap glow-' + glowCls + '"><div class="wic">' + wic(heroIc, night) + '</div></div>'
     + '<div class="cond">' + (SKY_FA[h0.sc] || '—') + '</div>'
     + '<div class="big" dir="ltr"><span class="n">' + dispT(h0.tm) + '</span><span class="u">' + tUnit() + '</span></div>'
     + '<div class="feels"><span class="fk">' + svgIc('thermo') + 'احساس واقعی دما</span><b>' + dispT(feels) + '°</b>'
-    + (cur.asof ? '<span class="fs">' + (dataStale(Lc) ? faT(Lc.days[0].jalali.text) + '، ساعت ' : 'ساعت ') + faT(cur.asof) + '</span>' : '') + '</div>'
+    + (asofTxt ? '<span class="fs">' + (!n24.isLive ? faT(Lc.days[0].jalali.text) + '، ساعت ' : 'ساعت ') + faT(asofTxt) + '</span>' : '') + '</div>'
     + '<div class="src" style="font-size:10.5px;color:var(--mut);margin-top:2px">'
     + (Lc.metar && Lc.metar.nudge && Lc.metar.nudge.applied
       ? ('اجماع ۹ مدل + اصلاح زنده از ' + esc(Lc.metar.name) + ' (\u200e' + (Lc.metar.nudge.delta > 0 ? '+' : '−') + fa(Math.abs(Lc.metar.nudge.delta), 1) + '° برای ۳ ساعت آینده)')
@@ -4159,8 +4272,8 @@ function renderHome(){
         ? 'اجماع ۹ مدل جهانی · هم‌راستا با دماسنج ' + esc(Lc.metar.name)
         : 'برآورد اجماع ۹ مدل جهانی (کالیبره ۴۵ ایستگاه)'))
     + '</div>'
-    + '<div class="hi-lo"><span>بیشینه <span class="v">' + dispT(d0.temp.tmax_med) + '°</span></span>'
-    + '<span>کمینه <span class="v">' + dispT(d0.temp.tmin_med) + '°</span></span></div>'
+    + '<div class="hi-lo"><span>بیشینه ۲۴س <span class="v">' + dispT(n24.tmax) + '°</span></span>'
+    + '<span>کمینه ۲۴س <span class="v">' + dispT(n24.tmin) + '°</span></span></div>'
     + '</div>';
 
   /* v4.2: کارت رصد زنده دماسنج ایستگاه فرودگاه (فقط در صورت تازه بودن گزارش ≤ ۳٫۵ ساعت) */
@@ -4237,15 +4350,21 @@ function renderHome(){
   };
 
   h += '</div><div class="home-side-col"><div class="tiles">';
-  h += tile('باد', 'wind', fmtWind(h0.w),
-    ((d0 && d0.wind && d0.wind.dir_name) || '—') + ' · تندباد ' + fmtWind(h0.g), '', wCompass(d0 && d0.wind ? d0.wind.dir_deg : 0));
-  /* v3.1: کاشی شانس بارش — سهم مدل‌های بارش‌بین امروز (همان عدد ردیف «امروز» در تب روزها) + میانهٔ وزنی مقدار */
   {
-    const pc = d0.precip || {};
-    const pPct = pPctOf(pc) || 0;
-    const pmm = pc.med != null ? pc.med : 0;
-    h += tile('شانس بارش', 'drop', fa(pPct) + '٪',
-      (pmm >= 0.05 ? fa(pmm, 1) + ' میلی‌متر' : (pPct >= 5 ? 'بارش اندک' : 'بدون بارش')),
+    const dirTxt = (d0 && d0.wind && d0.wind.dir_name) || '—';
+    const gSub = (n24.maxG >= (h0.g || 0) + 2.5)
+      ? (dirTxt + ' · اوج ۲۴س ' + fmtWind(n24.maxG))
+      : (dirTxt + ' · تندباد ' + fmtWind(h0.g));
+    h += tile('باد', 'wind', fmtWind(h0.w), gSub, '', wCompass(d0 && d0.wind ? d0.wind.dir_deg : 0));
+  }
+  /* v4.9.4: کاشی بارش ۲۴ ساعت آینده — دقیقاً از لحظهٔ فعلی تا ۲۴ ساعت بعد (هم‌خوان با نوار ساعتی و مترولوگرام) */
+  {
+    const pPct = n24.pPct;
+    const pmm = n24.pmm;
+    const pSub = pmm >= 0.1
+      ? (fa(pmm, 1) + ' میلی‌متر' + (n24.snow >= 0.5 ? ' · برف ' + fa(n24.snow, 1) + ' cm' : ''))
+      : (pPct >= 30 ? 'بارش پراکنده' : (pPct >= 5 ? 'احتمال اندک · بدون بارش' : 'بدون بارش'));
+    h += tile('بارش ۲۴س آینده', 'drop', fa(pPct) + '٪', pSub,
       pPct >= 50 ? '#8fdcff' : '',
       wBar(pPct, 'linear-gradient(270deg,#2d8cf0,#7fdcff)'));
   }
@@ -4254,8 +4373,8 @@ function renderHome(){
     wBar(cur.humid, 'linear-gradient(270deg,#2fd4c4,#58b7f5)'));
   if (cur.vis != null) h += tile('دید', 'eye', fa(cur.vis / 1000, cur.vis < 5000 ? 1 : 0) + ' <span class="u">km</span>',
     cur.vis < 1000 ? 'مه غلیظ' : cur.vis < 4000 ? 'مه' : 'واضح', '', wVis(cur.vis));
-  if (s0.uv != null) h += tile(isToday(s0) ? 'UV امروز' : 'UV ' + dayCap(Lc, s0), 'uv', fa(s0.uv, 1), s0.uv_cat, s0.uv_col,
-    wSpec((s0.uv / 11) * 100));
+  if (sUv.uv != null) h += tile(sUv === s0 ? (isToday(s0) ? 'UV امروز' : 'UV ' + dayCap(Lc, s0)) : 'UV فردا', 'uv', fa(sUv.uv, 1), sUv.uv_cat, sUv.uv_col,
+    wSpec((sUv.uv / 11) * 100));
   else h += tile('احساس دما', 'thermo', dispT(feels) + '°', 'دمای محسوس', '',
     wSpec(((feels + 10) / 48) * 100, 'therm'));
   /* v1.8: کاشی موج دریای خزر — فقط مکان‌های ساحلی */
@@ -4270,20 +4389,20 @@ function renderHome(){
 
   h += '</div></div>';
 
-  /* نوار ساعتی ۲۴ ساعته */
-  h += '<div class="sect"><h2>' + (nowCell(Lc, 24) === 0 ? '۲۴ ساعت آینده' : '۲۴ ساعت از ساعت ' + faT(h0.dt || '') + (dataStale(Lc) ? ' ' + faT(Lc.days[0].jalali.text) : '')) + '</h2><div class="ln"></div></div>';
+  /* نوار ساعتی ۲۴ ساعته — دقیقاً از همین ساعت تا ۲۴ ساعت بعد */
+  h += '<div class="sect"><h2>' + (n24.isLive ? ('۲۴ ساعت آینده (از ' + faT(h0.dt || '') + ')') : ('۲۴ ساعت از ساعت ' + faT(h0.dt || '') + (dataStale(Lc) ? ' ' + faT(Lc.days[0].jalali.text) : ''))) + '</h2><div class="ln"></div></div>';
   h += '<div class="hstrip-wrap">'
     + '<button class="hs-arr prev" type="button" aria-label="ساعات قبل" onclick="scrollHstrip(260)">›</button>'
     + '<button class="hs-arr next" type="button" aria-label="ساعات بعد" onclick="scrollHstrip(-260)">‹</button>'
     + '<div class="hstrip" id="home-hstrip">';
-  const ni = nowCell(Lc, 24);   /* v3.1.4: خانهٔ ساعتی که همین حالا در آن هستیم */
-  const hrs24 = Lc.hours.slice(0, 24);
+  const hrs24 = n24.hrs24;
   hrs24.forEach((hh, i) => {
     const nightH = isNightAt(Lc, hh.dt, hh.date);
-    const ppVal = (hh.prE != null) ? hh.prE : (hh.pr || 0);
+    const ppVal = hourProb(hh);
     const pp = ppVal > 0 ? fa(ppVal) + '٪' : '—';
-    h += '<div class="hcell' + (i === ni ? ' now' : '') + '" style="animation-delay:' + (i * 22) + 'ms">'
-      + '<div class="t">' + (i === ni ? 'الان' : faT(hh.dt.slice(0, 2) + ':' + '۰۰')) + '</div>'
+    const isNowCell = i === 0 && n24.isLive;
+    h += '<div class="hcell' + (isNowCell ? ' now' : '') + '" style="animation-delay:' + (i * 22) + 'ms">'
+      + '<div class="t">' + (isNowCell ? 'الان' : faT(hh.dt.slice(0, 2) + ':' + '۰۰')) + '</div>'
       + '<div class="ic">' + wic(hourIconRich(hh), nightH) + '</div>'
       + '<div class="tv" style="color:' + tempColor(hh.tm) + '">' + dispT(hh.tm) + '°</div>'
       + '<div class="pp' + (hh.k === 'snow' ? ' snow' : ppVal === 0 ? ' dry' : '') + '">' + pp + '</div>'
@@ -4315,10 +4434,11 @@ function renderHome(){
     });
     h += '</div></div>';
   }
-  /* خلاصه گزارش — N3-fix: محافظ برای مکان تازه که هنوز summary ندارد */
-  h += '<div class="sect"><h2>خلاصه گزارش</h2><div class="ln"></div></div>'
-    + '<div class="summary">' + relTxt((Lc.summary || {}).html, Lc)
-    + '<div class="fin">' + relTxt((Lc.summary || {}).final, Lc) + '</div></div>';
+  /* خلاصه گزارش ۲۴ ساعته — v4.9.4: هم‌خوان با پنجرهٔ ۲۴ ساعت آینده از لحظهٔ باز شدن */
+  const sum24 = homeSummary24(Lc, n24);
+  h += '<div class="sect"><h2>خلاصه ۲۴ ساعت آینده</h2><div class="ln"></div></div>'
+    + '<div class="summary">' + fixBidiHtml(sum24.html)
+    + '<div class="fin">' + fixBidiHtml(sum24.final) + '</div></div>';
   h += '</div><div class="home-aux-col">';
   if (hasAlerts){
     h += '<div class="desk-block"><div class="sect"><h2>هشدارها</h2><div class="ln"></div></div><div class="alerts">';
@@ -5906,18 +6026,23 @@ function meteogram(Lc){
     s += '<text x="' + X(hh.o).toFixed(1) + '" y="' + (base + 16) + '" font-size="9" fill="#8fa6c4" text-anchor="middle">'
       + faT(hh.dt.slice(0, 2)) + '</text>';
   });
-  /* ردیف پایین: جمع بارش هر روز تقویمی (میانهٔ وزنی مدل‌ها — همان عدد تب روزها)؛ امروز از «الان» تا نیمه‌شب */
+  /* ردیف پایین: برای امروز فقط بارش باقی‌مانده از «الان» تا نیمه‌شب (هم‌خوان با میله‌های نمودار)؛ برای روزهای بعد جمع روزانه */
   const mids = Lc.days.map(d => (omMin(d.date + 'T00:00') - nowMin) / 60);
   mids.forEach((oh, k) => {
     const left = k + 1 < mids.length ? mids[k + 1] : 72;
     if (left <= 0 || oh >= 72) return;
     const d = Lc.days[k], pc = d.precip || {};
     if (pc.med == null) return;
+    const isPartialToday = isToday(d) && oh < -0.5;
+    const mmShown = isPartialToday
+      ? Math.round(HS.filter(hh => hh.date === d.date && (hh.o || 0) >= Math.max(0, nowOff - 0.5))
+          .reduce((a, hh) => a + Math.max(0, hh.p || 0), 0) * 10) / 10
+      : pc.med;
     /* v3.1.4: برچسب داخل ناحیهٔ رسم می‌ماند — روزِ خیلی باریکِ کنار لبه‌ها روی «mm/h» نمی‌افتد */
     const cx = Math.max(PL + 34, Math.min(W - PR - 34, (X(Math.max(0, oh)) + X(Math.min(72, left))) / 2));
-    const wet = pc.med >= 0.05;
+    const wet = mmShown >= 0.05;
     s += '<text x="' + fx(cx) + '" y="' + (base + 31) + '" font-size="10.5" font-weight="800" fill="' + (wet ? '#8fdcff' : '#7e93b3')
-      + '" text-anchor="middle">' + (isToday(d) ? 'امروز ' : '') + fa(pc.med, 1) + ' mm</text>';
+      + '" text-anchor="middle">' + (isPartialToday ? 'باقی‌مانده ' : (isToday(d) ? 'امروز ' : '')) + fa(mmShown, 1) + ' mm</text>';
   });
   /* ── نشانگر شروع بارش مطمئن: نخستین ساعتی که هم میانهٔ مدل‌ها بارش دارد و هم توافق ≥ ۶۰٪ ── */
   let iStart = -1;
@@ -6021,20 +6146,33 @@ function mgSelect(Lc, i){
     const dName = d ? (isToday(d) ? 'امروز' : d.weekday) : '';
     const p = (d && d.precip) || {};
     const pPct = pPctOf(p);
+    const hPr = (hh.pr != null || hh.prE != null) ? hourProb(hh) : null;
     const chip = (k, v) => '<span class="chip">' + k + ' <b>' + v + '</b></span>';
+    let l2Html = '';
+    if (d && p.n_total){
+      if (isToday(d)){
+        const remH = (Lc.hours || []).filter(x => x.date === d.date && (x.o || 0) >= Math.max(0, (MG.nowOff || 0) - 0.5));
+        const remMm = Math.round(remH.reduce((a, x) => a + Math.max(0, x.p || 0), 0) * 10) / 10;
+        const remPr = remH.length ? Math.max(...remH.map(hourProb)) : 0;
+        const pastDiff = (p.med || 0) - remMm >= 0.3 || (pPct - remPr >= 25);
+        l2Html = '<div class="l2">باقی‌ماندهٔ امروز: بارش <b>' + fa(remMm, 1) + ' mm</b> · شانس ' + fa(remPr) + '٪'
+          + (pastDiff ? (' <span style="opacity:.78">(کل ۲۴ساعته: ' + fa(p.med, 1) + ' mm)</span>') : '')
+          + ' · دما ' + dispT(d.temp.tmin_med) + ' تا ' + dispT(d.temp.tmax_med) + '°</div>';
+      } else {
+        l2Html = '<div class="l2">اجماع ' + dName + ': بارش <b>' + fa(p.med, 1) + ' mm</b> · حد بالا ' + fa(hiOf(p), 1)
+          + ' · شانس ' + fa(pPct) + '٪ · دما ' + dispT(d.temp.tmin_med) + ' تا ' + dispT(d.temp.tmax_med) + '°</div>';
+      }
+    }
     info.innerHTML = '<div><b>' + (dName ? dName + ' ' : '') + faT(hh.dt) + '</b> · ' + (SKY_FA[hh.sc] || '') + '</div>'
       + '<div class="chips">'
       + (hh.tm != null ? chip('دما', dispT(hh.tm) + '°') : '')
       + chip('بارش', fa(hh.p || 0, 1) + ' mm')
-      + (hh.pr != null ? chip('شانس', fa(hh.pr) + '٪') : '')
+      + (hPr != null ? chip('شانس', fa(hPr) + '٪') : '')
       + ((hh.s || 0) > 0 ? chip('برف', fa(hh.s, 1) + ' cm') : '')
       + (hh.w != null ? chip('باد', fmtWind(hh.w)) : '')
       + (hh.g ? chip('تندباد', fmtWind(hh.g)) : '')
       + '</div>'
-      + (d && p.n_total
-        ? '<div class="l2">اجماع ' + dName + ': بارش <b>' + fa(p.med, 1) + ' mm</b> · حد بالا ' + fa(hiOf(p), 1)
-          + ' · شانس ' + fa(pPct) + '٪ · دما ' + dispT(d.temp.tmin_med) + ' تا ' + dispT(d.temp.tmax_med) + '°</div>'
-        : '');
+      + l2Html;
     info.style.animation = 'none';
     void info.offsetWidth;
     info.style.animation = 'fadeIn .18s both';
@@ -7575,7 +7713,8 @@ window.__widgetReq = function(){
   try {
     const Lc = L();
     if (!Lc) return null;
-    const h0 = Lc.hours[0] || {}, d0 = Lc.days[0] || {};
+    const n24 = typeof next24Info === 'function' ? next24Info(Lc) : null;
+    const h0 = (n24 && n24.h0) || Lc.hours[0] || {}, d0 = Lc.days[0] || {};
     const wd = (Lc.days || []).slice(0, 5).map(d => {
       const p = d.precip || {};
       return {
@@ -7594,7 +7733,7 @@ window.__widgetReq = function(){
       city: Lc.name || '',
       temp: h0.tm != null ? Math.round(h0.tm) : (d0.temp && d0.temp.tmax_med != null ? Math.round(d0.temp.tmax_med) : null),
       cond: SKY_FA[h0.sc] || '',
-      rainp: (h0.pr != null ? Math.round(h0.pr) : (d0.precip ? d0.precip.wet_share : 0)),
+      rainp: (n24 ? n24.pPct : (h0.pr != null ? Math.round(h0.pr) : (d0.precip ? d0.precip.wet_share : 0))),
       wind: h0.w != null ? Math.round(h0.w * 3.6) : null,
       days: wd,
       ts: ts
@@ -8504,15 +8643,20 @@ const NARUTO = (() => {
       const frz = (ST.data.meta && ST.data.meta.frz && ST.data.meta.frz.days) ? ST.data.meta.frz.days : [];
       if (dIdx != null){
         const d = Lc.days[dIdx];
-        const pr = pChance(d), mm = d.precip.med || 0, pHi = hiOf(d.precip) || 0, sn = d.snow.med || 0;
-        let out = '🌧️ وضعیت بارش <b>' + esc(Lc.name) + '</b> در <b>' + dayLabel(Lc, dIdx) + '</b>:<br>';
+        const n24 = (dIdx === 0 && typeof next24Info === 'function') ? next24Info(Lc) : null;
+        const pr = n24 ? n24.pPct : pChance(d);
+        const mm = n24 ? n24.pmm : (d.precip.med || 0);
+        const pHi = n24 ? mm : (hiOf(d.precip) || 0);
+        const sn = n24 ? n24.snow : (d.snow.med || 0);
+        let out = '🌧️ وضعیت بارش <b>' + esc(Lc.name) + '</b> در <b>' + (n24 ? '۲۴ ساعت آینده' : dayLabel(Lc, dIdx)) + '</b>:<br>';
         if (pr >= 25 || mm >= 0.3 || sn >= 0.3){
-          out += 'شانس بارش <b>' + fa(pr) + '٪</b> (' + fa(d.precip.n_yes) + ' از ' + fa(d.precip.n_total) + ' مدل) · مقدار اجماع <b>' + fa(mm, 1) + ' mm</b>'
+          out += 'شانس بارش <b>' + fa(pr) + '٪</b>' + (n24 ? '' : ' (' + fa(d.precip.n_yes) + ' از ' + fa(d.precip.n_total) + ' مدل)')
+              + ' · مقدار <b>' + fa(mm, 1) + ' mm</b>'
               + (pHi > mm + 0.5 ? ' و حد بالا تا <b>' + fa(pHi, 1) + ' mm</b>' : '') + '.<br>';
           if (sn >= 0.3) out += '❄️ برف حدود <b>' + fa(sn, 1) + ' cm</b> پیش‌بینی شده!<br>';
           out += '☔ خلاصه چترت دم دست باشه رفیق!';
         } else {
-          out += 'خبر خوب! تقریباً خشکه (شانس بارش فقط <b>' + fa(pr) + '٪</b>). بدون چتر راحت برو بیرون! ☀️';
+          out += 'خبر خوب! ' + (n24 ? 'تا ۲۴ ساعت آینده ' : '') + 'تقریباً خشکه (اوج شانس بارش فقط <b>' + fa(pr) + '٪</b>). بدون چتر راحت برو بیرون! ☀️';
         }
         if (frz[dIdx] && frz[dIdx].min && /برف/.test(q)) out += '<br>🏔️ ارتفاع خط برف: حدود <b>' + fa(frz[dIdx].min) + ' تا ' + fa(frz[dIdx].max) + ' متر</b>.';
         return out;

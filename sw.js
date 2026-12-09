@@ -1,5 +1,5 @@
-/* SabaWeather Service Worker — v4.9.3 */
-const CACHE_NAME = 'sabaweather-static-v4.9.3';
+/* SabaWeather Service Worker — v4.9.4 */
+const CACHE_NAME = 'sabaweather-static-v4.9.4';
 const STATIC_ASSETS = [
   './',
   './index.html',
