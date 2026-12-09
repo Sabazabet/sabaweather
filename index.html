@@ -46,7 +46,10 @@
   --ok:#2e9e5b;--warn:#ffb300;--bad:#ef5350;
   --r:20px;--r2:14px;
 }
-html{height:100%}
+html{height:100%;overscroll-behavior-y:contain}
+body{overscroll-behavior-y:contain}
+.ptr-ind{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;z-index:120;transform:translate(-50%,-80px);opacity:0;pointer-events:none;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:99px;background:rgba(13,24,46,.94);border:1px solid rgba(88,183,245,.48);color:#eaf4ff;font-size:12px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.48);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .16s ease,transform .16s ease,border-color .16s ease}
+.ptr-ind.ready{border-color:#3ddc84;color:#b8f5d0}
 body{
   font-family:'Vazirmatn',system-ui,sans-serif;
   background:
@@ -1548,7 +1551,7 @@ body.desk .nr-chat{
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/* L13-fix v2.2: مرجع واحد نسخه/مکان/مدل‌ها */
-const APP_INFO = {version: '4.9.2', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
+const APP_INFO = {version: '4.9.3', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
 </script>
 <script>const OFFICIAL_ALERTS = {
   "checked_at": "2026-11-28 ۱۶:۱۶ UTC (شنبه ۷ آذر ۱۴۰۵)",
@@ -4005,7 +4008,14 @@ function gustColor(v){
 }
 
 /* ---------- وضعیت برنامه ---------- */
-const ST = {data: null, loc: 0, page: 'home', openDay: -1, updating: false, lastErr: ''};
+const ST = {data: null, loc: 0, page: 'home', openDay: -1, updating: false, lastErr: '', ts: 0};
+function getDataTs(){ return Math.max(ST.ts || 0, +(lsGet('nw_v1_ts') || 0)); }
+function setDataTs(v){
+  const n = +v || 0;
+  ST.ts = n;
+  try { localStorage.setItem('nw_v1_ts', String(n)); } catch (e){}
+  return n;
+}
 const $ = id => document.getElementById(id);
 function L(){
   if (!ST.data || !ST.data.locations || !ST.data.locations.length) return null;
@@ -4029,6 +4039,7 @@ function agoTxt(ts){
   return fa(d) + ' روز' + (h % 24 ? ' و ' + fa(h % 24) + ' ساعت' : '') + ' پیش';
 }
 function staleClass(ts){
+  if (!ts) return 'bad';
   const h = (Date.now() - ts) / 3600000;
   return h > 6 ? 'bad' : h > 2 ? 'warn' : '';
 }
@@ -6987,7 +6998,7 @@ function renderTopbar(){
   if (!Lc) return;
   $('loc-name').textContent = Lc.name;
   $('loc-sub').textContent = Lc.province + ' · ' + fa(Lc.elev) + ' متری';
-  const ts = +(lsGet('nw_v1_ts') || 0);
+  const ts = getDataTs();
   $('ago').textContent = ts ? agoTxt(ts) : '—';
   $('stale-dot').className = 'stale ' + staleClass(ts);
 }
@@ -7479,18 +7490,18 @@ function idbGet(k){ return IDB.get(k).then(v => (v && v.schema === CACHE_SCHEMA)
 function idbSet(k, v){ return IDB.set(k, {schema: CACHE_SCHEMA, ts: Date.now(), v: v}).catch(() => null); }
 
 async function saveCache(data, keepTs){
-  /* D4-fix v2.2: رکورد کامل (با grid مدل‌ها) در IndexedDB؛ localStorage فقط ts */
+  /* v4.9.3: ثبت فوری و هم‌زمان زمان به‌روزرسانی پیش از نوشتن ناهم‌زمان در IndexedDB تا چراغ وضعیت همان لحظه سبز شود */
+  if (!keepTs) setDataTs(Date.now());
+  try { localStorage.setItem('nw_method', METHOD_VER); } catch (e){}
   const slim = JSON.parse(JSON.stringify(data));
   slim.locations.forEach(Lc => { if (Lc.ex) delete Lc.ex.hours; });
-  await idbSet('data', slim);
-  if (!keepTs) try { localStorage.setItem('nw_v1_ts', String(Date.now())); } catch (e){}   /* v3.1.4: keepTs → زمان داده دست‌نخورده */
-  /* localStorage دیگر به‌عنوان جایگزین mini نگه داشته می‌شود (بدون grid) برای استارت فوری پیش از IDB */
+  /* localStorage به‌عنوان جایگزین mini نگه داشته می‌شود (بدون grid) برای استارت فوری پیش از IDB */
   try {
     const mini = JSON.parse(JSON.stringify(slim));
     mini.locations.forEach(Lc => { delete Lc.grid; });
     localStorage.setItem('nw_v1', JSON.stringify(mini));
   } catch (e){ /* سقف ۵MB — IDB اصلی است */ }
-  try { localStorage.setItem('nw_method', METHOD_VER); } catch (e){}
+  await idbSet('data', slim);
 }
 async function doUpdate(silent){
   if (ST.updating || typeof runPipeline === 'undefined') return;
@@ -7504,7 +7515,8 @@ async function doUpdate(silent){
     });
     window.__DATA = ST.data;                 // برای آزمون تطابق
     ST.lastErr = null; ST.lastFetchErr = false;   /* v3.1.4: نوار وضعیت از موفقیت باخبر می‌شود */
-    saveCache(ST.data).catch(() => {});
+    setDataTs(Date.now());                   /* v4.9.3: زمان تازه پیش از رندر و ویجت ثبت می‌شود تا چراغ فوری سبز شود */
+    saveCache(ST.data, true).catch(() => {});
     pushWidgetBridge();                      /* G2: ویجت آپدیت شود */
     $('welcome').style.display = 'none';
     try { renderAll(); } catch (e){ console.warn('render', e); }   /* E3: رندر ایمن */
@@ -7576,7 +7588,7 @@ window.__widgetReq = function(){
         mm: p.med != null ? Math.round(p.med * 10) / 10 : null
       };
     });
-    let ts = +(lsGet('nw_v1_ts') || 0);      /* زمان داده (نه زمان ارسال) */
+    let ts = getDataTs();      /* زمان داده (نه زمان ارسال) */
     if (!(ts > 0)) ts = Date.now();
     return JSON.stringify({
       city: Lc.name || '',
@@ -7598,7 +7610,7 @@ window.__bgRefresh = function(){
     if (ok){ try { const w = window.__widgetReq(); j = typeof w === 'string' ? JSON.parse(w) : w; } catch (e){} }
     try { if (window.__SHOMAL && window.__SHOMAL.bgResult) window.__SHOMAL.bgResult(JSON.stringify({ok: !!ok, json: j})); } catch (e){}
   };
-  const fresh = () => !!ST.data && (Date.now() - (+lsGet('nw_v1_ts') || 0)) < 10 * 60000;
+  const fresh = () => !!ST.data && (Date.now() - getDataTs()) < 10 * 60000;
   const waitTurn = tries => {
     if (ST.updating){ if (tries > 0) setTimeout(() => waitTurn(tries - 1), 1000); else finish(false); return; }
     /* اگر boot خودش همین حالا داده را تازه کرده (آپدیت خودکار) دوباره درخواست نمی‌فرستیم */
@@ -7681,7 +7693,7 @@ function renderSettings(){
     + '<div class="s">هنگام باز شدن اپ: ' + defLocName + '</div></div>'
     + '<svg class="chev" width="16" height="16" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'
     + row('autoUpd', 'clock', 'آپدیت خودکار هنگام باز شدن',
-          'اگر داده بیش از ۲ ساعت قدیمی باشد، خودکار به‌روزرسانی می‌شود')
+          'با هر بار باز شدن سایت یا برنامه، داده‌ها خودکار به‌روزرسانی می‌شوند')
     + row('auto30', 'refresh', 'آپدیت خودکار هر ۳۰ دقیقه',
           'داده‌ها در حین کار با اپ همیشه تازه می‌مانند')
     + (window.__pwaPrompt ? ('<div class="set-row" onclick="installPWA()">'
@@ -7720,7 +7732,7 @@ function dataStatusBar(){
       + 'text-align:center;display:none';
     document.body.appendChild(bar);
   }
-  const ts = +(lsGet('nw_v1_ts') || 0);
+  const ts = getDataTs();
   let txt = '', bg = '';
   if (!navigator.onLine){
     txt = 'آفلاین — ' + (ST.data ? 'آخرین دادهٔ ' + (ts ? agoTxt(ts) : '—') : 'بدون داده'); bg = 'rgba(180,70,30,.92)';
@@ -7757,19 +7769,62 @@ async function boot(){
   $('upd-btn').addEventListener('click', () => doUpdate());
   $('gear-btn').addEventListener('click', openSet);
   $('set-sheet').querySelector('.bd').addEventListener('click', closeSet);
-  /* کشش به پایین برای آپدیت */
-  let pullY = null;
+  /* v4.9.3: کشش روان به پایین برای به‌روزرسانی کامل با یک حرکت (همراه با نشانگر و بدون تداخل با رفرش مرورگر) */
+  let ptrEl = document.getElementById('ptr-ind');
+  if (!ptrEl){
+    ptrEl = document.createElement('div');
+    ptrEl.id = 'ptr-ind'; ptrEl.className = 'ptr-ind';
+    ptrEl.textContent = 'برای به‌روزرسانی به پایین بکشید ↓';
+    document.body.appendChild(ptrEl);
+  }
+  let pullY = null, pullX = null, pullDist = 0;
+  const ptrBlocked = () => {
+    if (ST.page === 'map' || ST.updating) return true;
+    const ls = $('loc-sheet'), ss = $('set-sheet'), nc = $('nr-chat-wrap');
+    return (ls && ls.classList.contains('open'))
+        || (ss && ss.classList.contains('open'))
+        || (nc && nc.classList.contains('open'));
+  };
+  const resetPtr = () => {
+    pullY = null; pullX = null; pullDist = 0;
+    ptrEl.style.opacity = '0';
+    ptrEl.style.transform = 'translate(-50%,-80px)';
+    ptrEl.classList.remove('ready');
+  };
   document.addEventListener('touchstart', e => {
-    if (ST.page === 'map' || ST.updating) { pullY = null; return; }   // روی نقشه آپدیت ناخواسته ممنوع
+    if (ptrBlocked() || !e.touches || e.touches.length !== 1){ resetPtr(); return; }
     const t = e.target;
-    if (t && t.closest && t.closest('.mapview')) { pullY = null; return; }
-    if (window.scrollY <= 0 && !ST.updating) pullY = e.touches[0].clientY;
+    if (t && t.closest && t.closest('.mapview')) { resetPtr(); return; }
+    if ((window.scrollY || document.documentElement.scrollTop || 0) <= 2){
+      pullY = e.touches[0].clientY;
+      pullX = e.touches[0].clientX;
+      pullDist = 0;
+    }
   }, {passive: true});
   document.addEventListener('touchmove', e => {
-    if (ST.page === 'map') return;
-    if (pullY !== null && e.touches[0].clientY - pullY > 95){ pullY = null; doUpdate(); }
+    if (pullY === null || ptrBlocked() || !e.touches || !e.touches.length) return;
+    if ((window.scrollY || document.documentElement.scrollTop || 0) > 2){ resetPtr(); return; }
+    const dy = e.touches[0].clientY - pullY;
+    const dx = Math.abs(e.touches[0].clientX - pullX);
+    if (dy <= 0 || (dx > 18 && dx > dy)){ resetPtr(); return; }
+    pullDist = dy;
+    if (dy > 14){
+      const y = Math.min(54, dy * 0.55 - 10);
+      const op = Math.min(1, (dy - 14) / 44);
+      ptrEl.style.opacity = String(op);
+      ptrEl.style.transform = 'translate(-50%,' + Math.round(y) + 'px)';
+      const ready = dy >= 68;
+      ptrEl.classList.toggle('ready', ready);
+      ptrEl.textContent = ready ? 'رها کنید تا به‌روزرسانی شود ↻' : 'برای به‌روزرسانی به پایین بکشید ↓';
+      if (dy >= 120){ resetPtr(); doUpdate(); }
+    }
   }, {passive: true});
-  document.addEventListener('touchend', () => pullY = null);
+  document.addEventListener('touchend', () => {
+    const go = pullY !== null && pullDist >= 68 && !ptrBlocked();
+    resetPtr();
+    if (go) doUpdate();
+  });
+  document.addEventListener('touchcancel', resetPtr);
 
   /* بازیابی کش */
   const saved = lsGet('nw_v1');
@@ -7781,7 +7836,13 @@ async function boot(){
   const idbRec = await idbGet('data');
   const idbData = (idbRec && idbRec.v && typeof idbRec.v === 'object' && Array.isArray(idbRec.v.locations)) ? idbRec.v : null;
   const genOf = d => (d && d.meta && d.meta.generated_at) || '';
-  if (idbData && !purged && genOf(idbData) >= genOf(ST.data)) ST.data = idbData;
+  if (idbData && !purged && genOf(idbData) >= genOf(ST.data)){
+    ST.data = idbData;
+    if (idbRec.ts && idbRec.ts > ts){
+      try { if (localStorage.getItem('nw_method') === METHOD_VER) ts = idbRec.ts; } catch (e){}
+    }
+  }
+  if (ts > 0) ST.ts = ts;
   try { if (ST.data) ST.data = windUnitFixed(ST.data); } catch (e){}
   try {
     const cacheOk = Lc => !!Lc && typeof Lc === 'object' && Array.isArray(Lc.days) && Lc.days.length > 0
@@ -7809,29 +7870,33 @@ async function boot(){
     $('welcome').style.display = 'none';
     renderAll();
     pushWidgetBridge();                                  /* G2: ویجت از کش هم تغذیه شود */
-    if (SET.autoUpd && (Date.now() - ts) / 3600000 > 2) doUpdate();   // کهنه → آپدیت خودکار
+    /* v4.9.3: با هر بار باز کردن سایت/برنامه، در صورت آنلاین بودن و روشن بودن آپدیت خودکار، فوری به‌روزرسانی می‌شود */
+    if (SET.autoUpd && navigator.onLine) doUpdate();
   } else {
     $('welcome').style.display = 'flex';
+    if (navigator.onLine) doUpdate();
   }
   applySet();
   dataStatusBar();
   /* v3.1.4: نوار وضعیت با قطع/وصل شدن اینترنت تازه می‌شود؛ اگر دریافت قبلی ناموفق بوده باشد و
      «آپدیت خودکار» روشن باشد، با وصل شدن اینترنت یک بار بی‌صدا تلاش می‌شود */
   try {
-    addEventListener('online', () => { dataStatusBar(); if (SET.autoUpd && ST.lastFetchErr && ST.data && !ST.updating) doUpdate(true); });
+    addEventListener('online', () => { dataStatusBar(); if (SET.autoUpd && (ST.lastFetchErr || !ST.data) && !ST.updating) doUpdate(); });
     addEventListener('offline', dataStatusBar);
-    /* سن داده هر دقیقه تازه می‌شود (قبلاً «۵ دقیقه پیش» تا آپدیت بعدی می‌ماند) */
+    /* سن داده هر دقیقه تازه می‌شود */
     setInterval(() => { try { if (ST.data && !document.hidden){ dataStatusBar(); renderTopbar(); } } catch (e){} }, 60000);
-    /* وقتی برنامه بعد از چند ساعت دوباره جلوی چشم می‌آید: اگر «آپدیت خودکار هنگام باز شدن» روشن باشد و
-       داده کهنه باشد (همان آستانهٔ ۲ ساعت راه‌اندازی)، تازه‌سازی می‌شود؛ وگرنه برچسب روزها تازه می‌شود */
+    /* وقتی برنامه از پس‌زمینه (PWA/تب) دوباره باز می‌شود، اگر بیش از ۱ دقیقه از آخرین دریافت گذشته باشد خودکار تازه می‌شود */
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) return;
       try {
         dataStatusBar(); renderTopbar();
-        const age = (Date.now() - (+lsGet('nw_v1_ts') || 0)) / 3600000;
-        if (SET.autoUpd && ST.data && age > 2 && !ST.updating) doUpdate(true);
+        const ageMin = (Date.now() - getDataTs()) / 60000;
+        if (SET.autoUpd && navigator.onLine && !ST.updating && (!ST.data || ageMin >= 1)) doUpdate();
         else if (ST.data && dataStale(L())) renderAll();
       } catch (e){}
+    });
+    addEventListener('pageshow', e => {
+      if (e && e.persisted && SET.autoUpd && navigator.onLine && !ST.updating) doUpdate();
     });
   } catch (e){}
   const wp = $('welcome') && $('welcome').querySelector('p');
