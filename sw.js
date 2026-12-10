@@ -1,5 +1,5 @@
-/* SabaWeather Service Worker — v4.9.16 */
-const CACHE_NAME = 'sabaweather-static-v4.9.16';
+/* SabaWeather Service Worker — v4.9.18 */
+const CACHE_NAME = 'sabaweather-static-v4.9.18';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -35,7 +35,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   /* صفحه اصلی HTML: ابتدا اینترنت (تا آپدیت‌های گیت‌هاب فوری دیده شوند)، در حالت آفلاین از کش
-     v4.9.16: ذخیره زیر کلید یکتای './index.html' تا لینک‌های دارای ?loc= و ?lat= کش را تکراری نکنند */
+     v4.9.18: ذخیره زیر کلید یکتای './index.html' تا لینک‌های دارای ?loc= و ?lat= کش را تکراری نکنند */
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(req)

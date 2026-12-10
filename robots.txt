@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sabazabet.github.io/sabaweather/sitemap.xml
