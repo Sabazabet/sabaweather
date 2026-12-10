@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="google-site-verification" content="AshNVplrAIl8AgMwBJ2I6ljS9qsaRcuppgZfvu6k5XI" />
+<meta name="google-site-verification" content="wrJTzrlYL5zwpwKzlrOw9GFkni3j2L7MBxyE6cVSJfA" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101b31">
 <title>هواشناسی صبا | پیش‌بینی دقیق هواشناسی رامسر، سماموس و شمال ایران (SabaWeather)</title>
@@ -1563,7 +1563,7 @@ body.desk .nr-chat{
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/* L13-fix v2.2: مرجع واحد نسخه/مکان/مدل‌ها */
-const APP_INFO = {version: '4.9.18', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
+const APP_INFO = {version: '4.9.19', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
 </script>
 <script>const OFFICIAL_ALERTS = {
   "checked_at": "2026-11-28 ۱۶:۱۶ UTC (شنبه ۷ آذر ۱۴۰۵)",
@@ -1822,7 +1822,7 @@ function activeLocations(){
 }
 /* ساخت شناسهٔ امن برای مکان دلخواه */
 function customId(seed){ return 'x' + Math.abs([...String(seed)].reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 1e9, 7)); }
-/* v4.9.18: همگام‌سازی مکان با آدرس مرورگر (Deep Linking) و اشتراک‌گذاری لینک اختصاصی هر شهر */
+/* v4.9.19: همگام‌سازی مکان با آدرس مرورگر (Deep Linking) و اشتراک‌گذاری لینک اختصاصی هر شهر */
 function haversineM(a, b){
   const R = 6371e3, r = Math.PI / 180;
   const dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
@@ -8368,7 +8368,7 @@ async function boot(){
       if (!ST.data.locations.length) ST.data = null;
     }
   } catch (e){ ST.data = null; }
-  /* v4.9.18: خواندن مکان از آدرس مرورگر (اولویت بالاتر از مکان پیش‌فرض و آخرین مکان) */
+  /* v4.9.19: خواندن مکان از آدرس مرورگر (اولویت بالاتر از مکان پیش‌فرض و آخرین مکان) */
   const urlLoc = parseUrlLoc();
   const urlLocId = urlLoc ? ensureUrlLocRegistered(urlLoc) : null;
   if (urlLocId) ST.targetLocId = urlLocId;
