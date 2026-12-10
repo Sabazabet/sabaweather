@@ -1,5 +1,5 @@
-/* SabaWeather Service Worker — v4.9.15 */
-const CACHE_NAME = 'sabaweather-static-v4.9.15';
+/* SabaWeather Service Worker — v4.9.16 */
+const CACHE_NAME = 'sabaweather-static-v4.9.16';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -34,18 +34,19 @@ self.addEventListener('fetch', event => {
   /* داده‌های زنده هواشناسی، METAR و نقشه همیشه مستقیم از اینترنت (بدون تداخل کش SW) */
   if (url.origin !== self.location.origin) return;
 
-  /* صفحه اصلی HTML: ابتدا اینترنت (تا آپدیت‌های گیت‌هاب فوری دیده شوند)، در حالت آفلاین از کش */
+  /* صفحه اصلی HTML: ابتدا اینترنت (تا آپدیت‌های گیت‌هاب فوری دیده شوند)، در حالت آفلاین از کش
+     v4.9.16: ذخیره زیر کلید یکتای './index.html' تا لینک‌های دارای ?loc= و ?lat= کش را تکراری نکنند */
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(req)
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then(c => c.put('./index.html', copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match(req).then(m => m || caches.match('./index.html')).then(r => r || new Response('Offline', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}})))
+        .catch(() => caches.match('./index.html').then(m => m || caches.match('./')).then(r => r || new Response('Offline', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}})))
     );
     return;
   }

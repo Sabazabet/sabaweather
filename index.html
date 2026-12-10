@@ -67,11 +67,12 @@ b{font-weight:800}
 /* ───── نوار بالا — هم‌شکل کادر پایین: گوشه گرد + همان رنگ ───── */
 .topbar{display:flex;align-items:center;gap:8px;padding:12px 2px 10px;position:sticky;top:0;z-index:40;
   background:linear-gradient(180deg,rgba(13,22,40,.96) 78%,rgba(13,22,40,.55) 92%,transparent)}
-.loc-btn{flex:1;display:flex;align-items:center;gap:8px;background:rgba(13,22,40,.88);border:1px solid var(--line2);
+.loc-btn{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:rgba(13,22,40,.88);border:1px solid var(--line2);
   border-radius:22px;padding:8px 14px;color:var(--txt);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
-.loc-btn .chev{color:var(--mut);transition:.25s}
+.loc-btn .chev{color:var(--mut);transition:.25s;flex-shrink:0}
 .loc-btn.open .chev{transform:rotate(180deg)}
-.loc-sub{font-size:11px;color:#b7c8df;font-weight:600;text-align:start}
+#loc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loc-sub{font-size:11px;color:#b7c8df;font-weight:600;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .upd-btn{width:42px;height:42px;border-radius:22px;background:rgba(13,22,40,.88);border:1px solid var(--line2);
   color:var(--ac);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
 .upd-btn svg{width:19px;height:19px}
@@ -79,10 +80,11 @@ b{font-weight:800}
 @keyframes rot{to{transform:rotate(360deg)}}
 .stale{width:8px;height:8px;border-radius:50%;background:var(--ok);flex-shrink:0}
 .stale.warn{background:var(--warn)}.stale.bad{background:var(--bad)}
-.topbar .gear{width:42px;height:42px;border-radius:22px;background:rgba(13,22,40,.88);border:1px solid var(--line2);
-  color:var(--ac);display:grid;place-items:center;cursor:pointer;flex-shrink:0;padding:0}
-.topbar .gear:active{transform:scale(.93)}
-.topbar .gear svg{width:19px;height:19px}
+.topbar .gear,.share-btn{width:42px;height:42px;border-radius:22px;background:rgba(13,22,40,.88);border:1px solid var(--line2);
+  color:var(--ac);display:grid;place-items:center;cursor:pointer;flex-shrink:0;padding:0;transition:transform .16s,background .2s,border-color .2s}
+.topbar .gear:active,.share-btn:active{transform:scale(.93)}
+.topbar .gear svg,.share-btn svg{width:19px;height:19px}
+@media (max-width:400px){.topbar{gap:6px}.loc-btn{padding:7px 10px}.upd-btn,.topbar .gear,.share-btn{width:38px;height:38px}}
 
 /* ───── پنل انتخاب مکان ───── */
 .loc-sheet{position:fixed;inset:0;z-index:100;display:none}
@@ -745,7 +747,7 @@ svg.wa-sunny .rays{transform-origin:center;animation:spinSlow 22s linear infinit
 }
 
 /* شیشه‌مات یکپارچه و نور لبه بالا روی کارت‌ها و نوارها */
-.loc-btn,.upd-btn,.topbar .gear{
+.loc-btn,.upd-btn,.topbar .gear,.share-btn{
   background:rgba(13,24,46,.72);
   backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
   border:1px solid rgba(255,255,255,.16);
@@ -880,7 +882,7 @@ svg.wa{animation:none !important;will-change:transform}
 
 /* U3-fix v3.3: دسترسی‌پذیری بدون کشیده‌شدن دکمه‌های مربعی کوچک */
 :focus-visible{outline:2px solid #7fd4ff;outline-offset:2px}
-button:not(.shx):not(.del):not(.ren-btn):not(.mzoom):not(.rplay):not(.upd-btn):not(.gear):not(.favb):not(.set-action),[role=button]{min-height:44px}
+button:not(.shx):not(.del):not(.ren-btn):not(.mzoom):not(.rplay):not(.upd-btn):not(.gear):not(.share-btn):not(.favb):not(.set-action),[role=button]{min-height:44px}
 .btab{min-height:48px}
 
 
@@ -954,8 +956,8 @@ body.desk .dtab:hover{color:#fff;background:rgba(255,255,255,.08)}
 body.desk .dtab.on{color:#fff;background:linear-gradient(135deg,rgba(88,183,245,.34),rgba(139,123,247,.28));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 4px 14px rgba(88,183,245,.20)}
 
-body.desk .upd-btn,body.desk .topbar .gear,body.desk .mode-btn{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:none}
-body.desk .upd-btn:hover,body.desk .topbar .gear:hover,body.desk .mode-btn:hover{background:rgba(88,183,245,.18);border-color:rgba(110,195,255,.45)}
+body.desk .upd-btn,body.desk .topbar .gear,body.desk .mode-btn,body.desk .share-btn{width:40px;height:40px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:none}
+body.desk .upd-btn:hover,body.desk .topbar .gear:hover,body.desk .mode-btn:hover,body.desk .share-btn:hover{background:rgba(88,183,245,.18);border-color:rgba(110,195,255,.45)}
 
 body.desk .upd-meta{font-size:12.5px;padding:2px 10px 14px;gap:6px 12px}
 body.desk .sect{margin:24px 0 12px}
@@ -1498,6 +1500,9 @@ body.desk .nr-chat{
     </nav>
     <div class="stale" id="stale-dot" title="وضعیت تازگی داده"></div>
     <button class="mode-btn" id="mode-btn" aria-label="تغییر قالب موبایل و دسکتاپ" title="تغییر بین نمای دسکتاپ و موبایل"></button>
+    <button class="share-btn" id="share-btn" aria-label="اشتراک‌گذاری لینک این شهر" title="اشتراک‌گذاری لینک هواشناسی این شهر">
+      <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="19" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
     <button class="upd-btn" id="upd-btn" aria-label="به‌روزرسانی" title="به‌روزرسانی داده‌ها">
       <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3.5v4h-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
@@ -1551,7 +1556,7 @@ body.desk .nr-chat{
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/* L13-fix v2.2: مرجع واحد نسخه/مکان/مدل‌ها */
-const APP_INFO = {version: '4.9.15', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
+const APP_INFO = {version: '4.9.16', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'آذر ۱۴۰۴–آذر ۱۴۰۵ (شبکه پیوسته ۴۵ ایستگاه + رصد و تصحیح زنده METAR)'};
 </script>
 <script>const OFFICIAL_ALERTS = {
   "checked_at": "2026-11-28 ۱۶:۱۶ UTC (شنبه ۷ آذر ۱۴۰۵)",
@@ -1794,15 +1799,117 @@ const BASE_LOCATIONS = [
 ];
 /* مکان‌های فعال = پایه + دلخواه ذخیره‌شده (مکان ۱۰، ۱۱، … در ادامهٔ پایه) */
 let LOCATIONS = BASE_LOCATIONS.slice();
+let SESSION_EXTRA_LOC = null;
 function activeLocations(){
+  let extra = [];
   try {
-    const extra = JSON.parse(localStorage.getItem('nw_custom_locs') || '[]');
-    LOCATIONS = BASE_LOCATIONS.concat(extra.filter(x => x && x.id && !BASE_LOCATIONS.some(b => b.id === x.id)));
+    const raw = JSON.parse(localStorage.getItem('nw_custom_locs') || '[]');
+    if (Array.isArray(raw)) extra = raw;
   } catch (e){}
+  const list = BASE_LOCATIONS.concat(extra.filter(x => x && x.id && !BASE_LOCATIONS.some(b => b.id === x.id)));
+  if (SESSION_EXTRA_LOC && SESSION_EXTRA_LOC.id && !list.some(x => x.id === SESSION_EXTRA_LOC.id)){
+    list.push(SESSION_EXTRA_LOC);
+  }
+  LOCATIONS = list;
   return LOCATIONS;
 }
 /* ساخت شناسهٔ امن برای مکان دلخواه */
 function customId(seed){ return 'x' + Math.abs([...String(seed)].reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 1e9, 7)); }
+/* v4.9.16: همگام‌سازی مکان با آدرس مرورگر (Deep Linking) و اشتراک‌گذاری لینک اختصاصی هر شهر */
+function haversineM(a, b){
+  const R = 6371e3, r = Math.PI / 180;
+  const dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
+  const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(Math.max(0, x))));
+}
+function parseUrlLoc(){
+  try {
+    const sp = new URLSearchParams(location.search || '');
+    const locParam = (sp.get('loc') || '').trim();
+    if (locParam){
+      const low = locParam.toLowerCase();
+      const all = activeLocations();
+      const hit = BASE_LOCATIONS.find(b => b.id.toLowerCase() === low || b.name === locParam)
+        || all.find(x => String(x.id).toLowerCase() === low || x.name === locParam);
+      if (hit) return {kind: 'id', id: hit.id, name: hit.name, lat: hit.lat, lon: hit.lon, elev: hit.elev, province: hit.province};
+    }
+    const latRaw = sp.get('lat'), lonRaw = sp.get('lon');
+    if (latRaw !== null && lonRaw !== null && latRaw.trim() !== '' && lonRaw.trim() !== ''){
+      const lat = Number(latRaw), lon = Number(lonRaw);
+      if (Number.isFinite(lat) && Number.isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180){
+        const elevRaw = sp.get('elev');
+        const elev = (elevRaw !== null && elevRaw.trim() !== '' && Number.isFinite(Number(elevRaw)))
+          ? Math.round(Number(elevRaw)) : null;
+        const nm = (sp.get('name') || '').trim().slice(0, 60);
+        const pr = (sp.get('prov') || '').trim().slice(0, 60);
+        return {
+          kind: 'coords',
+          lat: +lat.toFixed(5),
+          lon: +lon.toFixed(5),
+          name: nm || (lat.toFixed(2) + '، ' + lon.toFixed(2)),
+          province: pr || 'ایران',
+          elev: elev
+        };
+      }
+    }
+  } catch (e){}
+  return null;
+}
+function ensureUrlLocRegistered(ul){
+  if (!ul) return null;
+  if (ul.kind === 'id') return ul.id;
+  let extra = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem('nw_custom_locs') || '[]');
+    if (Array.isArray(raw)) extra = raw;
+  } catch (e){}
+  const nearBase = BASE_LOCATIONS.find(b => haversineM(ul, b) < 50);
+  if (nearBase) return nearBase.id;
+  const nearExtra = extra.find(x => x && Number.isFinite(x.lat) && Number.isFinite(x.lon) && haversineM(ul, x) < 50);
+  if (nearExtra) return nearExtra.id;
+  const id = customId(ul.lat + ',' + ul.lon);
+  const byId = extra.find(x => x && x.id === id);
+  if (byId) return byId.id;
+  const obj = {id: id, name: ul.name, type: 'custom', province: ul.province || 'ایران', lat: ul.lat, lon: ul.lon, elev: ul.elev, note: 'مکان اشتراکی'};
+  extra.push(obj);
+  try {
+    localStorage.setItem('nw_custom_locs', JSON.stringify(extra));
+  } catch (e){
+    SESSION_EXTRA_LOC = obj;
+  }
+  activeLocations();
+  return id;
+}
+function buildLocUrl(Lc){
+  const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+  const base = isHttp ? (location.origin + location.pathname) : 'https://sabazabet.github.io/sabaweather/';
+  const u = new URL(base);
+  if (!Lc) return u.toString();
+  if (BASE_LOCATIONS.some(b => b.id === Lc.id)){
+    u.searchParams.set('loc', Lc.id);
+  } else if (Number.isFinite(Lc.lat) && Number.isFinite(Lc.lon)){
+    u.searchParams.set('lat', String(+Lc.lat.toFixed(4)));
+    u.searchParams.set('lon', String(+Lc.lon.toFixed(4)));
+    if (Lc.name) u.searchParams.set('name', String(Lc.name).trim().slice(0, 60));
+    if (Lc.province && Lc.province !== 'ایران') u.searchParams.set('prov', String(Lc.province).trim().slice(0, 60));
+    if (Number.isFinite(Lc.elev)) u.searchParams.set('elev', String(Math.round(Lc.elev)));
+  }
+  return u.toString();
+}
+function syncUrlWithLoc(Lc){
+  if (!Lc) return;
+  try {
+    if (Lc.name) document.title = Lc.name + ' — ' + APP_INFO.name;
+    if (location.protocol === 'http:' || location.protocol === 'https:'){
+      const nextUrl = buildLocUrl(Lc);
+      const curUrl = location.origin + location.pathname + location.search;
+      if (nextUrl !== curUrl){
+        const u = new URL(nextUrl);
+        history.replaceState(history.state, '', u.pathname + u.search + location.hash);
+      }
+    }
+  } catch (e){}
+}
 
 /* آستانهٔ هوشمند آیکون: هیچ آیکون بارشی وقتی شانس/مقدار کم است */
 function precipIcon(p, pr){
@@ -2928,6 +3035,8 @@ function moonPhase(dstr){
 /* v4.6.3: موتور نجومی جهان‌شمول مبتنی بر مختصات و ارتفاع مکان انتخابی (مستقل از منطقه زمانی) */
 function savedInitialLoc(){
   try {
+    const ul = parseUrlLoc();
+    if (ul && Number.isFinite(ul.lat) && Number.isFinite(ul.lon)) return ul;
     const all = activeLocations();
     const defId = localStorage.getItem('nw_def_id');
     const lastId = localStorage.getItem('nw_loc_id');
@@ -3583,11 +3692,12 @@ async function runPipeline(onProgress){
   RAW.__nowMin = nowMin;
   const genAt = nowStr();
   /* ── D1-fix مرحلهٔ ۱: فقط مکان فعال — موازی، نمایش فوری ── */
-  const curId = (typeof L === 'function' && L() && L().id) || null;
+  const curId = (typeof ST !== 'undefined' && ST.targetLocId) || (typeof L === 'function' && L() && L().id) || null;
   const cur = (curId && LOCATIONS.find(l => l.id === curId)) || LOCATIONS[ST.loc] || LOCATIONS[0];
   onProgress && onProgress(15, 'هوای همین‌جا…');
   const [daily1, hourly1] = await Promise.all([fetchDailyFor([cur]), fetchHourlyFor([cur])]);
   const first = buildOne(cur, daily1 && daily1[0], hourly1 && hourly1[0], nowMin);
+  ST.loc = 0;
   ST.data = {meta: {generated_at: genAt, report_days: NDAYS, source: 'Open-Meteo API — open-meteo.com',
       daily_source: 'open-meteo', hourly_source: first.hourlySource, precip_threshold: PRECIP_YES,
       models: MODELS.map(m => ({id:m.id, code:m.code, country:m.country, org:m.org})),
@@ -3640,7 +3750,11 @@ async function runPipeline(onProgress){
   results.forEach(r => { if (r) byId[r.id] = r; });
   const ordered = LOCATIONS.map(l => byId[l.id]).filter(Boolean);
   const newCurIdx = ordered.findIndex(l => l.id === cur.id);
-  if (newCurIdx >= 0) ST.loc = newCurIdx;
+  ST.loc = newCurIdx >= 0 ? newCurIdx : 0;
+  if (newCurIdx >= 0 && ST.targetLocId === cur.id){
+    ST.targetLocId = null;
+    try { localStorage.setItem('nw_loc_id', String(cur.id)); } catch (e){}
+  }
   if (!PIPE.frzNowByLoc) PIPE.frzNowByLoc = {};
   for (const L of ordered){
     L.ex = exs[L.id] || null;
@@ -4036,7 +4150,7 @@ function gustColor(v){
 }
 
 /* ---------- وضعیت برنامه ---------- */
-const ST = {data: null, loc: 0, page: 'home', openDay: -1, updating: false, lastErr: '', ts: 0};
+const ST = {data: null, loc: 0, page: 'home', openDay: -1, updating: false, lastErr: '', ts: 0, targetLocId: null};
 function getDataTs(){ return Math.max(ST.ts || 0, +(lsGet('nw_v1_ts') || 0)); }
 function setDataTs(v){
   const n = +v || 0;
@@ -7229,6 +7343,45 @@ function renderTopbar(){
   const ts = getDataTs();
   $('ago').textContent = ts ? agoTxt(ts) : '—';
   $('stale-dot').className = 'stale ' + staleClass(ts);
+  if (!ST.targetLocId || Lc.id === ST.targetLocId) syncUrlWithLoc(Lc);
+}
+async function shareCurrentLoc(){
+  const Lc = L() || savedInitialLoc();
+  if (!Lc){ toast('ابتدا داده‌های هواشناسی را دریافت کنید'); return; }
+  const url = buildLocUrl(Lc);
+  const n24 = (Lc.hours && Lc.hours.length && typeof next24Info === 'function') ? next24Info(Lc) : null;
+  const h0 = (n24 && n24.h0) || (Lc.hours && Lc.hours[0]) || null;
+  const tPart = (h0 && Number.isFinite(h0.tm)) ? (' — الان ' + dispT(h0.tm) + tUnit()) : '';
+  const title = 'هواشناسی ' + Lc.name + ' — ' + APP_INFO.name;
+  const text = 'پیش‌بینی چندمدلی هواشناسی ' + Lc.name + tPart;
+  if (navigator.share){
+    try {
+      await navigator.share({title: title, text: text, url: url});
+      return;
+    } catch (e){
+      if (e && e.name === 'AbortError') return;
+    }
+  }
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(url);
+      copied = true;
+    }
+  } catch (e){}
+  if (!copied){
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+      document.body.appendChild(ta);
+      ta.select();
+      copied = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e){}
+  }
+  toast(copied ? ('لینک هواشناسی «' + Lc.name + '» کپی شد ✓') : ('آدرس: ' + url));
 }
 function openSheet(){
   pushHist();                          /* A2-fix */
@@ -7431,13 +7584,38 @@ function sheetOpen(){
 addEventListener('popstate', () => {
   if (typeof NARUTO !== 'undefined' && NARUTO && NARUTO.isOpen && NARUTO.isOpen()){
     NARUTO.closeChat();
+    syncUrlWithLoc(L());
     return;
   }
   if (sheetOpen()){
     if ($('loc-sheet').classList.contains('open')) closeSheet(); else closeSet();
+    syncUrlWithLoc(L());
     return;
   }
-  if (ST.page && ST.page !== 'home'){ goPage('home'); return; }
+  if (ST.page && ST.page !== 'home'){
+    goPage('home');
+    syncUrlWithLoc(L());
+    return;
+  }
+  if (ST.data && Array.isArray(ST.data.locations)){
+    const ul = parseUrlLoc();
+    if (ul){
+      const tid = ul.kind === 'id' ? ul.id : (
+        (BASE_LOCATIONS.find(b => haversineM(ul, b) < 50)
+          || ST.data.locations.find(x => x && Number.isFinite(x.lat) && Number.isFinite(x.lon) && haversineM(ul, x) < 50)
+          || {}).id || customId(ul.lat + ',' + ul.lon)
+      );
+      const idx = tid ? ST.data.locations.findIndex(x => x && x.id === tid) : -1;
+      if (idx >= 0 && idx !== ST.loc){
+        ST.targetLocId = null;
+        ST.loc = idx;
+        try { localStorage.setItem('nw_loc_id', String(ST.data.locations[idx].id)); } catch (e){}
+        renderAll();
+        return;
+      }
+    }
+    syncUrlWithLoc(L());
+  }
 });
 function pushHist(){
   try { history.pushState({app: 1}, ''); } catch (e){}
@@ -7655,8 +7833,10 @@ function removeCustomLoc(id){
   if (!confirm('این مکان حذف شود؟')) return;
   let extra = [];
   try { extra = JSON.parse(localStorage.getItem('nw_custom_locs') || '[]'); } catch (e){}
-  const removed = extra.find(x => x.id === id);
+  const removed = extra.find(x => x.id === id) || (SESSION_EXTRA_LOC && SESSION_EXTRA_LOC.id === id ? SESSION_EXTRA_LOC : null);
   extra = extra.filter(x => x.id !== id);
+  if (SESSION_EXTRA_LOC && SESSION_EXTRA_LOC.id === id) SESSION_EXTRA_LOC = null;
+  if (ST.targetLocId === id) ST.targetLocId = null;
   try { localStorage.setItem('nw_custom_locs', JSON.stringify(extra)); } catch (e){}
   /* D9-fix: نام یتیم هم پاک شود */
   if (removed){
@@ -7734,6 +7914,7 @@ async function refreshWithCustom(target){
 }
 /* انتخاب مکان با انیمیشن ورق‌خوردن */
 function pickLocIndex(ix){
+  ST.targetLocId = null;
   ST.loc = ix;
   try { localStorage.setItem('nw_loc_id', String((ST.data && ST.data.locations[ix] || {}).id || ix)); } catch (e){}   /* D8-fix, v3.1.4 */
   if (ST.data && ST.data.locations[ix]) ensureEnsemble(ST.data.locations[ix]);
@@ -8092,6 +8273,7 @@ async function boot(){
   applyViewMode(false);
   $('loc-btn').addEventListener('click', openSheet);
   $('loc-sheet').querySelector('.bd').addEventListener('click', closeSheet);
+  const sb = $('share-btn'); if (sb) sb.addEventListener('click', shareCurrentLoc);
   $('upd-btn').addEventListener('click', () => doUpdate());
   $('gear-btn').addEventListener('click', openSet);
   $('set-sheet').querySelector('.bd').addEventListener('click', closeSet);
@@ -8179,8 +8361,13 @@ async function boot(){
       if (!ST.data.locations.length) ST.data = null;
     }
   } catch (e){ ST.data = null; }
+  /* v4.9.16: خواندن مکان از آدرس مرورگر (اولویت بالاتر از مکان پیش‌فرض و آخرین مکان) */
+  const urlLoc = parseUrlLoc();
+  const urlLocId = urlLoc ? ensureUrlLocRegistered(urlLoc) : null;
+  if (urlLocId) ST.targetLocId = urlLocId;
   /* v3.3: بازیابی مکان پیش‌فرض/آخر پس از بارگذاری ST.data تا اندیس درست پیدا شود */
   ST.loc = 0;
+  let needFetchTarget = false;
   if (ST.data){
     const locId = lsGet('nw_loc_id');
     const idxLast = locId ? ST.data.locations.findIndex(l => l.id === locId) : -1;
@@ -8191,13 +8378,40 @@ async function boot(){
       if (idxDef >= 0) ST.loc = idxDef;
       else if (typeof SET.defLoc === 'number' && SET.defLoc >= 0 && SET.defLoc < ST.data.locations.length) ST.loc = SET.defLoc;
     }
+    if (urlLocId){
+      const idxUrl = ST.data.locations.findIndex(l => l.id === urlLocId);
+      if (idxUrl >= 0){
+        ST.loc = idxUrl;
+        ST.targetLocId = null;
+        try { localStorage.setItem('nw_loc_id', String(urlLocId)); } catch (e){}
+      } else {
+        needFetchTarget = true;
+      }
+    }
   }
   if (ST.data){
     $('welcome').style.display = 'none';
     renderAll();
     pushWidgetBridge();                                  /* G2: ویجت از کش هم تغذیه شود */
-    /* v4.9.3: با هر بار باز کردن سایت/برنامه، در صورت آنلاین بودن و روشن بودن آپدیت خودکار، فوری به‌روزرسانی می‌شود */
-    if (SET.autoUpd && navigator.onLine) doUpdate();
+    if (needFetchTarget && navigator.onLine){
+      toast('در حال دریافت هواشناسی «' + (urlLoc && urlLoc.name || 'مکان اشتراکی') + '»…');
+      if (SET.autoUpd){
+        doUpdate();
+      } else {
+        const tgtObj = activeLocations().find(l => l.id === urlLocId);
+        if (tgtObj){
+          refreshWithCustom(tgtObj).then(() => {
+            const ix = (ST.data && Array.isArray(ST.data.locations)) ? ST.data.locations.findIndex(l => l.id === urlLocId) : -1;
+            if (ix >= 0) pickLocIndex(ix);
+          });
+        }
+      }
+    } else if (needFetchTarget && !navigator.onLine){
+      toast('آفلاین هستید — با وصل شدن اینترنت هوای «' + (urlLoc && urlLoc.name || 'مکان اشتراکی') + '» دریافت می‌شود');
+    } else if (SET.autoUpd && navigator.onLine){
+      /* v4.9.3: با هر بار باز کردن سایت/برنامه، در صورت آنلاین بودن و روشن بودن آپدیت خودکار، فوری به‌روزرسانی می‌شود */
+      doUpdate();
+    }
   } else {
     $('welcome').style.display = 'flex';
     if (navigator.onLine) doUpdate();
@@ -8207,7 +8421,7 @@ async function boot(){
   /* v3.1.4: نوار وضعیت با قطع/وصل شدن اینترنت تازه می‌شود؛ اگر دریافت قبلی ناموفق بوده باشد و
      «آپدیت خودکار» روشن باشد، با وصل شدن اینترنت یک بار بی‌صدا تلاش می‌شود */
   try {
-    addEventListener('online', () => { dataStatusBar(); if (SET.autoUpd && (ST.lastFetchErr || !ST.data) && !ST.updating) doUpdate(); });
+    addEventListener('online', () => { dataStatusBar(); if (!ST.updating && (ST.targetLocId || (SET.autoUpd && (ST.lastFetchErr || !ST.data)))) doUpdate(); });
     addEventListener('offline', dataStatusBar);
     /* سن داده هر دقیقه تازه می‌شود */
     setInterval(() => { try { if (ST.data && !document.hidden){ dataStatusBar(); renderTopbar(); } } catch (e){} }, 60000);
