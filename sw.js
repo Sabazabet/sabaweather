@@ -1,5 +1,5 @@
-/* SabaWeather Service Worker — v4.9.5 */
-const CACHE_NAME = 'sabaweather-static-v4.9.5';
+/* SabaWeather Service Worker — v4.9.15 */
+const CACHE_NAME = 'sabaweather-static-v4.9.15';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -45,7 +45,7 @@ self.addEventListener('fetch', event => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then(m => m || caches.match('./index.html')))
+        .catch(() => caches.match(req).then(m => m || caches.match('./index.html')).then(r => r || new Response('Offline', {status: 503, headers: {'Content-Type': 'text/plain; charset=utf-8'}})))
     );
     return;
   }
@@ -59,7 +59,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => cached);
+      }).catch(() => cached || new Response('', {status: 503, statusText: 'Offline'}));
       return cached || net;
     })
   );
