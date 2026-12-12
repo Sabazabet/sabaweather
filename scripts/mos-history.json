@@ -68,34 +68,102 @@
         "cma_grapes_global": 10.5,
         "ecmwf_ifs": 12.3
       }
+    },
+    {
+      "ts": 1797073200,
+      "hour_iso": "2026-12-12T11:00",
+      "icao": "OINR",
+      "obs_temp": 16.0,
+      "fcst": {
+        "ecmwf_ifs025": 14.2,
+        "icon_seamless": 14.1,
+        "ukmo_seamless": 13.7,
+        "meteofrance_arpege_world": 12.7,
+        "gfs_seamless": 12.5,
+        "gem_seamless": 11.1,
+        "jma_gsm": 13.9,
+        "cma_grapes_global": 11.5,
+        "ecmwf_ifs": 14.2
+      }
+    },
+    {
+      "ts": 1797073200,
+      "hour_iso": "2026-12-12T11:00",
+      "icao": "OINN",
+      "obs_temp": 17.0,
+      "fcst": {
+        "ecmwf_ifs025": 14.3,
+        "icon_seamless": 14.7,
+        "ukmo_seamless": 14.6,
+        "meteofrance_arpege_world": 13.5,
+        "gfs_seamless": 13.1,
+        "gem_seamless": 13.3,
+        "jma_gsm": 14.2,
+        "cma_grapes_global": 11.4,
+        "ecmwf_ifs": 14.3
+      }
+    },
+    {
+      "ts": 1797073200,
+      "hour_iso": "2026-12-12T11:00",
+      "icao": "OING",
+      "obs_temp": 16.0,
+      "fcst": {
+        "ecmwf_ifs025": 15.0,
+        "icon_seamless": 13.4,
+        "ukmo_seamless": 13.6,
+        "meteofrance_arpege_world": 13.5,
+        "gfs_seamless": 13.9,
+        "gem_seamless": 13.2,
+        "jma_gsm": 14.9,
+        "cma_grapes_global": 14.8,
+        "ecmwf_ifs": 15.0
+      }
+    },
+    {
+      "ts": 1797075000,
+      "hour_iso": "2026-12-12T12:00",
+      "icao": "OIGG",
+      "obs_temp": 11.0,
+      "fcst": {
+        "ecmwf_ifs025": 11.8,
+        "icon_seamless": 12.4,
+        "ukmo_seamless": 13.2,
+        "meteofrance_arpege_world": 10.8,
+        "gfs_seamless": 11.6,
+        "gem_seamless": 13.2,
+        "jma_gsm": 13.8,
+        "cma_grapes_global": 9.4,
+        "ecmwf_ifs": 11.8
+      }
     }
   ],
   "kalman_state": {
     "north": {
-      "x": 1.539,
-      "p": 0.3838,
-      "ts": 1797069600
+      "x": 1.52,
+      "p": 0.33,
+      "ts": 1797073200
     },
     "by_icao": {
       "OINR": {
-        "x": 1.209,
-        "p": 0.6448,
-        "ts": 1797069600
+        "x": 1.549,
+        "p": 0.4988,
+        "ts": 1797073200
       },
       "OINN": {
-        "x": 1.128,
-        "p": 0.6448,
-        "ts": 1797069600
+        "x": 1.649,
+        "p": 0.4988,
+        "ts": 1797073200
       },
       "OIGG": {
-        "x": -0.121,
-        "p": 0.6448,
-        "ts": 1797071400
+        "x": -0.333,
+        "p": 0.4988,
+        "ts": 1797075000
       },
       "OING": {
-        "x": 1.088,
-        "p": 0.6448,
-        "ts": 1797069600
+        "x": 1.404,
+        "p": 0.4988,
+        "ts": 1797073200
       }
     }
   }
