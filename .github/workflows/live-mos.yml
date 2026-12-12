@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: live-mos-update
+  cancel-in-progress: false
+
 jobs:
   update-mos:
     runs-on: ubuntu-latest
@@ -28,5 +32,8 @@ jobs:
           git config user.name "sabaweather-bot"
           git config user.email "actions@users.noreply.github.com"
           git add live-cal.json scripts/mos-history.json
-          git diff --staged --quiet || git commit -m "chore(mos): update live 14d calibration"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore(mos): update live 14d calibration"
+            git pull --rebase origin main
+            git push
+          fi
