@@ -1,21 +1,102 @@
 {
   "version": "5.1.0",
-  "obs_log": [],
-  "kalman_state": {
-    "north": {
-      "day": {
-        "x": 0.0,
-        "p": 1.0,
-        "ts": 0,
-        "n": 0
-      },
-      "night": {
-        "x": 0.0,
-        "p": 1.0,
-        "ts": 0,
-        "n": 0
+  "obs_log": [
+    {
+      "ts": 1797076800,
+      "hour_iso": "2026-12-12T12:00",
+      "icao": "OINR",
+      "obs_temp": 15.0,
+      "fcst": {
+        "ecmwf_ifs025": 14.4,
+        "icon_seamless": 13.2,
+        "ukmo_seamless": 13.9,
+        "meteofrance_arpege_world": 12.9,
+        "gfs_seamless": 11.1,
+        "gem_seamless": 10.8,
+        "jma_gsm": 13.8,
+        "cma_grapes_global": 10.6,
+        "ecmwf_ifs": 14.4
       }
     },
-    "by_icao": {}
+    {
+      "ts": 1797076800,
+      "hour_iso": "2026-12-12T12:00",
+      "icao": "OINN",
+      "obs_temp": 16.0,
+      "fcst": {
+        "ecmwf_ifs025": 14.4,
+        "icon_seamless": 13.8,
+        "ukmo_seamless": 14.1,
+        "meteofrance_arpege_world": 13.8,
+        "gfs_seamless": 12.7,
+        "gem_seamless": 12.8,
+        "jma_gsm": 14.1,
+        "cma_grapes_global": 10.4,
+        "ecmwf_ifs": 14.4
+      }
+    },
+    {
+      "ts": 1797076800,
+      "hour_iso": "2026-12-12T12:00",
+      "icao": "OIGG",
+      "obs_temp": 12.0,
+      "fcst": {
+        "ecmwf_ifs025": 11.8,
+        "icon_seamless": 12.4,
+        "ukmo_seamless": 13.2,
+        "meteofrance_arpege_world": 10.8,
+        "gfs_seamless": 11.6,
+        "gem_seamless": 13.2,
+        "jma_gsm": 13.8,
+        "cma_grapes_global": 9.4,
+        "ecmwf_ifs": 11.8
+      }
+    },
+    {
+      "ts": 1797076800,
+      "hour_iso": "2026-12-12T12:00",
+      "icao": "OING",
+      "obs_temp": 15.0,
+      "fcst": {
+        "ecmwf_ifs025": 13.8,
+        "icon_seamless": 13.3,
+        "ukmo_seamless": 12.0,
+        "meteofrance_arpege_world": 13.4,
+        "gfs_seamless": 13.2,
+        "gem_seamless": 12.3,
+        "jma_gsm": 15.1,
+        "cma_grapes_global": 13.1,
+        "ecmwf_ifs": 13.8
+      }
+    }
+  ],
+  "kalman_state": {
+    "north": {
+      "x": 1.109,
+      "p": 0.3838,
+      "ts": 1797076800
+    },
+    "by_icao": {
+      "OINR": {
+        "x": 0.725,
+        "p": 0.6448,
+        "ts": 1797076800
+      },
+      "OINN": {
+        "x": 0.887,
+        "p": 0.6448,
+        "ts": 1797076800
+      },
+      "OIGG": {
+        "x": 0.081,
+        "p": 0.6448,
+        "ts": 1797076800
+      },
+      "OING": {
+        "x": 0.685,
+        "p": 0.6448,
+        "ts": 1797076800
+      }
+    }
   }
 }
