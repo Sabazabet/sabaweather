@@ -1,170 +1,21 @@
 {
-  "version": "5.0.1",
-  "obs_log": [
-    {
-      "ts": 1797069600,
-      "hour_iso": "2026-12-12T10:00",
-      "icao": "OINR",
-      "obs_temp": 17.0,
-      "fcst": {
-        "ecmwf_ifs025": 14.0,
-        "icon_seamless": 14.6,
-        "ukmo_seamless": 14.1,
-        "meteofrance_arpege_world": 12.9,
-        "gfs_seamless": 13.3,
-        "gem_seamless": 11.4,
-        "jma_gsm": 14.0,
-        "cma_grapes_global": 11.7,
-        "ecmwf_ifs": 14.0
-      }
-    },
-    {
-      "ts": 1797069600,
-      "hour_iso": "2026-12-12T10:00",
-      "icao": "OINN",
-      "obs_temp": 17.0,
-      "fcst": {
-        "ecmwf_ifs025": 14.2,
-        "icon_seamless": 14.8,
-        "ukmo_seamless": 14.6,
-        "meteofrance_arpege_world": 13.5,
-        "gfs_seamless": 13.4,
-        "gem_seamless": 13.6,
-        "jma_gsm": 14.2,
-        "cma_grapes_global": 11.9,
-        "ecmwf_ifs": 14.2
-      }
-    },
-    {
-      "ts": 1797069600,
-      "hour_iso": "2026-12-12T10:00",
-      "icao": "OING",
-      "obs_temp": 17.0,
-      "fcst": {
-        "ecmwf_ifs025": 15.6,
-        "icon_seamless": 14.3,
-        "ukmo_seamless": 13.2,
-        "meteofrance_arpege_world": 13.2,
-        "gfs_seamless": 14.0,
-        "gem_seamless": 13.6,
-        "jma_gsm": 14.3,
-        "cma_grapes_global": 16.5,
-        "ecmwf_ifs": 15.6
-      }
-    },
-    {
-      "ts": 1797071400,
-      "hour_iso": "2026-12-12T11:00",
-      "icao": "OIGG",
-      "obs_temp": 12.0,
-      "fcst": {
-        "ecmwf_ifs025": 12.3,
-        "icon_seamless": 12.6,
-        "ukmo_seamless": 13.1,
-        "meteofrance_arpege_world": 10.5,
-        "gfs_seamless": 11.7,
-        "gem_seamless": 13.5,
-        "jma_gsm": 13.8,
-        "cma_grapes_global": 10.5,
-        "ecmwf_ifs": 12.3
-      }
-    },
-    {
-      "ts": 1797073200,
-      "hour_iso": "2026-12-12T11:00",
-      "icao": "OINR",
-      "obs_temp": 16.0,
-      "fcst": {
-        "ecmwf_ifs025": 14.2,
-        "icon_seamless": 14.1,
-        "ukmo_seamless": 13.7,
-        "meteofrance_arpege_world": 12.7,
-        "gfs_seamless": 12.5,
-        "gem_seamless": 11.1,
-        "jma_gsm": 13.9,
-        "cma_grapes_global": 11.5,
-        "ecmwf_ifs": 14.2
-      }
-    },
-    {
-      "ts": 1797073200,
-      "hour_iso": "2026-12-12T11:00",
-      "icao": "OINN",
-      "obs_temp": 17.0,
-      "fcst": {
-        "ecmwf_ifs025": 14.3,
-        "icon_seamless": 14.7,
-        "ukmo_seamless": 14.6,
-        "meteofrance_arpege_world": 13.5,
-        "gfs_seamless": 13.1,
-        "gem_seamless": 13.3,
-        "jma_gsm": 14.2,
-        "cma_grapes_global": 11.4,
-        "ecmwf_ifs": 14.3
-      }
-    },
-    {
-      "ts": 1797073200,
-      "hour_iso": "2026-12-12T11:00",
-      "icao": "OING",
-      "obs_temp": 16.0,
-      "fcst": {
-        "ecmwf_ifs025": 15.0,
-        "icon_seamless": 13.4,
-        "ukmo_seamless": 13.6,
-        "meteofrance_arpege_world": 13.5,
-        "gfs_seamless": 13.9,
-        "gem_seamless": 13.2,
-        "jma_gsm": 14.9,
-        "cma_grapes_global": 14.8,
-        "ecmwf_ifs": 15.0
-      }
-    },
-    {
-      "ts": 1797075000,
-      "hour_iso": "2026-12-12T12:00",
-      "icao": "OIGG",
-      "obs_temp": 11.0,
-      "fcst": {
-        "ecmwf_ifs025": 11.8,
-        "icon_seamless": 12.4,
-        "ukmo_seamless": 13.2,
-        "meteofrance_arpege_world": 10.8,
-        "gfs_seamless": 11.6,
-        "gem_seamless": 13.2,
-        "jma_gsm": 13.8,
-        "cma_grapes_global": 9.4,
-        "ecmwf_ifs": 11.8
-      }
-    }
-  ],
+  "version": "5.1.0",
+  "obs_log": [],
   "kalman_state": {
     "north": {
-      "x": 1.52,
-      "p": 0.33,
-      "ts": 1797073200
-    },
-    "by_icao": {
-      "OINR": {
-        "x": 1.549,
-        "p": 0.4988,
-        "ts": 1797073200
+      "day": {
+        "x": 0.0,
+        "p": 1.0,
+        "ts": 0,
+        "n": 0
       },
-      "OINN": {
-        "x": 1.649,
-        "p": 0.4988,
-        "ts": 1797073200
-      },
-      "OIGG": {
-        "x": -0.333,
-        "p": 0.4988,
-        "ts": 1797075000
-      },
-      "OING": {
-        "x": 1.404,
-        "p": 0.4988,
-        "ts": 1797073200
+      "night": {
+        "x": 0.0,
+        "p": 1.0,
+        "ts": 0,
+        "n": 0
       }
-    }
+    },
+    "by_icao": {}
   }
 }
