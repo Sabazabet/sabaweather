@@ -1,5 +1,5 @@
-/* SabaWeather Service Worker — v5.0.1 */
-const CACHE_NAME = 'sabaweather-static-v5.0.1';
+/* SabaWeather Service Worker — v5.1.0 */
+const CACHE_NAME = 'sabaweather-static-v5.1.0';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', event => {
   /* داده‌های زنده هواشناسی، METAR و نقشه همیشه مستقیم از اینترنت (بدون تداخل کش SW) */
   if (url.origin !== self.location.origin) return;
 
-  /* v5.0.1: فایل کالیبراسیون زنده MOS همیشه ابتدا از اینترنت، در آفلاین از کش */
+  /* v5.1.0: فایل کالیبراسیون زنده MOS همیشه ابتدا از اینترنت، در آفلاین از کش */
   if (url.pathname.endsWith('/live-cal.json') || url.pathname.endsWith('live-cal.json')) {
     event.respondWith(
       fetch(req)
@@ -51,7 +51,7 @@ self.addEventListener('fetch', event => {
   }
 
   /* صفحه اصلی HTML: ابتدا اینترنت (تا آپدیت‌های گیت‌هاب فوری دیده شوند)، در حالت آفلاین از کش
-     v5.0.1: ذخیره زیر کلید یکتای './index.html' تا لینک‌های دارای ?loc= و ?lat= کش را تکراری نکنند */
+     v5.1.0: ذخیره زیر کلید یکتای './index.html' تا لینک‌های دارای ?loc= و ?lat= کش را تکراری نکنند */
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(req)
