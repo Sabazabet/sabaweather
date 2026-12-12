@@ -1,9 +1,11 @@
 {
-  "version": "5.0.1",
+  "version": "5.1.0",
+  "residual_mode": "post_cal45",
   "status": "warming_up",
-  "updated_utc": "2026-12-12T12:17:53Z",
+  "updated_utc": "2026-12-12T12:53:41Z",
   "window_days": 14,
-  "sample_count": 4,
+  "sample_count": 5,
+  "min_active_samples": 15,
   "stations_active": [
     "OINR",
     "OINN",
@@ -12,35 +14,58 @@
     "OING"
   ],
   "model_mult": {
-    "ecmwf_ifs": 1.45,
-    "ecmwf_ifs025": 1.45,
+    "ecmwf_ifs": 1.112,
+    "ecmwf_ifs025": 1.112,
     "ecmwf_aifs025": 1.0,
-    "icon_seamless": 1.121,
-    "ukmo_seamless": 0.99,
-    "meteofrance_arpege_world": 1.0,
-    "gfs_seamless": 0.81,
-    "gem_seamless": 0.706,
-    "jma_gsm": 1.301,
-    "cma_grapes_global": 0.585
+    "icon_seamless": 1.006,
+    "ukmo_seamless": 1.0,
+    "meteofrance_arpege_world": 1.132,
+    "gfs_seamless": 0.963,
+    "gem_seamless": 0.908,
+    "jma_gsm": 0.985,
+    "cma_grapes_global": 0.904
   },
   "model_mae": {
-    "ecmwf_ifs": 0.9,
-    "ecmwf_ifs025": 0.9,
-    "icon_seamless": 1.52,
-    "ukmo_seamless": 1.8,
-    "meteofrance_arpege_world": 1.77,
-    "gfs_seamless": 2.35,
-    "gem_seamless": 2.82,
-    "jma_gsm": 1.25,
-    "cma_grapes_global": 3.63
+    "ecmwf_ifs": 0.95,
+    "ecmwf_ifs025": 0.95,
+    "icon_seamless": 1.47,
+    "ukmo_seamless": 1.51,
+    "meteofrance_arpege_world": 0.89,
+    "gfs_seamless": 1.83,
+    "gem_seamless": 2.59,
+    "jma_gsm": 1.63,
+    "cma_grapes_global": 2.65
   },
   "kalman_bias": {
-    "north": 1.11,
+    "north_day": 0.11,
+    "north_night": 0.0,
+    "n_day": 5,
+    "n_night": 0,
     "by_icao": {
-      "OINR": 0.72,
-      "OINN": 0.89,
-      "OIGG": 0.08,
-      "OING": 0.69
+      "OINR": {
+        "day": 0.0,
+        "night": 0.0,
+        "n_day": 1,
+        "n_night": 0
+      },
+      "OINN": {
+        "day": 0.0,
+        "night": 0.0,
+        "n_day": 1,
+        "n_night": 0
+      },
+      "OIGG": {
+        "day": 0.0,
+        "night": 0.0,
+        "n_day": 2,
+        "n_night": 0
+      },
+      "OING": {
+        "day": 0.0,
+        "night": 0.0,
+        "n_day": 1,
+        "n_night": 0
+      }
     }
   }
 }
