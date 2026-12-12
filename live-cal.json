@@ -1,0 +1,31 @@
+{
+  "version": "5.0.1",
+  "status": "bootstrap",
+  "updated_utc": "2026-12-12T00:00:00Z",
+  "window_days": 14,
+  "sample_count": 0,
+  "stations_active": [
+    "OINR",
+    "OINN",
+    "OIGG",
+    "OINZ",
+    "OING"
+  ],
+  "model_mult": {
+    "ecmwf_ifs": 1.0,
+    "ecmwf_ifs025": 1.0,
+    "ecmwf_aifs025": 1.0,
+    "icon_seamless": 1.0,
+    "ukmo_seamless": 1.0,
+    "meteofrance_arpege_world": 1.0,
+    "gfs_seamless": 1.0,
+    "gem_seamless": 1.0,
+    "jma_gsm": 1.0,
+    "cma_grapes_global": 1.0
+  },
+  "model_mae": {},
+  "kalman_bias": {
+    "north": 0.0,
+    "by_icao": {}
+  }
+}
