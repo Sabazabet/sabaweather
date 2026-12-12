@@ -1,12 +1,102 @@
 {
   "version": "5.0.1",
-  "obs_log": [],
+  "obs_log": [
+    {
+      "ts": 1797069600,
+      "hour_iso": "2026-12-12T10:00",
+      "icao": "OINR",
+      "obs_temp": 17.0,
+      "fcst": {
+        "ecmwf_ifs025": 14.0,
+        "icon_seamless": 14.6,
+        "ukmo_seamless": 14.1,
+        "meteofrance_arpege_world": 12.9,
+        "gfs_seamless": 13.3,
+        "gem_seamless": 11.4,
+        "jma_gsm": 14.0,
+        "cma_grapes_global": 11.7,
+        "ecmwf_ifs": 14.0
+      }
+    },
+    {
+      "ts": 1797069600,
+      "hour_iso": "2026-12-12T10:00",
+      "icao": "OINN",
+      "obs_temp": 17.0,
+      "fcst": {
+        "ecmwf_ifs025": 14.2,
+        "icon_seamless": 14.8,
+        "ukmo_seamless": 14.6,
+        "meteofrance_arpege_world": 13.5,
+        "gfs_seamless": 13.4,
+        "gem_seamless": 13.6,
+        "jma_gsm": 14.2,
+        "cma_grapes_global": 11.9,
+        "ecmwf_ifs": 14.2
+      }
+    },
+    {
+      "ts": 1797069600,
+      "hour_iso": "2026-12-12T10:00",
+      "icao": "OING",
+      "obs_temp": 17.0,
+      "fcst": {
+        "ecmwf_ifs025": 15.6,
+        "icon_seamless": 14.3,
+        "ukmo_seamless": 13.2,
+        "meteofrance_arpege_world": 13.2,
+        "gfs_seamless": 14.0,
+        "gem_seamless": 13.6,
+        "jma_gsm": 14.3,
+        "cma_grapes_global": 16.5,
+        "ecmwf_ifs": 15.6
+      }
+    },
+    {
+      "ts": 1797071400,
+      "hour_iso": "2026-12-12T11:00",
+      "icao": "OIGG",
+      "obs_temp": 12.0,
+      "fcst": {
+        "ecmwf_ifs025": 12.3,
+        "icon_seamless": 12.6,
+        "ukmo_seamless": 13.1,
+        "meteofrance_arpege_world": 10.5,
+        "gfs_seamless": 11.7,
+        "gem_seamless": 13.5,
+        "jma_gsm": 13.8,
+        "cma_grapes_global": 10.5,
+        "ecmwf_ifs": 12.3
+      }
+    }
+  ],
   "kalman_state": {
     "north": {
-      "x": 0.0,
-      "p": 1.0,
-      "ts": 0
+      "x": 1.539,
+      "p": 0.3838,
+      "ts": 1797069600
     },
-    "by_icao": {}
+    "by_icao": {
+      "OINR": {
+        "x": 1.209,
+        "p": 0.6448,
+        "ts": 1797069600
+      },
+      "OINN": {
+        "x": 1.128,
+        "p": 0.6448,
+        "ts": 1797069600
+      },
+      "OIGG": {
+        "x": -0.121,
+        "p": 0.6448,
+        "ts": 1797071400
+      },
+      "OING": {
+        "x": 1.088,
+        "p": 0.6448,
+        "ts": 1797069600
+      }
+    }
   }
 }
