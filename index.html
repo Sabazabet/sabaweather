@@ -1563,7 +1563,7 @@ body.desk .nr-chat{
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>/* L13-fix v2.2: مرجع واحد نسخه/مکان/مدل‌ها */
-const APP_INFO = {version: '5.1.0', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'شبکه ۴۵ ایستگاه + MOS خودیادگیر شب/روز بدون هم‌پوشانی + دمای مرطوب (Tw) + آنسامبل ۱۲۰عضوی + ناوکست ۵ساعته METAR'};
+const APP_INFO = {version: '5.2.0', name: 'هواشناسی صبا', nPlaces: 2, nModels: 9, calibrated: 'شبکه ۴۵ ایستگاه + MOS شب/روز ساحل و کوهستان (METAR+SYNOP) + راستی‌آزمایی خودکار ۱/۳/۵روزه + دمای مرطوب (Tw) + آنسامبل ۱۲۰عضوی'};
 </script>
 <script>const OFFICIAL_ALERTS = {
   "checked_at": "2026-11-28 ۱۶:۱۶ UTC (شنبه ۷ آذر ۱۴۰۵)",
@@ -1716,7 +1716,7 @@ async function loadLiveCal(force = false){
   const ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
   const to = ac ? setTimeout(() => ac.abort(), 3500) : null;
   try {
-    const r = await fetch('./live-cal.json?t=' + Math.floor(Date.now() / 300000), ac ? {signal: ac.signal, cache: 'no-store'} : {cache: 'no-store'});
+    const r = await fetch('./live-cal.json?t=' + (force ? Date.now() : Math.floor(Date.now() / 300000)), ac ? {signal: ac.signal, cache: 'no-store'} : {cache: 'no-store'});
     if (!r.ok) return LIVE_CAL;
     const j = await r.json();
     if (j && typeof j === 'object' && j.model_mult){
@@ -1783,28 +1783,41 @@ function getCaspianSst(mo){
   return CASPIAN_SST_MONTHLY[idx] || 15.0;
 }
 
-/* بایاس پسماند شب/روز کالمن (فقط خطای باقی‌مانده بعد از کسر کالیبراسیون ۴۵ ایستگاه — صفر هم‌پوشانی!) */
+/* بایاس پسماند شب/روز کالمن (جداسازی کامل ساحل از کوهستان البرز + صفر هم‌پوشانی با کالیبراسیون ۴۵ ایستگاه!) */
 function liveKalmanBias(loc, leadHours, period = 'day'){
   if (!LIVE_CAL || !LIVE_CAL._active || !LIVE_CAL.kalman_bias) return 0;
   /* فقط فایل‌های v5.1+ با residual_mode='post_cal45' اعمال می‌شوند تا با کالیبراسیون ۴۵ ایستگاه هم‌پوشانی نشود */
   if (LIVE_CAL.residual_mode !== 'post_cal45') return 0;
-  if (!calZoneOf(loc)) return 0;
+  const zone = calZoneOf(loc);
+  if (!zone) return 0;
   const lh = Number.isFinite(leadHours) ? Math.max(0, leadHours) : 12;
   if (lh > 48) return 0;
   const kb = LIVE_CAL.kalman_bias;
   const isNight = period === 'night';
-  const nBucket = isNight ? (kb.n_night || 0) : (kb.n_day || 0);
-  if (nBucket < 8) return 0;
-  let b = isNight
-    ? (Number.isFinite(kb.north_night) ? kb.north_night : 0)
-    : (Number.isFinite(kb.north_day) ? kb.north_day : 0);
-  const nearSt = typeof nearestMetarStation === 'function' ? nearestMetarStation(loc) : null;
-  if (nearSt && nearSt.st && kb.by_icao && kb.by_icao[nearSt.st.icao]){
-    const stObj = kb.by_icao[nearSt.st.icao];
-    const stVal = isNight ? stObj.night : stObj.day;
-    if (Number.isFinite(stVal)){
-      const wSt = Math.exp(-0.5 * ((nearSt.dKm || 0) / 25.0) ** 2);
-      b = b * (1 - wSt) + stVal * wSt;
+  let b = 0;
+
+  if (zone === 'mountain'){
+    /* سطل اختصاصی ارتفاعات البرز (سیاه‌بیشه/کیاسر SYNOP) — کاملاً جدا از فرودگاه‌های ساحلی */
+    const nMtn = isNight ? (kb.n_mtn_night || 0) : (kb.n_mtn_day || 0);
+    if (nMtn < 8) return 0;
+    b = isNight
+      ? (Number.isFinite(kb.mountain_night) ? kb.mountain_night : 0)
+      : (Number.isFinite(kb.mountain_day) ? kb.mountain_day : 0);
+  } else {
+    const nBucket = isNight ? (kb.n_night || 0) : (kb.n_day || 0);
+    if (nBucket < 8) return 0;
+    b = isNight
+      ? (Number.isFinite(kb.north_night) ? kb.north_night : 0)
+      : (Number.isFinite(kb.north_day) ? kb.north_day : 0);
+    const nearSt = typeof nearestMetarStation === 'function' ? nearestMetarStation(loc) : null;
+    if (nearSt && nearSt.st && kb.by_icao && kb.by_icao[nearSt.st.icao]){
+      const stObj = kb.by_icao[nearSt.st.icao];
+      const stVal = isNight ? stObj.night : stObj.day;
+      const stN = isNight ? (stObj.n_night || 0) : (stObj.n_day || 0);
+      if (Number.isFinite(stVal) && stN >= 4){
+        const wSt = Math.exp(-0.5 * ((nearSt.dKm || 0) / 25.0) ** 2);
+        b = b * (1 - wSt) + stVal * wSt;
+      }
     }
   }
   /* میرایی محافظه‌کارانه با افق زمانی و سقف ایمن ±۱٫۵°C */
@@ -2050,7 +2063,7 @@ const SKY = {
   95:['storm','رعدوبرق'],96:['storm','رعدوبرق و تگرگ'],99:['storm','رعدوبرق و تگرگ'],
 };
 const SKY_CAT_TEXT = {sunny:'صاف / کمی ابری', partly:'نیمه‌ابری', cloudy:'ابری', fog:'مه', rain:'باران', snow:'برف', storm:'رعدوبرق', unknown:'نامشخص'};
-const SKY_FA = {sunny:'آفتابی', partly:'نیمه‌ابری', cloudy:'ابری', rain:'بارانی', snow:'برفی', fog:'مه‌آلود', storm:'رعدوبرق', unknown:'نامشخص'};
+const SKY_FA = {sunny:'آفتابی', partly:'نیمه‌ابری', cloudy:'ابری', rain:'بارانی', drizzle:'نم‌نم باران', sleet:'برف و باران', snow:'برفی', fog:'مه‌آلود', storm:'رعدوبرق', unknown:'نامشخص'};
 function skyFa(sc, night){ return (sc === 'sunny' && night) ? 'آسمان صاف' : (SKY_FA[sc] || '—'); }
 /* L11-fix: تابع امن — کد ناشناخته نه کرش می‌دهد نه «ابری» جعل می‌کند */
 function skyOf(c){
@@ -2428,13 +2441,17 @@ function analyzeDays(grid, dates, loc){
       date: d,
       jalali: {y:jy, m:jm, d:jd, text: jd + ' ' + MONTH_FA[jm]},
       weekday: WEEK_FA[wd], n_models: n,
-      temp: {
-        tmax_med: rnd(tmax_cal), tmax_min: T.v.length ? rnd(Math.min(...T.v) + cal.tmax) : null,
-        tmax_max: T.v.length ? rnd(Math.max(...T.v) + cal.tmax) : null,
-        tmin_med: rnd(tmin_cal),
-        tmin_min: TN.v.length ? rnd(Math.min(...TN.v) + cal.tmin) : null,
-        tmin_max: TN.v.length ? rnd(Math.max(...TN.v) + cal.tmin) : null,
-        spread: rnd(spread), spread_full: rnd(spread_full)},
+      temp: (() => {
+        const txM = rnd(tmax_cal), tnM = rnd(tmin_cal);
+        let txLo = T.v.length ? rnd(Math.min(...T.v) + cal.tmax + kBiasDay) : null;
+        let txHi = T.v.length ? rnd(Math.max(...T.v) + cal.tmax + kBiasDay) : null;
+        let tnLo = TN.v.length ? rnd(Math.min(...TN.v) + cal.tmin + kBiasNight) : null;
+        let tnHi = TN.v.length ? rnd(Math.max(...TN.v) + cal.tmin + kBiasNight) : null;
+        if (txM != null){ if (txLo != null && txM < txLo) txLo = txM; if (txHi != null && txM > txHi) txHi = txM; }
+        if (tnM != null){ if (tnLo != null && tnM < tnLo) tnLo = tnM; if (tnHi != null && tnM > tnHi) tnHi = tnM; }
+        return {tmax_med: txM, tmax_min: txLo, tmax_max: txHi, tmin_med: tnM, tmin_min: tnLo, tmin_max: tnHi,
+          spread: rnd(spread), spread_full: rnd(spread_full)};
+      })(),
       precip: {
         n_total: n_prec, n_yes: n_yes, wet_share: pyRound(100 * wet_share),
         agree_pct: pyRound(100 * precip_major), status: status,
@@ -2800,7 +2817,7 @@ function nearestMetarStation(loc){
 }
 
 function parseMetarLine(rawLine, stMeta, dKm, nowMs){
-  const line = String(rawLine || '').trim().replace(/\s+/g, ' ');
+  const line = String(rawLine || '').trim().replace(/=+$/, '').trim().replace(/\s+/g, ' ').replace(/^(?:(?:METAR|SPECI)\s+)?(?:(?:COR|AMD|RTD)\s+)?/i, '');
   if (!line || !line.startsWith(stMeta.icao + ' ')) return null;
   const now = nowMs || Date.now();
   /* ۱) زمان ثبت (DDHHMMZ) + محافظت کامل در برابر گزارش کهنه (حتی ماه گذشته!) */
@@ -2822,18 +2839,22 @@ function parseMetarLine(rawLine, stMeta, dKm, nowMs){
   const tehMin = Math.round(bestUtc / 60000) + 210;
   const asof = fmtHM(tehMin);
 
-  /* ۲) دما و نقطه شبنم + محاسبه رطوبت نسبی با فرمول مگنوس */
-  const tdM = line.match(/(?:^|\s)(M?\d{2})\/(M?\d{2})(?:\s|$)/);
+  /* جداسازی بدنهٔ رصد جاری پیش از بخش‌های روند/توضیحات (TEMPO/BECMG/NOSIG/RMK) */
+  const obsLine = line.split(/\s+(?:RMK|TEMPO|BECMG|NOSIG)\b/)[0];
+
+  /* ۲) دما و نقطه شبنم (پشتیبانی از نبود رطوبت‌سنج 12///) + محاسبه رطوبت نسبی با فرمول مگنوس */
+  const tdM = obsLine.match(/(?:^|\s)(M?\d{2})\/(M?\d{2}|\/\/)(?:\s|$)/);
   if (!tdM) return null;
   const pT = s => s.startsWith('M') ? -parseInt(s.slice(1), 10) : parseInt(s, 10);
-  const temp = pT(tdM[1]), dew = pT(tdM[2]);
-  const rh = Math.max(0, Math.min(100, Math.round(
+  const temp = pT(tdM[1]);
+  const dew = tdM[2] === '//' ? null : pT(tdM[2]);
+  const rh = dew != null ? Math.max(0, Math.min(100, Math.round(
     100 * Math.exp((17.625 * dew) / (243.04 + dew)) / Math.exp((17.625 * temp) / (243.04 + temp))
-  )));
+  ))) : null;
 
   /* ۳) باد (تبدیل گره به m/s برای هم‌خوانی کامل با fmtWind) */
   let wMs = null, gMs = null, wDir = null, wDirName = null;
-  const wM = line.match(/(?:^|\s)(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)(?:\s|$)/);
+  const wM = obsLine.match(/(?:^|\s)(VRB|\d{3})(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)(?:\s|$)/);
   if (wM){
     const mul = wM[4] === 'MPS' ? 1 : 0.514444;
     wMs = rnd(+wM[2] * mul, 1);
@@ -2843,24 +2864,24 @@ function parseMetarLine(rawLine, stMeta, dKm, nowMs){
     else { wDir = +wM[1]; wDirName = dirName(wDir); }
   }
 
-  /* ۴) فشار جو (QNH) و دید افقی */
-  const qM = line.match(/(?:^|\s)Q(\d{4})(?:\s|$)/);
+  /* ۴) فشار جو (QNH) و دید افقی — صرفاً از بدنهٔ رصد جاری */
+  const qM = obsLine.match(/(?:^|\s)Q(\d{4})(?:\s|$)/);
   const pr = qM ? +qM[1] : null;
   let vis = null;
-  if (/\bCAVOK\b/.test(line)) vis = 10000;
+  if (/\bCAVOK\b/.test(obsLine)) vis = 10000;
   else {
-    const vM = line.match(/(?:^|\s)(\d{4})(?:\s|$)/);
+    const vM = obsLine.match(/(?:^|\s)(\d{4})(?:\s|$)/);
     if (vM && vM[1] !== '0000') vis = (+vM[1] >= 9999) ? 10000 : +vM[1];
   }
 
-  /* ۵) پدیده جوی فعلی و پوشش ابر */
-  const wxTokens = line.split(' ').slice(2);
+  /* ۵) پدیده جوی فعلی و پوشش ابر (پدیده‌های اطراف VC فقط برچسب نمایشی‌اند و ناوکست بارش محلی را فعال نمی‌کنند) */
+  const wxTokens = obsLine.split(' ').slice(2);
   let wxLabel = null, sc = null, hasCB = false, wxKind = null, wxHeavy = false;
-  const isCavok = /\b(CAVOK|SKC|CLR|NSC)\b/.test(line);
+  const isCavok = /\b(CAVOK|SKC|CLR|NSC)\b/.test(obsLine);
   let maxCloud = 0; /* 0:صاف 1:FEW 2:SCT 3:BKN 4:OVC */
   const cloudRank = {FEW:1, SCT:2, BKN:3, OVC:4};
   for (const tk of wxTokens){
-    if (/^(M?\d{2})\/(M?\d{2})$/.test(tk) || /^Q\d{4}$/.test(tk) || tk === 'RMK' || tk === 'NOSIG' || tk === 'TEMPO' || tk === 'BECMG') break;
+    if (/^(M?\d{2})\/(M?\d{2}|\/\/)$/.test(tk) || /^Q\d{4}$/.test(tk)) break;
     if (/^(FEW|SCT|BKN|OVC)\d{3}(CB|TCU)?$/.test(tk)){
       const r = cloudRank[tk.slice(0, 3)] || 0;
       if (r > maxCloud) maxCloud = r;
@@ -2868,18 +2889,19 @@ function parseMetarLine(rawLine, stMeta, dKm, nowMs){
       continue;
     }
     if (!wxLabel && /^[-+]?(?:VC)?(?:MI|PR|BC|DR|BL|SH|TS|FZ)?(?:DZ|RA|SN|SG|IC|PL|GR|GS|BR|FG|FU|VA|DU|SA|HZ|SQ)+$/.test(tk)){
-      const inten = tk.startsWith('-') ? ' خفیف' : tk.startsWith('+') ? ' شدید' : '';
-      wxHeavy = tk.startsWith('+') || tk.includes('TS');
-      if (tk.includes('TS') && tk.includes('RA')){ wxLabel = 'رعدوبرق و باران' + inten; sc = 'storm'; wxKind = 'storm'; }
-      else if (tk.includes('TS')){ wxLabel = 'رعدوبرق'; sc = 'storm'; wxKind = 'storm'; }
-      else if (tk.includes('SN') || tk.includes('SG')){ wxLabel = 'بارش برف' + inten; sc = 'snow'; wxKind = 'snow'; }
-      else if (tk.includes('SH') && tk.includes('RA')){ wxLabel = 'رگبار باران' + inten; sc = 'rain'; wxKind = 'rain'; }
-      else if (tk.includes('RA')){ wxLabel = 'باران' + inten; sc = 'rain'; wxKind = 'rain'; }
-      else if (tk.includes('DZ')){ wxLabel = 'نم‌نم باران'; sc = 'rain'; wxKind = 'drizzle'; }
-      else if (tk.includes('FG')){ wxLabel = 'مه غلیظ'; sc = 'fog'; wxKind = 'fog'; }
-      else if (tk.includes('BR')){ wxLabel = 'مه رقیق'; sc = 'fog'; wxKind = 'fog'; }
-      else if (tk.includes('HZ')){ wxLabel = 'غبار هوا'; sc = 'fog'; wxKind = 'fog'; }
-      else if (tk.includes('DU') || tk.includes('SA')){ wxLabel = 'گردوخاک'; sc = 'fog'; wxKind = 'fog'; }
+      const isVc = tk.startsWith('VC');
+      const inten = isVc ? ' در اطراف' : (tk.startsWith('-') ? ' خفیف' : tk.startsWith('+') ? ' شدید' : '');
+      wxHeavy = !isVc && (tk.startsWith('+') || tk.includes('TS'));
+      if (tk.includes('TS') && tk.includes('RA')){ wxLabel = 'رعدوبرق و باران' + inten; sc = 'storm'; if (!isVc) wxKind = 'storm'; }
+      else if (tk.includes('TS')){ wxLabel = 'رعدوبرق' + (isVc ? ' در اطراف' : ''); sc = 'storm'; if (!isVc) wxKind = 'storm'; }
+      else if (tk.includes('SN') || tk.includes('SG')){ wxLabel = 'بارش برف' + inten; sc = 'snow'; if (!isVc) wxKind = 'snow'; }
+      else if (tk.includes('SH') && tk.includes('RA')){ wxLabel = 'رگبار باران' + inten; sc = 'rain'; if (!isVc) wxKind = 'rain'; }
+      else if (tk.includes('RA')){ wxLabel = 'باران' + inten; sc = 'rain'; if (!isVc) wxKind = 'rain'; }
+      else if (tk.includes('DZ')){ wxLabel = 'نم‌نم باران' + (isVc ? ' در اطراف' : ''); sc = 'rain'; if (!isVc) wxKind = 'drizzle'; }
+      else if (tk.includes('FG')){ wxLabel = 'مه غلیظ' + (isVc ? ' در اطراف' : ''); sc = 'fog'; if (!isVc) wxKind = 'fog'; }
+      else if (tk.includes('BR')){ wxLabel = 'مه رقیق'; sc = 'fog'; if (!isVc) wxKind = 'fog'; }
+      else if (tk.includes('HZ')){ wxLabel = 'غبار هوا'; sc = 'fog'; if (!isVc) wxKind = 'fog'; }
+      else if (tk.includes('DU') || tk.includes('SA')){ wxLabel = 'گردوخاک'; sc = 'fog'; if (!isVc) wxKind = 'fog'; }
     }
   }
   const cloudFa = ['صاف', 'کمی ابری', 'نیمه‌ابری', 'نیمه‌ابری تا ابری', 'ابری'][maxCloud];
@@ -2915,7 +2937,9 @@ async function fetchMetarFor(locs){
     const txt = await r.text();
     const lines = txt.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
     const byIcao = {};
-    for (const ln of lines){
+    for (const rawLn of lines){
+      const ln = rawLn.replace(/=+$/, '').trim().replace(/^(?:(?:METAR|SPECI)\s+)?(?:(?:COR|AMD|RTD)\s+)?/i, '');
+      if (ln.length < 12 || /\bNIL\b/.test(ln) || !/\b\d{6}Z\b/.test(ln)) continue;
       const code = ln.slice(0, 4).toUpperCase();
       if (/^[A-Z]{4}$/.test(code)) byIcao[code] = ln;
     }
@@ -3070,6 +3094,7 @@ function applyMetarNudge(L){
   if (!h0 || h0.tm == null) return;
   const locEl = Number.isFinite(L.elev) ? L.elev : 0;
   const stEl  = Number.isFinite(mt.st_elev) ? mt.st_elev : locEl;
+  if (Math.abs(locEl - stEl) > 300) return; /* محافظت در برابر اختلاف ارتفاع > ۳۰۰م (مکان GPS/کوهستانی) */
   const isPrecip = mt.wx_kind === 'rain' || mt.wx_kind === 'drizzle' || mt.wx_kind === 'storm' || mt.wx_kind === 'snow';
   const isFoehn = !!(L.regime && L.regime.foehn);
   const lr = dynamicLapseRate(mt.rh, isPrecip, isFoehn);
@@ -3099,7 +3124,9 @@ function applyMetarNudge(L){
     if (dToday && dToday.temp){
       const dt = dToday.temp;
       if (dt.tmax_med != null && h0.tm > dt.tmax_med) dt.tmax_med = rnd(h0.tm, 1);
+      if (dt.tmax_max != null && h0.tm > dt.tmax_max) dt.tmax_max = rnd(h0.tm, 1);
       if (dt.tmin_med != null && h0.tm < dt.tmin_med) dt.tmin_med = rnd(h0.tm, 1);
+      if (dt.tmin_min != null && h0.tm < dt.tmin_min) dt.tmin_min = rnd(h0.tm, 1);
     }
   }
 
@@ -3134,8 +3161,10 @@ function applyMetarNudge(L){
       if (lead >= 2.0) break;
       const decay = 0.5 * (1 + Math.cos(Math.PI * lead / 2.0));
       if (wetLive){
-        const minPr = Math.round((mt.wx_heavy ? 92 : 85) * decay + (hh.pr || 0) * (1 - decay));
-        if ((hh.pr || 0) < minPr) hh.pr = Math.min(98, minPr);
+        const minPr = Math.min(98, Math.round((mt.wx_heavy ? 92 : 85) * decay + (hh.pr || 0) * (1 - decay)));
+        if ((hh.pr || 0) < minPr) hh.pr = minPr;
+        hh._metarPrMin = Math.max(hh._metarPrMin || 0, minPr);
+        if (hh.prE != null && Number.isFinite(hh.prE) && hh.prE < hh._metarPrMin) hh.prE = hh._metarPrMin;
         const minP = (mt.wx_heavy ? 1.0 : mt.wx_kind === 'drizzle' ? 0.2 : 0.4) * decay;
         if ((hh.p || 0) < minP) hh.p = rnd(minP, 1);
         if (lead < 1.1){
@@ -3155,6 +3184,8 @@ function applyMetarNudge(L){
         /* فقط برای همین ساعت جاری وقتی بارش خفیف کاذب است (ساعات آینده دست‌نخورده می‌ماند) */
         if ((hh.pr || 0) > 25 && (hh.p || 0) < 0.5){
           hh.pr = Math.round(hh.pr * (1 - 0.5 * conf));
+          hh._metarPrMax = hh.pr;
+          if (hh.prE != null && Number.isFinite(hh.prE) && hh.prE > hh._metarPrMax) hh.prE = hh._metarPrMax;
           if (hh.pr < 35){ hh.p = 0; hh.s = 0; hh.k = 'dry'; hh.sc = 'sunny'; }
           wxApplied = true;
         }
@@ -3277,7 +3308,7 @@ async function fetchExtrasFor(locs){
         }
         const key = times[idx].slice(0, 10) + ' ' + times[idx].slice(11, 13);
         const cur = {};
-        ['feels','humid','dew','pr','vis','uv','frz'].forEach(k => cur[k] = hours[key][k]);
+        ['feels','humid','dew','pr','vis','uv','frz','t850','t700'].forEach(k => cur[k] = hours[key][k]);
         cur.asof = times[idx].slice(11, 16);
         out[locs[ix].id] = {current: cur, hours: hours};
       } catch (e){ console.warn('extras', locs[ix].id, e); }
@@ -4021,7 +4052,7 @@ function makeSummary(L, c0, c1, aq, frz){
 
 /* ---------- ارکستراسیون کامل ---------- */
 const PIPE = {datesByLoc: {}};
-async function runPipeline(onProgress){
+async function runPipeline(onProgress, forceLiveCal = false){
   activeLocations();
   const nowMin = tehNowMin();
   RAW.__nowMin = nowMin;
@@ -4030,7 +4061,7 @@ async function runPipeline(onProgress){
   const curId = (typeof ST !== 'undefined' && ST.targetLocId) || (typeof L === 'function' && L() && L().id) || null;
   const cur = (curId && LOCATIONS.find(l => l.id === curId)) || LOCATIONS[ST.loc] || LOCATIONS[0];
   onProgress && onProgress(15, 'هوای همین‌جا…');
-  await loadLiveCal();
+  await loadLiveCal(forceLiveCal);
   const [daily1, hourly1] = await Promise.all([fetchDailyFor([cur]), fetchHourlyFor([cur])]);
   const first = buildOne(cur, daily1 && daily1[0], hourly1 && hourly1[0], nowMin);
   ST.loc = 0;
@@ -4078,13 +4109,13 @@ async function runPipeline(onProgress){
     return one;
   })()), 2);
   onProgress && onProgress(72, 'کیفیت هوا، موج و نجوم…');
-  /* E2-fix: extras اول → UV واقعی به نجوم/سلامت */
-  const exs = await fetchExtras();
-  const [aqs, suns, waves, metars] = await Promise.all([fetchAQ(), fetchSunSafe(exs), fetchWaves(), fetchMetarFor(LOCATIONS)]);
-  /* v3.3: حفظ ترتیب دقیق LOCATIONS و انتساب L.ex پیش از freezeLines */
+  /* v3.3 / v5.2: ساخت ordered با ارتفاع واقعی DEM پیش از انتخاب ایستگاه METAR (جلوگیری از اتصال فرودگاه ساحلی به نقطه کوهستانی GPS) */
   const byId = {};
   results.forEach(r => { if (r) byId[r.id] = r; });
   const ordered = LOCATIONS.map(l => byId[l.id]).filter(Boolean);
+  /* E2-fix: extras اول → UV واقعی به نجوم/سلامت */
+  const exs = await fetchExtras();
+  const [aqs, suns, waves, metars] = await Promise.all([fetchAQ(), fetchSunSafe(exs), fetchWaves(), fetchMetarFor(ordered)]);
   const newCurIdx = ordered.findIndex(l => l.id === cur.id);
   ST.loc = newCurIdx >= 0 ? newCurIdx : 0;
   if (newCurIdx >= 0 && ST.targetLocId === cur.id){
@@ -4167,7 +4198,14 @@ function ensureEnsemble(Lc){
     if (!pack || !pack.probAt) return;
     Lc._ensDone = true;
     const apply = arr => (arr || []).forEach(hh => {
-      if (hh){ const pv = pack.probAt(hh); if (pv != null && Number.isFinite(pv)) hh.prE = rnd(pv); }
+      if (hh){
+        let pv = pack.probAt(hh);
+        if (pv != null && Number.isFinite(pv)){
+          if (hh._metarPrMin != null && pv < hh._metarPrMin) pv = hh._metarPrMin;
+          if (hh._metarPrMax != null && pv > hh._metarPrMax) pv = hh._metarPrMax;
+          hh.prE = rnd(pv);
+        }
+      }
     });
     apply(Lc.pastHours);
     apply(Lc.hours);
@@ -4239,6 +4277,7 @@ async function fetchEnsembleProb(loc){
     const daily = {};
     for (const [dStr, idxs] of Object.entries(dayIdx)){
       if (idxs.length < 12) continue;
+      const minHrs = idxs.length >= 20 ? (idxs.length - 3) : Math.min(12, idxs.length);
       let pValid = 0, pMod = 0, pHeavy = 0;
       for (let m = 0; m < pKeys.length; m++){
         const col = h[pKeys[m]];
@@ -4247,7 +4286,7 @@ async function fetchEnsembleProb(loc){
           const v = col[idxs[k]];
           if (v != null && Number.isFinite(v)){ sum += v; cnt++; }
         }
-        if (cnt >= Math.min(12, idxs.length)){
+        if (cnt >= minHrs){
           pValid++;
           if (sum >= 5.0) pMod++;
           if (sum >= 20.0) pHeavy++;
@@ -4263,7 +4302,7 @@ async function fetchEnsembleProb(loc){
             const v = col[idxs[k]];
             if (v != null && Number.isFinite(v)){ if (v < mn) mn = v; if (v > mx) mx = v; cnt++; }
           }
-          if (cnt >= Math.min(12, idxs.length)){ mins.push(mn); maxs.push(mx); }
+          if (cnt >= minHrs){ mins.push(mn); maxs.push(mx); }
         }
         if (mins.length >= 10 && maxs.length >= 10){
           mins.sort((a, b) => a - b);
@@ -4871,7 +4910,7 @@ function renderHome(){
   const dScale = SET.unit === 'f' ? 9 / 5 : 1;
   h += '<div class="home-top"><div class="home-hero-col"><div class="hero">'
     + '<div class="wic-wrap glow-' + glowCls + '"><div class="wic">' + wic(heroIc, night) + '</div></div>'
-    + '<div class="cond">' + skyFa(h0.sc, night) + '</div>'
+    + '<div class="cond">' + skyFa(heroIc, night) + '</div>'
     + '<div class="big" dir="ltr"><span class="n">' + dispT(h0.tm) + '</span><span class="u">' + tUnit() + '</span></div>'
     + '<div class="feels"><span class="fk">' + svgIc('thermo') + 'احساس واقعی دما</span><b>' + dispT(feels) + '°</b>'
     + (asofTxt ? '<span class="fs">' + (!n24.isLive && d0 && d0.jalali ? faT(d0.jalali.text) + '، ساعت ' : 'ساعت ') + faT(asofTxt) + '</span>' : '') + '</div>'
@@ -4880,7 +4919,7 @@ function renderHome(){
       ? ('اجماع ۹ مدل + ناوکست ۵ساعته ' + esc(liveMetar.name) + ' (\u200e' + (liveMetar.nudge.delta > 0 ? '+' : '−') + fa(Math.abs(liveMetar.nudge.delta) * dScale, 1) + '°)')
       : (liveMetar && liveMetar.nudge && !liveMetar.nudge.applied
         ? 'اجماع ۹ مدل جهانی · هم‌راستا با دماسنج ' + esc(liveMetar.name)
-        : 'برآورد اجماع ۹ مدل جهانی (کالیبره ۴۵ ایستگاه · v5.1)'))
+        : 'برآورد اجماع ۹ مدل جهانی (کالیبره ۴۵ ایستگاه · v5.2)'))
     + '</div>'
     + '<div class="hi-lo"><span>بیشینه ۲۴س <span class="v">' + dispT(n24.tmax) + '°</span></span>'
     + '<span>کمینه ۲۴س <span class="v">' + dispT(n24.tmin) + '°</span></span></div>'
@@ -6441,9 +6480,18 @@ function renderDetails(){
       + '</td><td><span class="badge' + (avail >= 10 ? ' ok' : avail >= 7 ? ' mod' : ' high') + '">' + (avail ? fa(avail) + ' روز' : 'بدون داده') + '</span></td></tr>';
   });
   const calP = calProfileOf(Lc);
+  const kbDet = (LIVE_CAL && LIVE_CAL.kalman_bias) || null;
+  const mtnActive = !!(LIVE_CAL && LIVE_CAL._active && kbDet && ((kbDet.n_mtn_day || 0) >= 8 || (kbDet.n_mtn_night || 0) >= 8));
   const mosTag = (LIVE_CAL && LIVE_CAL._active)
-    ? (' · MOS زنده شب/روز فعال (' + fa(LIVE_CAL.sample_count) + ' رصد)')
+    ? (' · MOS زنده شب/روز فعال (' + fa(LIVE_CAL.sample_count) + ' رصد' + (calP.zone === 'mountain' && mtnActive ? ' · شامل کوهستان البرز' : '') + ')')
     : ' · دمای مرطوب Tw و وزن‌دهی افق زمانی';
+  const dScaleDet = SET.unit === 'f' ? 9 / 5 : 1;
+  const sa = (LIVE_CAL && LIVE_CAL._active && LIVE_CAL.self_audit && LIVE_CAL.self_audit.n >= 15) ? LIVE_CAL.self_audit : null;
+  const auditTag = (sa && Number.isFinite(sa.saba_live_mae))
+    ? (' · کارنامه ۱۴روزه (۲۴ساعته): خطای میانگین ' + fa(sa.saba_live_mae * dScaleDet, 2) + '°'
+      + (Number.isFinite(sa.raw_consensus_mae) && sa.raw_consensus_mae > sa.saba_live_mae + 0.05
+        ? ' (بهبود ' + fa((sa.raw_consensus_mae - sa.saba_live_mae) * dScaleDet, 2) + '° نسبت به مدل خام)' : ''))
+    : '';
   const ensTag = Lc.ensMembers ? (' · آنسامبل ' + fa(Lc.ensMembers) + ' عضوی') : '';
   const rgParts = [];
   if (Lc.regime){
@@ -6452,9 +6500,9 @@ function renderDetails(){
     if (Lc.regime.stratus) rgParts.push('ابر/مه کم‌ارتفاع ساحلی');
   }
   const rgTag = rgParts.length ? (' · تشخیص جوی: ' + rgParts.join('، ')) : '';
-  const calTag = (calP.zone ? (' · کالیبراسیون v5.1 (۴۵ ایستگاه): ' + CAL_ZONE_FA[calP.zone]
+  const calTag = (calP.zone ? (' · کالیبراسیون v5.2 (۴۵ ایستگاه): ' + CAL_ZONE_FA[calP.zone]
     + (calP.nearName && calP.nearKm <= 35 ? ' · لنگر نزدیک: ' + calP.nearName + ' (' + fa(calP.nearKm, 1) + ' کیلومتر)' : '')
-    + ' · ضریب بارش ×' + fa(calP.pMult, 2)) : ' · وزن‌دهی کالیبره‌شده v5.1 (خارج از محدوده تصحیح شمال)') + mosTag + ensTag + rgTag;
+    + ' · ضریب بارش ×' + fa(calP.pMult, 2)) : ' · وزن‌دهی کالیبره‌شده v5.2 (خارج از محدوده تصحیح شمال)') + mosTag + auditTag + ensTag + rgTag;
   h += '</table></div><div class="note">آستانه «بارش محسوس»: ' + fa(ST.data.meta.precip_threshold, 1) + ' میلی‌متر · منبع: Open-Meteo · ساعتی: '
     + (ST.data.meta.hourly_source === 'met.no' ? 'MET Norway' : 'تجمیع کالیبره‌شده ۹ مدل Open-Meteo') + calTag + '</div></div>';
 
@@ -6826,7 +6874,7 @@ function mgSelect(Lc, i){
       }
     }
     const hhNight = isNightAt(Lc, hh.dt || '12:00', hh.date);
-    info.innerHTML = '<div><b>' + (dName ? dName + ' ' : '') + faT(hh.dt) + '</b> · ' + skyFa(hh.sc, hhNight) + '</div>'
+    info.innerHTML = '<div><b>' + (dName ? dName + ' ' : '') + faT(hh.dt) + '</b> · ' + skyFa(hourIconRich(hh), hhNight) + '</div>'
       + '<div class="chips">'
       + (hh.tm != null ? chip('دما', dispT(hh.tm) + '°') : '')
       + chip('بارش', fa(hh.p || 0, 1) + ' mm')
@@ -8200,7 +8248,7 @@ function renderLocList(){
         + (Lc.custom ? '<button class="del" onclick="event.stopPropagation();removeCustomLoc(\'' + escJs(Lc.id) + '\')" title="حذف">✕</button>' : '')
         + '<button class="favb' + (isFav(Lc.id) ? ' on' : '') + '" onclick="event.stopPropagation();toggleFav(\'' + escJs(Lc.id) + '\')" title="علاقه‌مندی">⭐</button>'
         + '<div class="t">' + dispT(h0.tm) + '°</div>'
-        + '<div class="s">' + skyFa(h0.sc, lNight) + '</div></div>';
+        + '<div class="s">' + skyFa(hourIconRich(h0), lNight) + '</div></div>';
     });
   }
   box.innerHTML = h;
@@ -8378,6 +8426,9 @@ async function refreshWithCustom(target){
     one.ex = ex1[last.id] || null;
     one.aq = aq1[last.id] || null;
     one.metar = mt1[last.id] || null;
+    if (one.metar && Number.isFinite(one.elev) && Number.isFinite(one.metar.st_elev) && Math.abs(one.elev - one.metar.st_elev) > 300){
+      one.metar = null;
+    }
     detectCaspianRegimes(one);
     applyMetarNudge(one);
     attachHourlyExtras(one);
@@ -8450,7 +8501,7 @@ function toast(msg){
 
 /* ─── D4-fix v2.2: کش IndexedDB با نسخهٔ طرح — به‌جای localStorage سنگین ─── */
 const CACHE_SCHEMA = 2;
-const METHOD_VER = '4.6.5';                    /* v4.6: گرافیک شیشه‌مات + آیکون‌های روان + مینی‌ویجت + میله دما */
+const METHOD_VER = '5.2.0';                    /* v5.2: MOS شب/روز ساحل و کوهستان + Tw + آنسامبل ۱۲۰عضوی */
 const IDB = (() => {
   let p = null;
   const open = () => p || (p = new Promise((res, rej) => {
@@ -8486,7 +8537,7 @@ async function saveCache(data, keepTs){
   if (!keepTs) setDataTs(cacheTs);
   try { localStorage.setItem('nw_method', METHOD_VER); } catch (e){}
   const slim = JSON.parse(JSON.stringify(data));
-  slim.locations.forEach(Lc => { if (Lc.ex) delete Lc.ex.hours; });
+  slim.locations.forEach(Lc => { if (Lc.ex) delete Lc.ex.hours; delete Lc._ensLoading; });
   /* localStorage به‌عنوان جایگزین mini نگه داشته می‌شود (بدون grid) برای استارت فوری پیش از IDB */
   try {
     const mini = JSON.parse(JSON.stringify(slim));
@@ -8504,7 +8555,7 @@ async function doUpdate(silent){
     ST.data = await runPipeline((p, txt) => {
       $('upd-bar').style.width = p + '%';
       $('upd-txt').textContent = txt;
-    });
+    }, !silent);
     window.__DATA = ST.data;                 // برای آزمون تطابق
     ST.lastErr = null; ST.lastFetchErr = false;   /* v3.1.4: نوار وضعیت از موفقیت باخبر می‌شود */
     setDataTs(Date.now());                   /* v4.9.3: زمان تازه پیش از رندر و ویجت ثبت می‌شود تا چراغ فوری سبز شود */
@@ -8586,7 +8637,7 @@ window.__widgetReq = function(){
     return JSON.stringify({
       city: Lc.name || '',
       temp: h0.tm != null ? Math.round(h0.tm) : (d0.temp && d0.temp.tmax_med != null ? Math.round(d0.temp.tmax_med) : null),
-      cond: skyFa(h0.sc, (n24 && n24.isLive) ? !solarNowFor(Lc).isDay : isNightAt(Lc, h0.dt || '12:00', h0.date)),
+      cond: skyFa(hourIconRich(h0), (n24 && n24.isLive) ? !solarNowFor(Lc).isDay : isNightAt(Lc, h0.dt || '12:00', h0.date)),
       rainp: (n24 ? n24.pPct : (h0.pr != null ? Math.round(h0.pr) : (d0.precip ? d0.precip.wet_share : 0))),
       wind: h0.w != null ? Math.round(h0.w * 3.6) : null,
       days: wd,
@@ -8848,6 +8899,7 @@ async function boot(){
     if (ST.data && (typeof ST.data !== 'object' || !ST.data.meta || !Array.isArray(ST.data.locations))) ST.data = null;
     if (ST.data){
       ST.data.locations = ST.data.locations.filter(cacheOk);
+      ST.data.locations.forEach(Lc => { delete Lc._ensLoading; });
       if (!ST.data.locations.length) ST.data = null;
     }
   } catch (e){ ST.data = null; }
@@ -8901,6 +8953,8 @@ async function boot(){
     } else if (SET.autoUpd && navigator.onLine){
       /* v4.9.3: با هر بار باز کردن سایت/برنامه، در صورت آنلاین بودن و روشن بودن آپدیت خودکار، فوری به‌روزرسانی می‌شود */
       doUpdate();
+    } else if (navigator.onLine){
+      loadLiveCal().then(() => { if (ST.page === 'details' && typeof renderDetails === 'function') renderDetails(); }).catch(() => {});
     }
   } else {
     $('welcome').style.display = 'flex';
@@ -9640,7 +9694,7 @@ const NARUTO = (() => {
       let out = '⚡ وضعیت همین الانِ <b>' + esc(Lc.name) + '</b>!<br>';
       out += '🌡️ دما: <b>' + tStr(h0.tm) + '</b> (احساس واقعی: <b>' + tStr(feels) + '</b>)<br>';
       const isNowNight = (n24Now && n24Now.isLive) ? !solarNowFor(Lc).isDay : isNightAt(Lc, h0.dt || '12:00', h0.date);
-      out += (isNowNight && h0.sc === 'sunny' ? '🌙' : '🌤️') + ' آسمان: <b>' + skyFa(h0.sc, isNowNight) + '</b>'
+      out += (isNowNight && h0.sc === 'sunny' ? '🌙' : '🌤️') + ' آسمان: <b>' + skyFa(hourIconRich(h0), isNowNight) + '</b>'
           + (cur.humid != null ? ' · رطوبت: <b>' + fa(cur.humid) + '٪</b>' : '')
           + ' · باد: <b>' + fa(h0.w || 0, 1) + ' m/s</b><br>';
       if (d0 && d0.temp) out += 'امروز بیشینه <b>' + tStr(d0.temp.tmax_med) + '</b> و کمینه <b>' + tStr(d0.temp.tmin_med) + '</b> هست.';
@@ -9653,7 +9707,7 @@ const NARUTO = (() => {
       if (slice.length){
         const lines = slice.filter((_, idx) => idx % 2 === 0).map(hh => {
           const hp = typeof hourProb === 'function' ? hourProb(hh) : Math.round(hh.pr || 0);
-          return '🕒 ساعت <b>' + faT(hh.dt) + '</b>: ' + tStr(hh.tm) + ' · ' + skyFa(hh.sc, isNightAt(Lc, hh.dt || '12:00', hh.date)) + (hp >= 25 ? ' (بارش ' + fa(hp) + '٪)' : '');
+          return '🕒 ساعت <b>' + faT(hh.dt) + '</b>: ' + tStr(hh.tm) + ' · ' + skyFa(hourIconRich(hh), isNightAt(Lc, hh.dt || '12:00', hh.date)) + (hp >= 25 ? ' (بارش ' + fa(hp) + '٪)' : '');
         });
         return '⏱️ روند ساعات آینده در <b>' + esc(Lc.name) + '</b>!<br>' + lines.join('<br>');
       }
@@ -9756,7 +9810,7 @@ const NARUTO = (() => {
     else { wxMood = 'partly'; }
     if ((h0.w || 0) >= 8 || (h0.g || 0) >= 11) actor.classList.add('wx-wind');
 
-    if (subEl) subEl.textContent = Lc.name + ' · ' + skyFa(h0.sc, isNight) + ' · ' + tStr(h0.tm);
+    if (subEl) subEl.textContent = Lc.name + ' · ' + skyFa(hourIconRich(h0), isNight) + ' · ' + tStr(h0.tm);
   }
 
   /* ── پنجره چت و تایپ زنده ── */
