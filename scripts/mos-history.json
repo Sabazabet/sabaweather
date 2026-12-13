@@ -813,6 +813,370 @@
         "cma_grapes_global": 0.0,
         "ecmwf_ifs": 0.0
       }
+    },
+    {
+      "ts": 1797195600,
+      "hour_iso": "2026-12-13T21:00",
+      "station_id": "OINR",
+      "icao": "OINR",
+      "src": "metar",
+      "bucket": "coast",
+      "obs_temp": 9.0,
+      "obs_wet": false,
+      "fcst": {
+        "ecmwf_ifs025": 13.5,
+        "icon_seamless": 10.1,
+        "ukmo_seamless": 10.3,
+        "meteofrance_arpege_world": 11.4,
+        "gfs_seamless": 12.2,
+        "gem_seamless": 10.1,
+        "jma_gsm": 13.0,
+        "cma_grapes_global": 8.4,
+        "ecmwf_ifs": 13.5
+      },
+      "fcst_d3": {
+        "ecmwf_ifs025": 13.2,
+        "icon_seamless": 9.2,
+        "ukmo_seamless": 6.6,
+        "meteofrance_arpege_world": 11.8,
+        "gfs_seamless": 10.4,
+        "gem_seamless": 9.9,
+        "jma_gsm": 12.8,
+        "cma_grapes_global": 6.1,
+        "ecmwf_ifs": 13.2
+      },
+      "fcst_d5": {
+        "ecmwf_ifs025": 14.1,
+        "icon_seamless": 10.0,
+        "ukmo_seamless": 10.5,
+        "gfs_seamless": 11.3,
+        "gem_seamless": 8.9,
+        "jma_gsm": 12.7,
+        "ecmwf_ifs": 14.1
+      },
+      "fcst_p1": {
+        "ecmwf_ifs025": 0.0,
+        "icon_seamless": 0.0,
+        "ukmo_seamless": 0.0,
+        "meteofrance_arpege_world": 0.0,
+        "gfs_seamless": 0.0,
+        "gem_seamless": 0.0,
+        "jma_gsm": 0.0,
+        "cma_grapes_global": 0.03,
+        "ecmwf_ifs": 0.0
+      }
+    },
+    {
+      "ts": 1797195600,
+      "hour_iso": "2026-12-13T21:00",
+      "station_id": "OINN",
+      "icao": "OINN",
+      "src": "metar",
+      "bucket": "coast",
+      "obs_temp": 9.0,
+      "obs_wet": false,
+      "fcst": {
+        "ecmwf_ifs025": 14.5,
+        "icon_seamless": 7.8,
+        "ukmo_seamless": 9.9,
+        "meteofrance_arpege_world": 12.5,
+        "gfs_seamless": 12.0,
+        "gem_seamless": 12.5,
+        "jma_gsm": 11.9,
+        "cma_grapes_global": 9.9,
+        "ecmwf_ifs": 14.5
+      },
+      "fcst_d3": {
+        "ecmwf_ifs025": 13.9,
+        "icon_seamless": 9.5,
+        "ukmo_seamless": 7.9,
+        "meteofrance_arpege_world": 12.2,
+        "gfs_seamless": 10.9,
+        "gem_seamless": 11.7,
+        "jma_gsm": 11.0,
+        "cma_grapes_global": 10.5,
+        "ecmwf_ifs": 13.9
+      },
+      "fcst_d5": {
+        "ecmwf_ifs025": 13.4,
+        "icon_seamless": 11.8,
+        "ukmo_seamless": 8.1,
+        "gfs_seamless": 12.1,
+        "gem_seamless": 9.9,
+        "jma_gsm": 11.1,
+        "ecmwf_ifs": 13.4
+      },
+      "fcst_p1": {
+        "ecmwf_ifs025": 0.0,
+        "icon_seamless": 0.0,
+        "ukmo_seamless": 0.0,
+        "meteofrance_arpege_world": 0.0,
+        "gfs_seamless": 0.0,
+        "gem_seamless": 0.0,
+        "jma_gsm": 0.0,
+        "cma_grapes_global": 0.0,
+        "ecmwf_ifs": 0.0
+      }
+    },
+    {
+      "ts": 1797195600,
+      "hour_iso": "2026-12-13T21:00",
+      "station_id": "OIGG",
+      "icao": "OIGG",
+      "src": "metar",
+      "bucket": "coast",
+      "obs_temp": 8.0,
+      "obs_wet": false,
+      "fcst": {
+        "ecmwf_ifs025": 7.4,
+        "icon_seamless": 5.3,
+        "ukmo_seamless": 6.0,
+        "meteofrance_arpege_world": 6.4,
+        "gfs_seamless": 10.1,
+        "gem_seamless": 4.0,
+        "jma_gsm": 11.0,
+        "cma_grapes_global": 4.4,
+        "ecmwf_ifs": 7.4
+      },
+      "fcst_d3": {
+        "ecmwf_ifs025": 6.6,
+        "icon_seamless": 5.2,
+        "ukmo_seamless": 7.1,
+        "meteofrance_arpege_world": 3.9,
+        "gfs_seamless": 9.5,
+        "gem_seamless": 3.7,
+        "jma_gsm": 9.5,
+        "cma_grapes_global": 5.0,
+        "ecmwf_ifs": 6.6
+      },
+      "fcst_d5": {
+        "ecmwf_ifs025": 7.8,
+        "icon_seamless": 7.3,
+        "ukmo_seamless": 5.7,
+        "gfs_seamless": 9.7,
+        "gem_seamless": 4.4,
+        "jma_gsm": 11.3,
+        "ecmwf_ifs": 7.8
+      },
+      "fcst_p1": {
+        "ecmwf_ifs025": 0.0,
+        "icon_seamless": 0.0,
+        "ukmo_seamless": 0.0,
+        "meteofrance_arpege_world": 0.0,
+        "gfs_seamless": 0.0,
+        "gem_seamless": 0.0,
+        "jma_gsm": -0.02,
+        "cma_grapes_global": 0.0,
+        "ecmwf_ifs": 0.0
+      }
+    },
+    {
+      "ts": 1797195600,
+      "hour_iso": "2026-12-13T21:00",
+      "station_id": "OING",
+      "icao": "OING",
+      "src": "metar",
+      "bucket": "coast",
+      "obs_temp": 6.0,
+      "obs_wet": false,
+      "fcst": {
+        "ecmwf_ifs025": 7.9,
+        "icon_seamless": 6.1,
+        "ukmo_seamless": 5.9,
+        "meteofrance_arpege_world": 5.6,
+        "gfs_seamless": 9.4,
+        "gem_seamless": 5.9,
+        "jma_gsm": 7.8,
+        "cma_grapes_global": 8.2,
+        "ecmwf_ifs": 7.9
+      },
+      "fcst_d3": {
+        "ecmwf_ifs025": 7.1,
+        "icon_seamless": 4.1,
+        "ukmo_seamless": 6.0,
+        "meteofrance_arpege_world": 6.3,
+        "gfs_seamless": 9.3,
+        "gem_seamless": 5.9,
+        "jma_gsm": 7.1,
+        "cma_grapes_global": 8.9,
+        "ecmwf_ifs": 7.1
+      },
+      "fcst_d5": {
+        "ecmwf_ifs025": 5.6,
+        "icon_seamless": 7.6,
+        "ukmo_seamless": 6.2,
+        "gfs_seamless": 9.4,
+        "gem_seamless": 5.8,
+        "jma_gsm": 8.5,
+        "ecmwf_ifs": 5.6
+      },
+      "fcst_p1": {
+        "ecmwf_ifs025": 0.0,
+        "icon_seamless": 0.0,
+        "ukmo_seamless": 0.0,
+        "meteofrance_arpege_world": 0.0,
+        "gfs_seamless": 0.0,
+        "gem_seamless": 0.0,
+        "jma_gsm": 0.0,
+        "cma_grapes_global": 0.0,
+        "ecmwf_ifs": 0.0
+      }
+    },
+    {
+      "ts": 1797195600,
+      "hour_iso": "2026-12-13T21:00",
+      "station_id": "40718",
+      "icao": "40718",
+      "src": "synop",
+      "bucket": "coast",
+      "obs_temp": 10.0,
+      "obs_wet": false,
+      "fcst": {
+        "ecmwf_ifs025": 7.8,
+        "icon_seamless": 5.4,
+        "ukmo_seamless": 5.4,
+        "meteofrance_arpege_world": 10.3,
+        "gfs_seamless": 10.2,
+        "gem_seamless": 3.1,
+        "jma_gsm": 11.1,
+        "cma_grapes_global": 4.8,
+        "ecmwf_ifs": 7.8
+      },
+      "fcst_d3": {
+        "ecmwf_ifs025": 7.0,
+        "icon_seamless": 5.4,
+        "ukmo_seamless": 7.2,
+        "meteofrance_arpege_world": 9.1,
+        "gfs_seamless": 9.2,
+        "gem_seamless": 2.8,
+        "jma_gsm": 9.6,
+        "cma_grapes_global": 5.8,
+        "ecmwf_ifs": 7.0
+      },
+      "fcst_d5": {
+        "ecmwf_ifs025": 6.9,
+        "icon_seamless": 7.7,
+        "ukmo_seamless": 6.6,
+        "gfs_seamless": 9.7,
+        "gem_seamless": 4.1,
+        "jma_gsm": 11.4,
+        "ecmwf_ifs": 6.9
+      },
+      "fcst_p1": {
+        "ecmwf_ifs025": 0.0,
+        "icon_seamless": 0.0,
+        "ukmo_seamless": 0.0,
+        "meteofrance_arpege_world": 0.0,
+        "gfs_seamless": 0.0,
+        "gem_seamless": 0.0,
+        "jma_gsm": -0.02,
+        "cma_grapes_global": 0.0,
+        "ecmwf_ifs": 0.0
+      }
+    },
+    {
+      "ts": 1797195600,
+      "hour_iso": "2026-12-13T21:00",
+      "station_id": "40736",
+      "icao": "40736",
+      "src": "synop",
+      "bucket": "coast",
+      "obs_temp": 8.4,
+      "obs_wet": false,
+      "fcst": {
+        "ecmwf_ifs025": 6.4,
+        "icon_seamless": 5.9,
+        "ukmo_seamless": 6.8,
+        "meteofrance_arpege_world": 10.0,
+        "gfs_seamless": 8.9,
+        "gem_seamless": 3.8,
+        "jma_gsm": 7.2,
+        "cma_grapes_global": 8.4,
+        "ecmwf_ifs": 6.4
+      },
+      "fcst_d3": {
+        "ecmwf_ifs025": 6.8,
+        "icon_seamless": 6.1,
+        "ukmo_seamless": 7.9,
+        "meteofrance_arpege_world": 8.7,
+        "gfs_seamless": 8.3,
+        "gem_seamless": 2.7,
+        "jma_gsm": 5.8,
+        "cma_grapes_global": 8.2,
+        "ecmwf_ifs": 6.8
+      },
+      "fcst_d5": {
+        "ecmwf_ifs025": 6.3,
+        "icon_seamless": 8.2,
+        "ukmo_seamless": 8.6,
+        "gfs_seamless": 8.4,
+        "gem_seamless": 2.7,
+        "jma_gsm": 7.1,
+        "ecmwf_ifs": 6.3
+      },
+      "fcst_p1": {
+        "ecmwf_ifs025": 0.0,
+        "icon_seamless": 0.0,
+        "ukmo_seamless": 0.0,
+        "meteofrance_arpege_world": 0.0,
+        "gfs_seamless": 0.0,
+        "gem_seamless": 0.0,
+        "jma_gsm": 0.0,
+        "cma_grapes_global": 0.0,
+        "ecmwf_ifs": 0.0
+      }
+    },
+    {
+      "ts": 1797195600,
+      "hour_iso": "2026-12-13T21:00",
+      "station_id": "40737",
+      "icao": "40737",
+      "src": "synop",
+      "bucket": "coast",
+      "obs_temp": 4.8,
+      "obs_wet": false,
+      "fcst": {
+        "ecmwf_ifs025": 6.2,
+        "icon_seamless": 4.7,
+        "ukmo_seamless": 5.5,
+        "meteofrance_arpege_world": 6.4,
+        "gfs_seamless": 8.5,
+        "gem_seamless": 4.3,
+        "jma_gsm": 5.9,
+        "cma_grapes_global": 8.5,
+        "ecmwf_ifs": 6.2
+      },
+      "fcst_d3": {
+        "ecmwf_ifs025": 6.6,
+        "icon_seamless": 4.1,
+        "ukmo_seamless": 5.5,
+        "meteofrance_arpege_world": 6.3,
+        "gfs_seamless": 8.1,
+        "gem_seamless": 3.7,
+        "jma_gsm": 4.7,
+        "cma_grapes_global": 8.4,
+        "ecmwf_ifs": 6.6
+      },
+      "fcst_d5": {
+        "ecmwf_ifs025": 6.1,
+        "icon_seamless": 6.4,
+        "ukmo_seamless": 6.5,
+        "gfs_seamless": 8.3,
+        "gem_seamless": 3.4,
+        "jma_gsm": 5.9,
+        "ecmwf_ifs": 6.1
+      },
+      "fcst_p1": {
+        "ecmwf_ifs025": 0.0,
+        "icon_seamless": 0.0,
+        "ukmo_seamless": 0.0,
+        "meteofrance_arpege_world": 0.0,
+        "gfs_seamless": 0.0,
+        "gem_seamless": 0.0,
+        "jma_gsm": 0.0,
+        "cma_grapes_global": 0.0,
+        "ecmwf_ifs": 0.0
+      }
     }
   ],
   "kalman_state": {
@@ -824,10 +1188,10 @@
         "n": 10
       },
       "night": {
-        "x": -0.313,
-        "p": 0.2592,
-        "ts": 1797134400,
-        "n": 6
+        "x": -0.106,
+        "p": 0.1819,
+        "ts": 1797195600,
+        "n": 12
       }
     },
     "mountain": {
@@ -853,10 +1217,10 @@
           "n": 2
         },
         "night": {
-          "x": -0.915,
-          "p": 0.6851,
-          "ts": 1797134400,
-          "n": 1
+          "x": -1.193,
+          "p": 0.5716,
+          "ts": 1797195600,
+          "n": 2
         }
       },
       "OINN": {
@@ -867,10 +1231,10 @@
           "n": 2
         },
         "night": {
-          "x": -0.679,
-          "p": 0.6851,
-          "ts": 1797134400,
-          "n": 1
+          "x": -0.877,
+          "p": 0.5716,
+          "ts": 1797195600,
+          "n": 2
         }
       },
       "OIGG": {
@@ -881,10 +1245,10 @@
           "n": 3
         },
         "night": {
-          "x": 0.547,
-          "p": 0.6851,
-          "ts": 1797134400,
-          "n": 1
+          "x": 0.73,
+          "p": 0.5716,
+          "ts": 1797195600,
+          "n": 2
         }
       },
       "OING": {
@@ -895,10 +1259,10 @@
           "n": 2
         },
         "night": {
-          "x": -0.705,
-          "p": 0.6851,
-          "ts": 1797134400,
-          "n": 1
+          "x": -0.727,
+          "p": 0.5716,
+          "ts": 1797195600,
+          "n": 2
         }
       },
       "40718": {
@@ -909,10 +1273,10 @@
           "n": 1
         },
         "night": {
-          "x": 1.282,
-          "p": 0.6851,
-          "ts": 1797130800,
-          "n": 1
+          "x": 1.689,
+          "p": 0.575,
+          "ts": 1797195600,
+          "n": 2
         }
       },
       "40736": {
@@ -923,10 +1287,10 @@
           "n": 1
         },
         "night": {
-          "x": -0.313,
-          "p": 0.6851,
-          "ts": 1797130800,
-          "n": 1
+          "x": -0.043,
+          "p": 0.575,
+          "ts": 1797195600,
+          "n": 2
         }
       },
       "40737": {
@@ -937,10 +1301,10 @@
           "n": 1
         },
         "night": {
-          "x": -0.75,
-          "p": 0.6851,
-          "ts": 1797130800,
-          "n": 1
+          "x": -0.777,
+          "p": 0.575,
+          "ts": 1797195600,
+          "n": 2
         }
       }
     }
@@ -950,33 +1314,33 @@
       "name_fa": "بندرانزلی",
       "elev": -24,
       "bucket": "coast",
-      "obs_ts": 1797130800,
-      "obs_utc": "2026-12-13T03:00Z",
-      "temp": 8.5,
-      "dew": 6.2,
-      "rh": 85,
+      "obs_ts": 1797195600,
+      "obs_utc": "2026-12-13T21:00Z",
+      "temp": 10.0,
+      "dew": 9.3,
+      "rh": 95,
       "wet": false
     },
     "40736": {
       "name_fa": "بابلسر",
       "elev": -21,
       "bucket": "coast",
-      "obs_ts": 1797130800,
-      "obs_utc": "2026-12-13T03:00Z",
-      "temp": 4.6,
-      "dew": 2.8,
-      "rh": 88,
+      "obs_ts": 1797195600,
+      "obs_utc": "2026-12-13T21:00Z",
+      "temp": 8.4,
+      "dew": 6.0,
+      "rh": 85,
       "wet": false
     },
     "40737": {
       "name_fa": "قراخیل",
       "elev": 15,
       "bucket": "coast",
-      "obs_ts": 1797130800,
-      "obs_utc": "2026-12-13T03:00Z",
-      "temp": 0.0,
-      "dew": -0.8,
-      "rh": 94,
+      "obs_ts": 1797195600,
+      "obs_utc": "2026-12-13T21:00Z",
+      "temp": 4.8,
+      "dew": 3.1,
+      "rh": 89,
       "wet": false
     }
   }
