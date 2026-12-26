@@ -1475,6 +1475,193 @@ body.desk .nr-chat{
 }
 .nr-mic.rec{background:rgba(239,83,80,.28);border-color:#ff7b78;color:#fff;animation:nrPulse .8s infinite}
 
+
+/* ═══════════ v5.2.0-snow: تب مستقل «برف و سرسره جمعه» (ایزوله از موتور کالیبراسیون) ═══════════ */
+@media (max-width:430px){
+  .bnav{padding:0 6px calc(8px + env(safe-area-inset-bottom))}
+  .bnav .in{gap:2px;padding:6px 4px}
+  .btab{font-size:10.5px;padding:6px 1px 5px;gap:2px}
+  .btab svg{width:19px;height:19px}
+}
+@media (max-width:1240px){
+  body.desk .dtab{padding:7px 9px;font-size:12.5px;gap:5px}
+  body.desk .loc-btn{flex:0 1 195px;min-width:150px}
+}
+
+.sn-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.sn-head h2{font-size:17px;font-weight:900;display:flex;align-items:center;gap:7px;color:#eef6ff}
+.sn-head .sn-sub{font-size:11.5px;color:var(--mut);margin-top:3px;line-height:1.6}
+.sn-bar-top{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:11px;align-items:center}
+.sn-sel-wrap{flex:1;min-width:195px;position:relative}
+.sn-sel{
+  width:100%;min-height:44px;padding:9px 13px;border-radius:14px;
+  background:rgba(13,24,46,.82);border:1px solid rgba(110,195,255,.30);
+  color:#f2f7fd;font-family:inherit;font-size:13px;font-weight:800;outline:none;cursor:pointer;
+}
+.sn-sel optgroup{background:#0f1b32;color:#8fdcff;font-weight:800}
+.sn-sel option{background:#12203a;color:#f2f7fd;font-weight:700}
+.sn-btn{
+  min-height:42px;padding:8px 12px;border-radius:13px;border:1px solid var(--glass-bd);
+  background:rgba(255,255,255,.07);color:#e6f1ff;font-family:inherit;font-size:12px;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+  transition:transform .15s,background .18s,border-color .18s;
+}
+.sn-btn:hover{background:rgba(88,183,245,.18);border-color:rgba(110,195,255,.42)}
+.sn-btn:active{transform:scale(.96)}
+.sn-btn.pri{background:linear-gradient(135deg,rgba(88,183,245,.30),rgba(139,123,247,.26));border-color:rgba(110,195,255,.45);color:#fff}
+.sn-btn.ok{background:linear-gradient(135deg,rgba(46,158,91,.30),rgba(61,220,132,.18));border-color:rgba(61,220,132,.42);color:#d7ffea}
+.sn-btn.on{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(88,183,245,.28)}
+.sn-btn:disabled{opacity:.48;cursor:not-allowed}
+
+.sn-fri-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+.sn-pill{
+  min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--mut);font-family:inherit;font-size:11.5px;font-weight:800;
+  cursor:pointer;transition:all .16s;white-space:nowrap;
+}
+.sn-pill.on{background:rgba(88,183,245,.22);border-color:rgba(110,195,255,.52);color:#fff}
+.sn-pill:disabled{opacity:.42;cursor:not-allowed}
+.sn-lead-tag{margin-inline-start:auto;font-size:11px;font-weight:700;color:#a9c4e6;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);padding:4px 10px;border-radius:99px}
+
+/* فرم افزودن نقطه دلخواه */
+.sn-drawer{
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(10,18,34,.88));
+  border:1px solid rgba(110,195,255,.30);border-radius:18px;padding:13px;margin-bottom:12px;
+  display:none;animation:fadeUp .22s ease both;
+}
+.sn-drawer.open{display:block}
+.sn-drawer h3{font-size:13.5px;font-weight:800;margin-bottom:8px;color:#e5f2ff}
+.sn-form-grid{display:grid;grid-template-columns:1fr;gap:8px}
+body.desk .sn-form-grid{grid-template-columns:1.2fr 1fr 1fr}
+.sn-inp{
+  width:100%;min-height:40px;padding:8px 11px;border-radius:11px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line2);color:#fff;
+  font-family:inherit;font-size:12.5px;font-weight:600;outline:none;
+}
+.sn-inp:focus{border-color:var(--ac)}
+.sn-inp.ltr{direction:ltr;text-align:left}
+.sn-drawer-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;align-items:center}
+.sn-saved-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line)}
+.sn-saved-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:10px;
+  background:rgba(88,183,245,.12);border:1px solid rgba(88,183,245,.26);font-size:11.5px;font-weight:700;color:#dceeff}
+.sn-saved-chip button{background:none;border:none;color:#ff8a87;font-size:13px;cursor:pointer;padding:0 2px;min-height:22px}
+
+/* کارت هیرو برف و سرسره */
+.sn-hero{
+  background:radial-gradient(110% 85% at 80% 0%,rgba(120,210,255,.18),transparent 62%),
+             linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 50%,rgba(6,12,24,.10)),var(--glass);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid rgba(128,208,255,.28);border-radius:22px;padding:16px;margin-bottom:12px;
+  box-shadow:var(--glass-top),var(--glass-sh);
+}
+.sn-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sn-spot-title{font-size:18px;font-weight:900;color:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sn-spot-meta{font-size:11.5px;color:#b4cbe6;margin-top:4px;line-height:1.7}
+.sn-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:9px;white-space:nowrap}
+.sn-tag.ok{background:rgba(61,220,132,.18);color:#7cf0b0;border:1px solid rgba(61,220,132,.36)}
+.sn-tag.warn{background:rgba(255,179,0,.18);color:#ffd56b;border:1px solid rgba(255,179,0,.38)}
+.sn-tag.bad{background:rgba(239,83,80,.20);color:#ff9491;border:1px solid rgba(239,83,80,.42)}
+.sn-tag.ice{background:rgba(127,212,255,.16);color:#bde9ff;border:1px solid rgba(127,212,255,.35)}
+.sn-tag.star{background:rgba(255,209,102,.16);color:#ffe08a;border:1px solid rgba(255,209,102,.32)}
+
+.sn-depth-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:14px 0 8px;flex-wrap:wrap}
+.sn-depth-big{display:flex;align-items:baseline;gap:6px}
+.sn-depth-big .num{font-size:54px;font-weight:900;line-height:1;color:#fff;letter-spacing:-1px;text-shadow:0 6px 24px rgba(127,212,255,.32)}
+.sn-depth-big .unit{font-size:16px;font-weight:800;color:#9fd8ff}
+.sn-depth-rng{font-size:11.5px;color:#b8cde6;margin-top:4px}
+.sn-gauges{display:flex;gap:8px;flex-wrap:wrap}
+.sn-gbox{background:rgba(8,16,32,.56);border:1px solid var(--line);border-radius:14px;padding:8px 11px;min-width:86px;text-align:center}
+.sn-gbox .gv{font-size:19px;font-weight:900;line-height:1.1}
+.sn-gbox .gk{font-size:10.5px;color:var(--mut);margin-top:3px}
+
+/* نوار پیشرفت عمق برف با خط نشانگر ۶۰ سانت */
+.sn-meter{position:relative;margin:10px 0 12px;padding-top:16px}
+.sn-meter-trk{height:11px;border-radius:99px;background:rgba(255,255,255,.11);position:relative;overflow:hidden}
+.sn-meter-fill{height:100%;border-radius:99px;transition:width .55s cubic-bezier(.22,1,.36,1)}
+.sn-meter-60{position:absolute;top:12px;bottom:-3px;width:2px;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.9);z-index:2}
+.sn-meter-60lbl{position:absolute;top:0;transform:translateX(50%);font-size:10px;font-weight:800;color:#ffe299;white-space:nowrap}
+.sn-meter-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--mut2);margin-top:4px}
+
+.sn-verdict-box{
+  background:rgba(7,15,30,.52);border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;font-size:12.5px;line-height:1.85;color:#e2effd;margin-bottom:11px;
+}
+.sn-actions{display:flex;flex-wrap:wrap;gap:7px}
+
+/* ۴ کارت بازه زمانی جمعه */
+.sn-phases{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:12px}
+body.desk .sn-phases{grid-template-columns:1fr 1fr;gap:14px}
+.sn-ph{
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 50%,rgba(6,12,24,.08)),var(--glass);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--glass-bd);border-radius:18px;padding:12px 13px;box-shadow:var(--glass-top),var(--glass-sh);
+}
+.sn-ph.hl{border-color:rgba(110,195,255,.46);background:linear-gradient(135deg,rgba(88,183,245,.14),rgba(13,24,46,.76))}
+.sn-ph-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.sn-ph-tm{font-size:11.5px;font-weight:800;color:#8fdcff;background:rgba(88,183,245,.13);padding:2px 8px;border-radius:8px;direction:ltr;unicode-bidi:isolate}
+.sn-ph-tt{font-size:13.5px;font-weight:900;color:#fff}
+.sn-ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:7px 0}
+.sn-ph-m{background:rgba(8,15,28,.5);border:1px solid var(--line);border-radius:11px;padding:6px 5px;text-align:center}
+.sn-ph-m .v{font-size:13.5px;font-weight:800;color:#f3f8ff}
+.sn-ph-m .v.ltr{direction:ltr;unicode-bidi:isolate}
+.sn-ph-m .k{font-size:10px;color:var(--mut);margin-top:2px}
+.sn-ph-tx{font-size:11.5px;color:#c7daf0;line-height:1.75}
+
+/* روند طول هفته */
+.sn-hstrip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;-ms-overflow-style:none;scrollbar-width:none}
+.sn-hstrip::-webkit-scrollbar{display:none}
+.sn-wday{
+  min-width:96px;flex:1;background:rgba(10,19,36,.68);border:1px solid var(--line);
+  border-radius:15px;padding:9px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.sn-wday.fri{border-color:rgba(88,183,245,.62);background:linear-gradient(180deg,rgba(88,183,245,.20),rgba(12,22,42,.82))}
+.sn-wday.ros{border-color:rgba(239,83,80,.48)}
+.sn-wday .wd{font-size:12px;font-weight:800;color:#fff}
+.sn-wday .jd{font-size:10.5px;color:var(--mut)}
+.sn-wday .ic svg{width:34px;height:34px}
+.sn-wday .tm{font-size:12px;font-weight:800;direction:ltr;unicode-bidi:isolate}
+.sn-wday .snw{font-size:11px;font-weight:800;color:#b8ebff}
+.sn-wday .rn{font-size:10.5px;font-weight:700;color:#ffd166}
+.sn-wday .tag{font-size:9.5px;font-weight:800;padding:1.5px 6px;border-radius:7px}
+
+/* جدول توافق مدل‌ها */
+.sn-lower-grid{display:block}
+body.desk .sn-lower-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:start}
+.sn-mchips{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:9px}
+body.desk .sn-mchips{grid-template-columns:repeat(3,1fr)}
+.sn-mc{background:rgba(8,15,28,.55);border:1px solid var(--line);border-radius:12px;padding:7px 9px}
+.sn-mc .nm{font-size:11.5px;font-weight:800;color:#9fdcff;display:flex;justify-content:space-between}
+.sn-mc .sb{font-size:10.5px;color:var(--mut);margin-top:3px;direction:ltr;unicode-bidi:isolate;text-align:right}
+
+/* حالت مقایسه همه لوکیشن‌ها */
+.sn-cmp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sn-cmp-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+.sn-prog{background:var(--glass);border:1px solid var(--glass-bd);border-radius:14px;padding:11px 13px;margin-bottom:11px}
+.sn-prog-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:7px}
+.sn-prog-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--vio));transition:width .25s}
+.sn-cmp-list{display:flex;flex-direction:column;gap:8px}
+.sn-cmp-row{
+  display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(6,12,24,.1)),var(--glass);
+  border:1px solid var(--glass-bd);border-radius:16px;padding:11px 12px;cursor:pointer;
+  transition:transform .15s,border-color .18s;
+}
+.sn-cmp-row:hover{border-color:rgba(110,195,255,.45);transform:translateY(-1px)}
+.sn-cmp-row:active{transform:scale(.98)}
+.sn-rank{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:900;
+  background:rgba(255,255,255,.08);color:#d7e7fb}
+.sn-rank.top{background:linear-gradient(135deg,#ffd166,#ff9f43);color:#131b2e}
+.sn-cmp-nm{font-size:13.5px;font-weight:800;color:#fff;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.sn-cmp-sb{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.6}
+.sn-cmp-rt{text-align:end;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.sn-cmp-dp{font-size:17px;font-weight:900;color:#fff}
+.sn-cmp-dp small{font-size:11px;color:#9fd8ff;font-weight:700}
+
+.sn-loading{background:var(--glass);border:1px solid var(--glass-bd);border-radius:20px;padding:30px 18px;text-align:center;color:#cfe2fb;font-size:13px;line-height:2}
+.sn-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:var(--ac);margin:0 auto 12px;animation:rot .9s linear infinite}
+.sn-err{background:rgba(239,83,80,.12);border:1px solid rgba(239,83,80,.36);border-radius:16px;padding:14px;color:#ffb4b2;font-size:12.5px;line-height:1.9;text-align:center}
+
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <script type="application/ld+json">
@@ -1501,6 +1688,7 @@ body.desk .nr-chat{
       <button class="dtab on" data-p="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19v-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>خانه</button>
       <button class="dtab" data-p="days"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3.5v3M16 3.5v3M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg>روزها</button>
       <button class="dtab" data-p="details"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19h16M6 16v-4M10 16V7M14 16v-6M18 16v-9"/></g></svg>جزئیات</button>
+      <button class="dtab" data-p="snow"><svg viewBox="0 0 24 24"><path d="M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2L4.2 16.8M9.5 4.8L12 7.2l2.5-2.4M9.5 19.2L12 16.8l2.5 2.4M5 10.6l3 .6-1.2 2.8M19 10.6l-3 .6 1.2 2.8" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>برف</button>
       <button class="dtab" data-p="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.7"/></svg>نقشه</button>
       <button class="dtab" data-p="astro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M17 4.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></svg>نجوم</button>
       <button class="dtab" data-p="health"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-7.5-10A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 3c0 5.2-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>سلامت</button>
@@ -1537,6 +1725,7 @@ body.desk .nr-chat{
   <div class="page on" id="pg-home"></div>
   <div class="page" id="pg-days"></div>
   <div class="page" id="pg-details"></div>
+  <div class="page" id="pg-snow"></div>
   <div class="page" id="pg-map"></div>
   <div class="page" id="pg-astro"></div>
   <div class="page" id="pg-health"></div>
@@ -1546,6 +1735,7 @@ body.desk .nr-chat{
   <button class="btab on" data-p="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-4v6H5.5A1.5 1.5 0 0 1 4 19v-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>خانه</button>
   <button class="btab" data-p="days"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 3.5v3M16 3.5v3M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg>روزها</button>
   <button class="btab" data-p="details"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 19h16M6 16v-4M10 16V7M14 16v-6M18 16v-9"/></g></svg>جزئیات</button>
+  <button class="btab" data-p="snow"><svg viewBox="0 0 24 24"><path d="M12 2.5v19M4.2 7.2l15.6 9.6M19.8 7.2L4.2 16.8M9.5 4.8L12 7.2l2.5-2.4M9.5 19.2L12 16.8l2.5 2.4M5 10.6l3 .6-1.2 2.8M19 10.6l-3 .6 1.2 2.8" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>برف</button>
   <button class="btab" data-p="map"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" stroke="currentColor" stroke-width="1.7"/></svg>نقشه</button>
   <button class="btab" data-p="astro"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M17 4.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/></svg>نجوم</button>
   <button class="btab" data-p="health"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.8-7.5-10A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 3c0 5.2-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>سلامت</button>
@@ -7844,6 +8034,7 @@ function renderHealth(){
 
 /* ═══════════ ناوبری و نوار بالا ═══════════ */
 function goPage(p, slideDir){
+  if (ST.page === 'snow' && p !== 'snow' && typeof SNOW_LAB !== 'undefined') SNOW_LAB.leave();
   if (ST.page === 'map' && p !== 'map'){
     if (window.__mapUnbind) window.__mapUnbind();
     if (MAP.tileTimer){ clearTimeout(MAP.tileTimer); MAP.tileTimer = null; }
@@ -7865,6 +8056,8 @@ function goPage(p, slideDir){
   if (p === 'health') renderHealth();
   if (p === 'astro') renderAstro();
   if (p === 'map') renderMap();
+  if (p === 'snow' && typeof SNOW_LAB !== 'undefined') SNOW_LAB.open();
+  if (p === 'home' && !ST.data && $('welcome')) $('welcome').style.display = 'flex';
   window.scrollTo({top: 0});
   if (typeof NARUTO !== 'undefined' && NARUTO && NARUTO.onPageChange) NARUTO.onPageChange();
 }
@@ -8585,6 +8778,7 @@ function renderAll(){
   if (ST.page === 'health') renderHealth();
   if (ST.page === 'map') renderMap();
   if (ST.page === 'astro') renderAstro();
+  if (ST.page === 'snow' && typeof SNOW_LAB !== 'undefined') SNOW_LAB.render(true);
   applySky();
   if (typeof NARUTO !== 'undefined' && NARUTO) NARUTO.syncWeather();
 }
@@ -8994,12 +9188,12 @@ async function boot(){
 
 /* ═══ v4.9: سوایپ افقی برای جابه‌جایی بین تب‌ها (به‌جای تعویض مکان) ═══ */
 (function(){
-  const TABS = ['home', 'days', 'details', 'map', 'astro', 'health'];
+  const TABS = ['home', 'days', 'details', 'snow', 'map', 'astro', 'health'];
   let sx = null, sy = null, swiping = false, blocked = false;
   document.addEventListener('touchstart', e => {
     if (e.touches.length !== 1){ sx = null; return; }
     const el = e.target;
-    blocked = !!(el && el.closest && el.closest('.mgscroll, .hstrip, .mtx, .mapview, .nr-actor, .nr-chat, .nr-chips, input, .rsl, select, textarea'));
+    blocked = !!(el && el.closest && el.closest('.mgscroll, .hstrip, .sn-hstrip, .mtx, .mapview, .nr-actor, .nr-chat, .nr-chips, input, .rsl, select, textarea'));
     if (blocked){ sx = null; return; }
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = false;
   }, {passive: true});
@@ -10014,7 +10208,1519 @@ const NARUTO = (() => {
   return { init, mount, openChat, closeChat, isOpen: () => open, syncWeather, applyVis, ask, onPageChange };
 })();
 
-window.addEventListener('DOMContentLoaded', () => { boot(); NARUTO.init(); });
+
+/* ═══════════ v5.2.0: ماژول مستقل «برف و سرسره جمعه» (SNOW_LAB) — ایزوله از کالیبراسیون زنده ═══════════ */
+const SNOW_LAB = (function(){
+  const LS_CUSTOM = 'nw_snow_custom_v1';
+  const LS_LAST   = 'nw_snow_last_v1';
+  const TARGET_CM = 60;
+  const CACHE_TTL = 20 * 60 * 1000;
+
+  const CORRIDORS = {
+    javaherdeh: {id:'javaherdeh', name:'جواهرده و ارتفاعات رامسر', short:'جواهرده',
+      roadName:'جاده و گردنهٔ جواهرده', roadLat:36.8615, roadLon:50.5250, roadElev:1650},
+    dalkhani:   {id:'dalkhani', name:'دالخانی و ییلاقات اطراف', short:'دالخانی',
+      roadName:'جادهٔ جنگلی دالخانی تا جنت‌رودبار', roadLat:36.8050, roadLon:50.6550, roadElev:1450},
+    dohezar:    {id:'dohezar', name:'دوهزار و روستاهای اطراف', short:'دوهزار',
+      roadName:'جادهٔ دوهزار تا عسل‌محله', roadLat:36.6650, roadLon:50.7280, roadElev:1550},
+    sehezar:    {id:'sehezar', name:'سه‌هزار و روستاهای اطراف', short:'سه‌هزار',
+      roadName:'جادهٔ سه‌هزار تا درجان و مران', roadLat:36.5750, roadLon:50.8480, roadElev:1680},
+    custom:     {id:'custom', name:'نقاط دلخواه شما', short:'دلخواه',
+      roadName:'جادهٔ دسترسی محلی', roadLat:null, roadLon:null, roadElev:null}
+  };
+
+  const ASPECTS = {
+    open_sun:    {label:'دامنهٔ باز و آفتاب‌گیر', melt:1.22},
+    semi_sun:    {label:'دامنهٔ باز و نیمه‌آفتاب‌گیر', melt:1.00},
+    forest_sun:  {label:'دامنهٔ باز و جنگلی / آفتاب‌گیر', melt:0.86},
+    north_shade: {label:'دامنهٔ شمالی / سایه‌گیر', melt:0.65}
+  };
+
+  /* ۸ مختصات دقیق گروه + روستاها و ییلاقات بالای ۱۸۰۰ متر در ۴ محور */
+  const PRESET_SPOTS = [
+    /* محور جواهرده و ارتفاعات رامسر */
+    {id:'mirzaei',   name:'میرزایی سرا',                   corridor:'javaherdeh', lat:36.844189, lon:50.451452, estElev:2220, aspect:'open_sun',   userSpot:true},
+    {id:'lisara',    name:'لی سرا',                        corridor:'javaherdeh', lat:36.841116, lon:50.456881, estElev:2180, aspect:'semi_sun',   userSpot:true},
+    {id:'vazhak',    name:'وژک',                           corridor:'javaherdeh', lat:36.866904, lon:50.475420, estElev:2100, aspect:'open_sun',   userSpot:true},
+    {id:'chabok',    name:'چابک',                          corridor:'javaherdeh', lat:36.804171, lon:50.491827, estElev:2280, aspect:'open_sun',   userSpot:true},
+    {id:'chalesar',  name:'چاله سر',                       corridor:'javaherdeh', lat:36.889055, lon:50.536323, estElev:1850, aspect:'forest_sun', userSpot:true},
+    {id:'giavar',    name:'گیاور',                         corridor:'javaherdeh', lat:36.901010, lon:50.465048, estElev:1920, aspect:'forest_sun', userSpot:true},
+    {id:'javaherdeh',name:'جواهرده (بالامحله)',            corridor:'javaherdeh', lat:36.8548,   lon:50.4694,   estElev:1950, aspect:'open_sun'},
+    {id:'lapasar',   name:'لپاسر (ییلاق بالادست)',         corridor:'javaherdeh', lat:36.8350,   lon:50.4150,   estElev:2750, aspect:'open_sun'},
+    {id:'samamus_b', name:'بام جواهرده / دامنه سماموس',   corridor:'javaherdeh', lat:36.8460,   lon:50.4220,   estElev:2600, aspect:'open_sun'},
+    {id:'siahkale',  name:'سیاه‌کله‌بن (بالادست جواهرده)', corridor:'javaherdeh', lat:36.8260,   lon:50.4660,   estElev:2150, aspect:'semi_sun'},
+
+    /* محور دالخانی و ییلاقات اطراف (≥ ۱۸۰۰ متر) */
+    {id:'garasma',   name:'گرسماسر',                       corridor:'dalkhani',   lat:36.7795,   lon:50.6515,   estElev:2050, aspect:'open_sun'},
+    {id:'chak_dl',   name:'چاک (ییلاق دالخانی بالا)',      corridor:'dalkhani',   lat:36.7520,   lon:50.6250,   estElev:1950, aspect:'open_sun'},
+    {id:'ekrasar',   name:'اکراسر (بالادست جنت‌رودبار)',   corridor:'dalkhani',   lat:36.7485,   lon:50.6780,   estElev:1900, aspect:'semi_sun'},
+    {id:'namakdr',   name:'نمکدره (ییلاقات جنت‌رودبار)',   corridor:'dalkhani',   lat:36.7620,   lon:50.6950,   estElev:1850, aspect:'forest_sun'},
+    {id:'halook',    name:'هلوکله (ییلاق دالخانی)',        corridor:'dalkhani',   lat:36.7360,   lon:50.6420,   estElev:2100, aspect:'open_sun'},
+
+    /* محور دوهزار و روستاهای اطراف (≥ ۱۸۰۰ متر) */
+    {id:'kolchal',   name:'کل چال',                        corridor:'dohezar',    lat:36.655722, lon:50.713957, estElev:2050, aspect:'open_sun',   userSpot:true},
+    {id:'asal',      name:'عسل‌محله (دوهزار)',             corridor:'dohezar',    lat:36.6530,   lon:50.7320,   estElev:1850, aspect:'semi_sun'},
+    {id:'daryasar',  name:'دشت دریاسر (دوهزار)',           corridor:'dohezar',    lat:36.6125,   lon:50.7030,   estElev:2050, aspect:'open_sun'},
+    {id:'eshkor',    name:'اشکورمحله (بالادست دوهزار)',    corridor:'dohezar',    lat:36.6380,   lon:50.7180,   estElev:2000, aspect:'open_sun'},
+    {id:'sialan',    name:'دامنه سیالان (گوسفندسرا)',      corridor:'dohezar',    lat:36.5780,   lon:50.7110,   estElev:2850, aspect:'open_sun'},
+
+    /* محور سه‌هزار و روستاهای اطراف (≥ ۱۸۰۰ متر) */
+    {id:'arood',     name:'آرود',                          corridor:'sehezar',    lat:36.501329, lon:50.878066, estElev:2350, aspect:'open_sun',   userSpot:true},
+    {id:'maran',     name:'مران (سه‌هزار)',                corridor:'sehezar',    lat:36.5560,   lon:50.8480,   estElev:1880, aspect:'semi_sun'},
+    {id:'darjan',    name:'درجان (سه‌هزار)',               corridor:'sehezar',    lat:36.5440,   lon:50.8610,   estElev:1920, aspect:'open_sun'},
+    {id:'yooj',      name:'یوج (سه‌هزار)',                 corridor:'sehezar',    lat:36.5290,   lon:50.8820,   estElev:2100, aspect:'open_sun'},
+    {id:'barseh',    name:'برسه (سه‌هزار)',                corridor:'sehezar',    lat:36.5180,   lon:50.8960,   estElev:2150, aspect:'open_sun'},
+    {id:'mianrood',  name:'میانرود / بالادست فلکده',       corridor:'sehezar',    lat:36.5350,   lon:50.8220,   estElev:1850, aspect:'forest_sun'}
+  ];
+
+  const SNOW_MODELS = [
+    {id:'ecmwf_ifs', code:'ECMWF', w:2.25},
+    {id:'ecmwf_aifs025', code:'AIFS', w:0.95},
+    {id:'icon_seamless', code:'ICON', w:2.10},
+    {id:'ukmo_seamless', code:'UKMO', w:1.75},
+    {id:'meteofrance_arpege_world', code:'ARPEGE', w:1.45},
+    {id:'gfs_seamless', code:'GFS', w:1.40},
+    {id:'gem_seamless', code:'GEM', w:1.60}
+  ];
+
+  const S = {
+    inited: false,
+    spotId: 'mirzaei',
+    friIdx: 0,           /* 0 = جمعه پیش رو، 1 = جمعه بعدی */
+    compareMode: false,  /* دیفالت خاموش (نمای خلوت تک‌لوکیشن) */
+    cmpFilter: 'all',
+    drawerOpen: false,
+    loading: false,
+    error: null,
+    cmpLoading: false,
+    cmpDone: 0,
+    cmpTotal: 0,
+    reqId: 0,
+    cmpReqId: 0,
+    singleAC: null,
+    cmpAC: null,
+    cache: Object.create(null),
+    mmCache: Object.create(null),
+    roadCache: Object.create(null)
+  };
+
+  function normDigits(str){
+    return String(str == null ? '' : str)
+      .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/٫/g, '.')
+      .replace(/[−–—]/g, '-')
+      .replace(/[،؛]/g, ',');
+  }
+
+  function loadCustomSpots(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(LS_CUSTOM) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(x => x && x.id && x.name && Number.isFinite(x.lat) && Number.isFinite(x.lon))
+        .map(x => ({
+          id: String(x.id),
+          name: String(x.name).slice(0, 48),
+          corridor: CORRIDORS[x.corridor] ? x.corridor : 'custom',
+          lat: +Number(x.lat).toFixed(6),
+          lon: +Number(x.lon).toFixed(6),
+          estElev: Number.isFinite(x.estElev) ? Math.round(x.estElev) : null,
+          aspect: ASPECTS[x.aspect] ? x.aspect : 'open_sun',
+          custom: true
+        }));
+    } catch (e){ return []; }
+  }
+
+  function saveCustomSpots(arr){
+    try { localStorage.setItem(LS_CUSTOM, JSON.stringify(arr)); } catch (e){}
+  }
+
+  function allSpots(){
+    return PRESET_SPOTS.concat(loadCustomSpots());
+  }
+
+  function getSpot(id){
+    const list = allSpots();
+    return list.find(s => s.id === id) || list[0];
+  }
+
+  function nearestCorridorFor(spot){
+    if (spot && spot.corridor && spot.corridor !== 'custom' && CORRIDORS[spot.corridor]) return CORRIDORS[spot.corridor];
+    let best = null, bestKm = 9999;
+    ['javaherdeh', 'dalkhani', 'dohezar', 'sehezar'].forEach(k => {
+      const c = CORRIDORS[k];
+      const d = Math.hypot((spot.lat - c.roadLat) * 111, (spot.lon - c.roadLon) * 89);
+      if (d < bestKm){ bestKm = d; best = c; }
+    });
+    return bestKm <= 20 ? best : null;
+  }
+
+  function getFridays(){
+    const nowM = tehNowMin();
+    const w = wallDate(nowM);
+    const todayUtc = Date.UTC(w.y, w.mo - 1, w.d);
+    /* JS getUTCDay(): 0=Sun, 1=Mon, ..., 5=Fri, 6=Sat */
+    let delta = (5 - w.wd + 7) % 7;
+    if (delta === 0 && w.h >= 17) delta = 7;
+    const makeFri = (off) => {
+      const dt = new Date(todayUtc + off * 86400000);
+      const y = dt.getUTCFullYear(), mo = dt.getUTCMonth() + 1, d = dt.getUTCDate();
+      const iso = y + '-' + ('0' + mo).slice(-2) + '-' + ('0' + d).slice(-2);
+      const [jy, jm, jd] = g2j(y, mo, d);
+      return {
+        offset: off,
+        iso: iso,
+        jalali: fa(jd) + ' ' + MONTH_FA[jm],
+        jalaliFull: 'جمعه ' + fa(jd) + ' ' + MONTH_FA[jm] + ' ' + fa(jy),
+        inRange: off <= 13
+      };
+    };
+    return [makeFri(delta), makeFri(delta + 7)];
+  }
+
+  function getActiveFriday(){
+    const fs = getFridays();
+    if (S.friIdx === 1 && fs[1].inRange) return fs[1];
+    S.friIdx = 0;
+    return fs[0];
+  }
+
+  /* درخواست امن JSON با AbortController، timeout، یک تلاش مجدد روی 429/5xx و پاک‌سازی کامل */
+  async function snFetchJSON(url, parentSignal, timeoutMs = 14000){
+    let lastErr = new Error('خطا در دریافت داده');
+    for (let attempt = 0; attempt < 2; attempt++){
+      if (parentSignal && parentSignal.aborted) throw new DOMException('Aborted', 'AbortError');
+      const ac = new AbortController();
+      let timedOut = false;
+      const onParentAbort = () => ac.abort();
+      if (parentSignal) parentSignal.addEventListener('abort', onParentAbort, {once: true});
+      const tid = setTimeout(() => { timedOut = true; ac.abort(); }, timeoutMs);
+      try {
+        const r = await fetch(url, {signal: ac.signal});
+        if ((r.status === 429 || r.status >= 500) && attempt === 0){
+          lastErr = new Error('HTTP ' + r.status);
+          clearTimeout(tid);
+          if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+          await new Promise((res, rej) => {
+            let onAb = null;
+            const wt = setTimeout(() => {
+              if (parentSignal && onAb) parentSignal.removeEventListener('abort', onAb);
+              res();
+            }, 1100);
+            if (parentSignal){
+              onAb = () => { clearTimeout(wt); rej(new DOMException('Aborted', 'AbortError')); };
+              parentSignal.addEventListener('abort', onAb, {once: true});
+            }
+          });
+          continue;
+        }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return await r.json();
+      } catch (e){
+        if (parentSignal && parentSignal.aborted) throw e;
+        lastErr = timedOut ? new Error('زمان پاسخ‌دهی سرور تمام شد') : e;
+        if (attempt === 1) throw lastErr;
+      } finally {
+        clearTimeout(tid);
+        if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+      }
+    }
+    throw lastErr;
+  }
+
+  function hourlyUrl(points, pastDays){
+    const lats = points.map(p => p.lat.toFixed(5)).join(',');
+    const lons = points.map(p => p.lon.toFixed(5)).join(',');
+    const vars = [
+      'temperature_2m', 'relative_humidity_2m', 'apparent_temperature',
+      'precipitation', 'rain', 'snowfall', 'snow_depth', 'weather_code',
+      'cloud_cover', 'wind_speed_10m', 'wind_gusts_10m', 'visibility',
+      'freezing_level_height', 'shortwave_radiation'
+    ].join(',');
+    return 'https://api.open-meteo.com/v1/forecast'
+      + '?latitude=' + lats
+      + '&longitude=' + lons
+      + '&hourly=' + vars
+      + '&past_days=' + pastDays
+      + '&forecast_days=14'
+      + '&timezone=Asia%2FTehran'
+      + '&wind_speed_unit=ms';
+  }
+
+  async function fetchHourlyBatch(points, pastDays, signal){
+    if (!points.length) return [];
+    try {
+      const j = await snFetchJSON(hourlyUrl(points, pastDays), signal, 15000);
+      const arr = Array.isArray(j) ? j : [j];
+      if (arr.length === points.length) return arr;
+    } catch (e){
+      if (e && e.name === 'AbortError') throw e;
+    }
+    const out = [];
+    for (let i = 0; i < points.length; i++){
+      try {
+        const one = await snFetchJSON(hourlyUrl([points[i]], pastDays), signal, 12000);
+        out.push(Array.isArray(one) ? one[0] : one);
+      } catch (e){
+        if (e && e.name === 'AbortError') throw e;
+        out.push(null);
+      }
+    }
+    return out;
+  }
+
+  async function fetchMultiModel(spot, signal){
+    const now = Date.now();
+    const cached = S.mmCache[spot.id];
+    if (cached && (now - cached.ts) < CACHE_TTL) return cached.models;
+
+    const buildUrl = (mIds, days) => 'https://api.open-meteo.com/v1/forecast'
+      + '?latitude=' + spot.lat.toFixed(5)
+      + '&longitude=' + spot.lon.toFixed(5)
+      + '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max'
+      + '&models=' + mIds.join(',')
+      + '&past_days=2&forecast_days=' + days
+      + '&timezone=Asia%2FTehran&wind_speed_unit=ms';
+
+    const parseMulti = (j, mIds) => {
+      if (!j || !j.daily || !Array.isArray(j.daily.time)) return {};
+      const times = j.daily.time;
+      const res = {};
+      const single = mIds.length === 1;
+      mIds.forEach(id => {
+        const pick = (k) => {
+          const direct = j.daily[k + '_' + id];
+          if (Array.isArray(direct)) return direct;
+          if (single && Array.isArray(j.daily[k])) return j.daily[k];
+          return null;
+        };
+        const tmax = pick('temperature_2m_max');
+        const tmin = pick('temperature_2m_min');
+        const prcp = pick('precipitation_sum');
+        const snow = pick('snowfall_sum');
+        const gust = pick('wind_gusts_10m_max');
+        if (tmax || snow || prcp){
+          res[id] = {time: times, tmax: tmax || [], tmin: tmin || [], prcp: prcp || [], snow: snow || [], gust: gust || []};
+        }
+      });
+      return res;
+    };
+
+    const allIds = SNOW_MODELS.map(m => m.id);
+    let parsed = {};
+    try {
+      const j = await snFetchJSON(buildUrl(allIds, 14), signal, 14000);
+      parsed = parseMulti(j, allIds);
+    } catch (e){
+      if (e && e.name === 'AbortError') throw e;
+      const coreIds = ['ecmwf_ifs025', 'icon_seamless', 'gfs_seamless', 'gem_seamless'];
+      try {
+        const j2 = await snFetchJSON(buildUrl(coreIds, 10), signal, 12000);
+        const p2 = parseMulti(j2, coreIds);
+        if (p2.ecmwf_ifs025){ p2.ecmwf_ifs = p2.ecmwf_ifs025; delete p2.ecmwf_ifs025; }
+        parsed = p2;
+      } catch (e2){
+        if (e2 && e2.name === 'AbortError') throw e2;
+        for (let i = 0; i < 4; i++){
+          const mId = allIds[i];
+          try {
+            const j3 = await snFetchJSON(buildUrl([mId], 10), signal, 9000);
+            Object.assign(parsed, parseMulti(j3, [mId]));
+          } catch (e3){
+            if (e3 && e3.name === 'AbortError') throw e3;
+          }
+        }
+      }
+    }
+    S.mmCache[spot.id] = {ts: Date.now(), models: parsed};
+    return parsed;
+  }
+
+  /* ───── موتور فیزیکی تحلیل برف، سرسره و جاده (آستانه ۶۰ سانت) ───── */
+  function safeVal(arr, i){
+    if (!arr || i < 0 || i >= arr.length) return null;
+    const v = arr[i];
+    return (v != null && Number.isFinite(v)) ? v : null;
+  }
+
+  function analyzeSpot(spot, spotRec, roadRec, mmModels, friObj){
+    if (!spotRec || !spotRec.hourly || !Array.isArray(spotRec.hourly.time)) return null;
+    const hr = spotRec.hourly;
+    const times = hr.time;
+    const elev = Number.isFinite(spotRec.elevation) ? Math.round(spotRec.elevation)
+      : (Number.isFinite(spot.estElev) ? spot.estElev : 2000);
+    const aspectInfo = ASPECTS[spot.aspect] || ASPECTS.open_sun;
+    const meltFactor = aspectInfo.melt;
+
+    const prof = (typeof calProfileOf === 'function')
+      ? calProfileOf({lat: spot.lat, lon: spot.lon, elev: elev})
+      : {pMult: 1.02};
+    const pMult = (prof && Number.isFinite(prof.pMult)) ? prof.pMult : 1.02;
+
+    const nowM = tehNowMin();
+    const todayIso = fmtDashDate(nowM);
+    let nowIdx = 0;
+    for (let i = 0; i < times.length; i++){
+      if (omMin(times[i]) <= nowM) nowIdx = i;
+    }
+
+    const friIso = friObj.iso;
+    let friStartIdx = -1, friNoonIdx = -1, friEndIdx = -1;
+    for (let i = 0; i < times.length; i++){
+      const dStr = times[i].slice(0, 10);
+      if (dStr === friIso){
+        if (friStartIdx < 0) friStartIdx = i;
+        const hh = +times[i].slice(11, 13);
+        if (hh === 12) friNoonIdx = i;
+        friEndIdx = i;
+      }
+    }
+    if (friStartIdx < 0) return null;
+    if (friNoonIdx < 0) friNoonIdx = Math.min(friEndIdx, friStartIdx + 12);
+
+    const getModelDepthNear = (centerIdx) => {
+      for (let d = 0; d <= 4; d++){
+        for (const sgn of (d === 0 ? [0] : [-1, 1])){
+          const v = safeVal(hr.snow_depth, centerIdx + sgn * d);
+          if (v != null) return Math.max(0, v * 100);
+        }
+      }
+      return null;
+    };
+
+    const curModelDepth = getModelDepthNear(nowIdx);
+    const friModelDepth = getModelDepthNear(friNoonIdx);
+
+    const startDepth0 = getModelDepthNear(0);
+    let pastSnowCm = 0, pastRainMm = 0;
+    let simPast = startDepth0 != null ? startDepth0 : 0;
+
+    const stepHour = (i, depth, isFuture) => {
+      const T = safeVal(hr.temperature_2m, i);
+      const rh = safeVal(hr.relative_humidity_2m, i);
+      const pr = safeVal(hr.precipitation, i) || 0;
+      const rn = safeVal(hr.rain, i);
+      const sn = safeVal(hr.snowfall, i) || 0;
+      const frz = safeVal(hr.freezing_level_height, i);
+      const rad = safeVal(hr.shortwave_radiation, i) || 0;
+      const tw = (T != null && rh != null && typeof wetBulbTemp === 'function') ? wetBulbTemp(T, rh) : T;
+      const snowLine = frz != null ? (frz - 280) : null;
+
+      let addSnow = 0;
+      let liqRain = 0;
+      const mult = isFuture ? pMult : 1.0;
+
+      if (sn > 0){
+        const ratio = (T != null && T <= -3) ? 1.12 : (T != null && T > 0.5) ? 0.85 : 1.0;
+        addSnow = sn * ratio * mult;
+        liqRain = (rn != null) ? (Math.max(0, rn) * mult) : (Math.max(0, pr - sn / 0.7) * mult);
+      } else if (pr > 0){
+        const isColdSnow = (tw != null && tw <= 0.3) || (snowLine != null && elev >= snowLine + 90 && (T == null || T <= 1.4));
+        if (isColdSnow){
+          addSnow = pr * 0.85 * mult;
+        } else {
+          liqRain = (rn != null) ? (Math.max(0, rn) * mult) : (pr * mult);
+        }
+      }
+
+      let melt = 0;
+      if (T != null && T > 0){
+        melt += (0.042 * T + 0.00050 * Math.max(0, rad)) * meltFactor;
+      }
+      if (liqRain > 0.2 && depth > 1){
+        const rosT = T != null ? Math.max(0, T) : 1.5;
+        melt += liqRain * (0.26 + 0.085 * rosT);
+      }
+      const settle = depth > 5 ? Math.min(0.18, depth * 0.0014) : 0;
+      const nextDepth = Math.max(0, depth + addSnow - melt - settle);
+      return {nextDepth, addSnow, liqRain, melt, T, tw, snowLine};
+    };
+
+    for (let i = 0; i <= nowIdx && i < times.length; i++){
+      const st = stepHour(i, simPast, false);
+      simPast = st.nextDepth;
+      pastSnowCm += st.addSnow;
+      pastRainMm += st.liqRain;
+    }
+
+    let curDepthCm = 0;
+    if (curModelDepth != null){
+      curDepthCm = simPast > curModelDepth + 6 ? (0.62 * curModelDepth + 0.38 * simPast) : curModelDepth;
+    } else {
+      curDepthCm = simPast;
+    }
+
+    let physDepth = curDepthCm;
+    let futureSnowCm = 0, futureRainMm = 0, futureMeltCm = 0;
+    let rosMm72h = 0, fresh48hCm = 0, fresh24hCm = 0;
+    let midweekMeltCm = 0, thuNightMinT = null;
+
+    const friMidnightMin   = omMin(friIso + 'T00:00');
+    const friPlayStartMin  = friMidnightMin + 10.5 * 60;
+    const thuNightStartMin = friMidnightMin - 4 * 60;   /* پنج‌شنبه ۲۰:۰۰ */
+    const friMornEndMin    = friMidnightMin + 7.5 * 60; /* جمعه ۰۷:۳۰ */
+
+    /* مجموع برف مدل اصلی در همان پنجرهٔ تقویمی [امروز..جمعه] برای مقایسهٔ هم‌تراز با چندمدلی */
+    let mainSameWindowSnow = 0;
+    for (let i = 0; i < times.length; i++){
+      const dStr = times[i].slice(0, 10);
+      if (dStr >= todayIso && dStr <= friIso){
+        const sv = safeVal(hr.snowfall, i) || 0;
+        if (sv > 0) mainSameWindowSnow += sv * pMult;
+      }
+    }
+
+    for (let i = Math.max(0, nowIdx + 1); i <= friNoonIdx && i < times.length; i++){
+      const st = stepHour(i, physDepth, true);
+      physDepth = st.nextDepth;
+      futureSnowCm += st.addSnow;
+      futureRainMm += st.liqRain;
+      futureMeltCm += st.melt;
+    }
+
+    for (let i = 0; i <= friNoonIdx && i < times.length; i++){
+      const tm = omMin(times[i]);
+      const hBefore = (friPlayStartMin - tm) / 60;
+      if (hBefore >= 0 && hBefore <= 72){
+        const st = stepHour(i, Math.max(10, physDepth), i > nowIdx);
+        if (st.liqRain > 0.2) rosMm72h += st.liqRain;
+        if (hBefore <= 48) fresh48hCm += st.addSnow;
+        if (hBefore <= 24) fresh24hCm += st.addSnow;
+        if (hBefore >= 10 && hBefore <= 54) midweekMeltCm += st.melt;
+      }
+      if (tm >= thuNightStartMin && tm <= friMornEndMin){
+        const tv = safeVal(hr.temperature_2m, i);
+        if (tv != null && (thuNightMinT == null || tv < thuNightMinT)) thuNightMinT = tv;
+      }
+    }
+
+    const mmInfo = analyzeMultiModel(mmModels, todayIso, friIso, pMult);
+
+    let estDepthCm = (friModelDepth != null) ? (0.55 * physDepth + 0.45 * friModelDepth) : physDepth;
+    let depthLoCm = estDepthCm * 0.80, depthHiCm = estDepthCm * 1.20;
+    if (mmInfo && mmInfo.validCount >= 2 && mmInfo.snowMed != null && nowIdx < friNoonIdx){
+      const deltaMM = (mmInfo.snowMed - mainSameWindowSnow) * 0.65;
+      estDepthCm = Math.max(0, estDepthCm + deltaMM);
+      const loShift = (mmInfo.snowMin - mmInfo.snowMed) * 0.65;
+      const hiShift = (mmInfo.snowMax - mmInfo.snowMed) * 0.65;
+      depthLoCm = Math.max(0, Math.min(estDepthCm, estDepthCm + loShift - 4));
+      depthHiCm = Math.max(estDepthCm, estDepthCm + hiShift + 4);
+    } else {
+      depthLoCm = Math.max(0, estDepthCm - Math.max(5, estDepthCm * 0.18));
+      depthHiCm = estDepthCm + Math.max(5, estDepthCm * 0.18);
+    }
+
+    const getWin = (hStart, hEnd, srcHr) => {
+      const target = srcHr || hr;
+      const tArr = target.time || [];
+      const idxs = [];
+      for (let i = 0; i < tArr.length; i++){
+        if (tArr[i].slice(0, 10) === friIso){
+          const h = +tArr[i].slice(11, 13);
+          if (h >= hStart && h <= hEnd) idxs.push(i);
+        }
+      }
+      const vals = (key) => idxs.map(i => safeVal(target[key], i)).filter(v => v != null);
+      const avg = (a) => a.length ? a.reduce((p, q) => p + q, 0) / a.length : null;
+      const mn  = (a) => a.length ? Math.min(...a) : null;
+      const mx  = (a) => a.length ? Math.max(...a) : null;
+      const sum = (a) => a.length ? a.reduce((p, q) => p + q, 0) : 0;
+
+      const temps = vals('temperature_2m');
+      const feels = vals('apparent_temperature');
+      const winds = vals('wind_speed_10m');
+      const gusts = vals('wind_gusts_10m');
+      const vis   = vals('visibility');
+      const frzs  = vals('freezing_level_height');
+      const clouds= vals('cloud_cover');
+      const codes = vals('weather_code');
+      const prcp  = sum(vals('precipitation'));
+      const snow  = sum(vals('snowfall'));
+      const rain  = sum(vals('rain'));
+      const wCode = codes.length ? codes[Math.floor(codes.length / 2)] : 0;
+      const frzAvg = avg(frzs);
+      return {
+        n: idxs.length,
+        tAvg: avg(temps), tMin: mn(temps), tMax: mx(temps),
+        feelsMin: mn(feels), feelsAvg: avg(feels),
+        windAvg: avg(winds), gustMax: mx(gusts),
+        visMinKm: vis.length ? mn(vis) / 1000 : null,
+        cloudAvg: avg(clouds),
+        frzAvg: frzAvg,
+        snowLine: frzAvg != null ? Math.max(0, Math.round(frzAvg - 280)) : null,
+        prcp: rnd(prcp * pMult, 1),
+        snow: rnd(snow * pMult, 1),
+        rain: rnd(rain * pMult, 1),
+        sky: skyOf(wCode)
+      };
+    };
+
+    const winDrive  = getWin(6, 7, roadRec && roadRec.hourly ? roadRec.hourly : hr);
+    const winAscent = getWin(7, 10, hr);
+    const winPlay   = getWin(10, 14, hr);
+    const winReturn = getWin(14, 17, hr);
+
+    const roadInfo = analyzeRoad(spot, roadRec, hr, elev, friIso);
+
+    const playT = winPlay.tAvg != null ? winPlay.tAvg : 0;
+    let texture = {code:'packed', label:'نرم و کوبیده‌شده (عالی برای سرسره)', icon:'🛷', tone:'ok',
+      note:'لایهٔ برف انسجام مناسبی دارد و برای سرسره‌بازی ایده‌آل است.'};
+    if (estDepthCm < 25){
+      texture = {code:'thin', label:'کم‌عمق / لکه‌ای', icon:'🪨', tone:'bad',
+        note:'پوشش برف یکدست نیست و سنگ و بوته بیرون می‌زند.'};
+    } else if (rosMm72h >= 6 || winPlay.rain >= 1.5 || playT >= 4.2){
+      texture = {code:'slush', label:'خیس، سنگین و آبکی', icon:'💧', tone:'warn',
+        note:'باران روی برف یا گرمای ظهر باعث سنگین و چسبنده شدن برف شده است.'};
+    } else if ((midweekMeltCm >= 4 || rosMm72h >= 2.5) && thuNightMinT != null && thuNightMinT <= -2.0 && fresh24hCm < 4){
+      texture = {code:'icy', label:'یخ‌زده و سفت (خطر سرعت بالا)', icon:'🧊', tone:'warn',
+        note:'ذوب وسط هفته و یخبندان شب پنج‌شنبه روی برف پوستهٔ یخی ساخته؛ کنترل سرسره سخت‌تر است.'};
+    } else if (fresh48hCm >= 10 && playT <= 0.8 && rosMm72h < 2){
+      texture = {code:'powder', label:'پودری و تازه (فوق‌العاده)', icon:'❄️', tone:'ok',
+        note:'بارش تازهٔ سرد بدون باران مخرب؛ برف سبک، نرم و عالی برای سرسره‌بازی.'};
+    }
+
+    let depthStatus;
+    if (estDepthCm >= 80){
+      depthStatus = {tier:'excellent', label:'عالی و عمیق (۸۰+ سانت)', tone:'ok', color:'#3ddc84',
+        verdict:'پوشش کامل سنگ و بوته — شرایط فوق‌العاده برای سرسره‌بازی گروهی!'};
+    } else if (estDepthCm >= TARGET_CM){
+      depthStatus = {tier:'good', label:'استاندارد سرسره (۶۰+ سانت)', tone:'ok', color:'#52d68a',
+        verdict:'به حداقل ۶۰ سانت گروه می‌رسد و برای سرسره‌بازی مناسب است.'};
+    } else if (estDepthCm >= 40){
+      depthStatus = {tier:'borderline', label:'لب‌مرز (۴۰ تا ۵۹ سانت)', tone:'warn', color:'#ffb300',
+        verdict:'برای پیمایش برفی خوب است، اما برای سرسره‌بازی هنوز به ۶۰ سانت نرسیده (ریسک برخورد با سنگ/بوته).'};
+    } else {
+      depthStatus = {tier:'low', label:'ناکافی (زیر ۴۰ سانت)', tone:'bad', color:'#ef5350',
+        verdict:'عمق برف برای سرسره‌بازی کافی نیست؛ بهتر است ارتفاعات بالاتر یا محور دیگری انتخاب شود.'};
+    }
+
+    const depthPts = estDepthCm >= 80 ? 55
+      : estDepthCm >= 60 ? (42 + (estDepthCm - 60) * 0.65)
+      : estDepthCm >= 40 ? (22 + (estDepthCm - 40) * 1.0)
+      : Math.max(0, estDepthCm * 0.55);
+    const texPts = texture.code === 'powder' ? 25
+      : texture.code === 'packed' ? 23
+      : texture.code === 'icy' ? 11
+      : texture.code === 'slush' ? 10 : 4;
+    const playWind = winPlay.gustMax != null ? winPlay.gustMax : 4;
+    const playVis  = winPlay.visMinKm != null ? winPlay.visMinKm : 15;
+    let wxPts = 20;
+    if (winPlay.rain >= 1.5) wxPts -= 12;
+    else if (winPlay.rain >= 0.4) wxPts -= 6;
+    if (playWind >= 16) wxPts -= 8;
+    else if (playWind >= 11) wxPts -= 4;
+    if (playVis < 1.5) wxPts -= 5;
+    const sledScore = Math.max(0, Math.min(100, Math.round(depthPts + texPts + Math.max(0, wxPts))));
+
+    const maxGustDay = Math.max(winAscent.gustMax || 0, winPlay.gustMax || 0, winReturn.gustMax || 0);
+    const minFeelsDay = Math.min(
+      winAscent.feelsMin != null ? winAscent.feelsMin : 10,
+      winPlay.feelsMin != null ? winPlay.feelsMin : 10
+    );
+    const minVisDay = Math.min(
+      winAscent.visMinKm != null ? winAscent.visMinKm : 20,
+      winPlay.visMinKm != null ? winPlay.visMinKm : 20,
+      winReturn.visMinKm != null ? winReturn.visMinKm : 20
+    );
+    let safeScore = 96;
+    if (maxGustDay >= 20) safeScore -= 38;
+    else if (maxGustDay >= 15) safeScore -= 24;
+    else if (maxGustDay >= 11) safeScore -= 12;
+    if (minFeelsDay <= -15) safeScore -= 26;
+    else if (minFeelsDay <= -10) safeScore -= 15;
+    else if (minFeelsDay <= -5) safeScore -= 6;
+    if (minVisDay < 0.8) safeScore -= 18;
+    else if (minVisDay < 2.5) safeScore -= 9;
+    if (winPlay.snow >= 8 || winAscent.snow >= 8) safeScore -= 14;
+    if (roadInfo.level === 'mandatory') safeScore -= 8;
+    safeScore = Math.max(10, Math.min(100, Math.round(safeScore)));
+
+    const weekDays = buildWeekTimeline(hr, times, todayIso, friIso, elev, pMult);
+
+    return {
+      spot, elev, aspectInfo, friObj,
+      estDepthCm: Math.round(estDepthCm),
+      depthLoCm: Math.round(depthLoCm),
+      depthHiCm: Math.round(depthHiCm),
+      curDepthCm: Math.round(curDepthCm),
+      futureSnowCm: rnd(futureSnowCm, 1),
+      pastSnowCm: rnd(pastSnowCm, 1),
+      futureMeltCm: rnd(futureMeltCm, 1),
+      rosMm72h: rnd(rosMm72h, 1),
+      fresh48hCm: rnd(fresh48hCm, 1),
+      thuNightMinT: thuNightMinT != null ? rnd(thuNightMinT, 1) : null,
+      snowLineFri: winPlay.snowLine,
+      depthStatus, texture, sledScore, safeScore,
+      winDrive, winAscent, winPlay, winReturn,
+      roadInfo, weekDays, mmInfo,
+      fetchedAt: spotRec.ts || Date.now()
+    };
+  }
+
+  function analyzeRoad(spot, roadRec, spotHr, spotElev, friIso){
+    const corr = nearestCorridorFor(spot);
+    const hasRoadData = !!(roadRec && roadRec.hourly && Array.isArray(roadRec.hourly.time));
+    const hr = hasRoadData ? roadRec.hourly : spotHr;
+    const times = hr.time || [];
+    const roadElev = hasRoadData && Number.isFinite(roadRec.elevation) ? Math.round(roadRec.elevation)
+      : (corr ? corr.roadElev : Math.max(500, spotElev - 400));
+    const roadName = corr ? corr.roadName : ('جادهٔ دسترسی (~' + fa(roadElev) + ' متر)');
+    const tempAdj = hasRoadData ? 0 : ((spotElev - roadElev) / 100) * 0.65;
+
+    let hasFri = false;
+    for (let i = 0; i < times.length; i++){
+      if (times[i].slice(0, 10) === friIso){ hasFri = true; break; }
+    }
+    if (!hasFri) return {roadName, roadElev, level:'clear', label:'نامشخص', tone:'ice', minT:null, snow48h:0, roadDepth:0, retMinT:null, retFreeze:false, note:'داده جاده در دسترس نیست.'};
+
+    const fri0Min = omMin(friIso + 'T00:00');
+    let minT = null, retMinT = null, snow48h = 0, prcp24h = 0, roadDepth = 0, retSnow = 0;
+    for (let i = 0; i < times.length; i++){
+      const tm = omMin(times[i]);
+      const diffH = (tm - fri0Min) / 60;
+      const tvRaw = safeVal(hr.temperature_2m, i);
+      const tv = tvRaw != null ? tvRaw + tempAdj : null;
+      const sn = safeVal(hr.snowfall, i) || 0;
+      const pr = safeVal(hr.precipitation, i) || 0;
+      const dp = safeVal(hr.snow_depth, i);
+
+      if (diffH >= -4 && diffH <= 7.5){
+        if (tv != null && (minT == null || tv < minT)) minT = tv;
+      }
+      if (diffH >= -40 && diffH <= 7.5) snow48h += sn;
+      if (diffH >= -16 && diffH <= 7.5) prcp24h += pr;
+      if (diffH >= 6 && diffH <= 7.5 && dp != null) roadDepth = Math.max(roadDepth, dp * 100);
+
+      if (diffH >= 14 && diffH <= 17.5){
+        if (tv != null && (retMinT == null || tv < retMinT)) retMinT = tv;
+        retSnow += sn;
+      }
+    }
+
+    let level = 'clear', label = 'جاده باز و عادی', tone = 'ok',
+        note = 'در ارتفاع جاده دسترسی یخ‌زدگی یا برف‌گیری جدی دیده نمی‌شود.';
+    if (snow48h >= 4 || roadDepth >= 6 || (prcp24h >= 1.5 && minT != null && minT <= -1.0)){
+      level = 'mandatory';
+      label = 'زنجیرچرخ الزامی';
+      tone = 'bad';
+      note = 'احتمال برف‌گیری سطح آسفالت یا یخ‌زدگی جدی در پیچ‌های گردنه بین ساعت ۰۶:۰۰ تا ۰۷:۳۰ بالاست؛ مینی‌بوس و سواری حتماً با زنجیرچرخ حرکت کنند.';
+    } else if (snow48h >= 1 || (minT != null && minT <= 1.5) || (prcp24h >= 0.4 && minT != null && minT <= 2.5)){
+      level = 'recommended';
+      label = 'زنجیرچرخ همراه باشد (ریسک یخ‌زدگی)';
+      tone = 'warn';
+      note = 'دمای صبحگاهی نزدیک یا زیر صفر است؛ خطر یخ‌زدگی سیاه (Black Ice) در بخش‌های سایه‌گیر جاده وجود دارد.';
+    }
+    const retFreeze = (retMinT != null && retMinT <= 1.0) || retSnow >= 0.5;
+    return {
+      roadName, roadElev, level, label, tone,
+      minT: minT != null ? rnd(minT, 1) : null,
+      snow48h: rnd(snow48h, 1),
+      roadDepth: Math.round(roadDepth),
+      retMinT: retMinT != null ? rnd(retMinT, 1) : null,
+      retFreeze, note
+    };
+  }
+
+  function analyzeMultiModel(mmModels, todayIso, friIso, pMult){
+    if (!mmModels || typeof mmModels !== 'object') return null;
+    const perModel = [];
+    const snowVals = [], snowW = [], tmaxVals = [], friWetVotes = [];
+    SNOW_MODELS.forEach(m => {
+      const md = mmModels[m.id];
+      if (!md || !Array.isArray(md.time)) return;
+      const friI = md.time.indexOf(friIso);
+      if (friI < 0) return;
+      const friTmax = safeVal(md.tmax, friI);
+      const friTmin = safeVal(md.tmin, friI);
+      const friPrcp = safeVal(md.prcp, friI);
+      const friSnow = safeVal(md.snow, friI);
+      if (friTmax == null && friSnow == null && friPrcp == null) return;
+
+      let totSnow = 0, totRain = 0, validDays = 0;
+      for (let i = 0; i <= friI; i++){
+        if (md.time[i] >= todayIso && md.time[i] <= friIso){
+          const sv = safeVal(md.snow, i);
+          const pv = safeVal(md.prcp, i);
+          if (sv != null || pv != null) validDays++;
+          if (sv != null) totSnow += sv * pMult;
+          if (pv != null) totRain += Math.max(0, pv - (sv || 0) / 0.7) * pMult;
+        }
+      }
+      if (!validDays) return;
+      perModel.push({
+        id: m.id, code: m.code, w: m.w,
+        totSnow: rnd(totSnow, 1), totRain: rnd(totRain, 1),
+        friTmax: friTmax != null ? rnd(friTmax, 1) : null,
+        friTmin: friTmin != null ? rnd(friTmin, 1) : null,
+        friPrcp: friPrcp != null ? rnd(friPrcp * pMult, 1) : null,
+        friSnow: friSnow != null ? rnd(friSnow * pMult, 1) : null
+      });
+      snowVals.push(totSnow);
+      snowW.push(m.w);
+      if (friTmax != null) tmaxVals.push(friTmax);
+      if (friPrcp != null) friWetVotes.push(friPrcp >= 0.8 ? 1 : 0);
+    });
+
+    const nValid = perModel.length;
+    if (!nValid) return {validCount: 0, totalModels: SNOW_MODELS.length, perModel: []};
+
+    const wMean = (vals, ws) => {
+      let s = 0, sw = 0;
+      for (let i = 0; i < vals.length; i++){ s += vals[i] * ws[i]; sw += ws[i]; }
+      return sw > 0 ? s / sw : vals[0];
+    };
+    const snowMed = wMean(snowVals, snowW);
+    const snowMin = Math.min(...snowVals);
+    const snowMax = Math.max(...snowVals);
+    const snowSpread = snowMax - snowMin;
+    const tSpread = tmaxVals.length >= 2 ? (Math.max(...tmaxVals) - Math.min(...tmaxVals)) : 0;
+
+    const wetCount = friWetVotes.reduce((a, b) => a + b, 0);
+    const dryCount = friWetVotes.length - wetCount;
+    const wxAgree = friWetVotes.length ? Math.max(wetCount, dryCount) / friWetVotes.length : 0.7;
+    const snowScore = Math.max(0, Math.min(1, 1 - Math.max(0, snowSpread - 8) / 45));
+    const tScore    = Math.max(0, Math.min(1, 1 - Math.max(0, tSpread - 1.5) / 7));
+    const countFactor = Math.min(1, 0.65 + 0.06 * nValid);
+    const confPct = Math.round((0.40 * snowScore + 0.35 * wxAgree + 0.25 * tScore) * countFactor * 100);
+
+    let confLabel = 'متوسط', confTone = 'warn',
+        leaderAdvice = 'روند کلی مشخص است، ولی برای اطمینان قطعی از مقدار برف، سه‌شنبه یا چهارشنبه یک بار دیگر چک کنید.';
+    if (confPct >= 74 && nValid >= 4){
+      confLabel = 'بالا'; confTone = 'ok';
+      leaderAdvice = 'مدل‌های جهانی هم‌نظرند؛ لیدر می‌تواند برنامهٔ جمعه را با اطمینان بالا اعلام کند.';
+    } else if (confPct < 52 || nValid < 3){
+      confLabel = 'پایین'; confTone = 'bad';
+      leaderAdvice = 'اختلاف مدل‌ها زیاد است یا افق زمانی دور است؛ بهتر است برنامه را مشروط اعلام کنید و سه‌شنبه شب نهایی کنید.';
+    }
+    return {
+      validCount: nValid, totalModels: SNOW_MODELS.length,
+      snowMed: rnd(snowMed, 1), snowMin: rnd(snowMin, 1), snowMax: rnd(snowMax, 1),
+      tSpread: rnd(tSpread, 1), confPct, confLabel, confTone, leaderAdvice, perModel
+    };
+  }
+
+  function buildWeekTimeline(hr, times, todayIso, friIso, elev, pMult){
+    const map = new Map();
+    for (let i = 0; i < times.length; i++){
+      const d = times[i].slice(0, 10);
+      if (d > friIso) continue;
+      if (!map.has(d)) map.set(d, {iso: d, temps: [], snow: 0, rain: 0, codes: []});
+      const rec = map.get(d);
+      const T = safeVal(hr.temperature_2m, i);
+      const rh = safeVal(hr.relative_humidity_2m, i);
+      const pr = safeVal(hr.precipitation, i) || 0;
+      const rn = safeVal(hr.rain, i);
+      const sn = safeVal(hr.snowfall, i) || 0;
+      const frz = safeVal(hr.freezing_level_height, i);
+      const wc = safeVal(hr.weather_code, i);
+      const tw = (T != null && rh != null && typeof wetBulbTemp === 'function') ? wetBulbTemp(T, rh) : T;
+      const snowLine = frz != null ? (frz - 280) : null;
+      const mult = d >= todayIso ? pMult : 1.0;
+      if (T != null) rec.temps.push(T);
+      if (wc != null) rec.codes.push(wc);
+      if (sn > 0){
+        rec.snow += sn * mult;
+        rec.rain += (rn != null) ? (Math.max(0, rn) * mult) : (Math.max(0, pr - sn / 0.7) * mult);
+      } else if (pr > 0){
+        const isColdSnow = (tw != null && tw <= 0.3) || (snowLine != null && elev >= snowLine + 90 && (T == null || T <= 1.4));
+        if (isColdSnow) rec.snow += pr * 0.85 * mult;
+        else rec.rain += (rn != null) ? (Math.max(0, rn) * mult) : (pr * mult);
+      }
+    }
+    const allDays = Array.from(map.values()).sort((a, b) => a.iso.localeCompare(b.iso));
+    const idxToday = allDays.findIndex(x => x.iso === todayIso);
+    const startI = Math.max(0, idxToday >= 0 ? idxToday - 2 : allDays.length - 7);
+    return allDays.slice(startI).map(x => {
+      const y = +x.iso.slice(0, 4), mo = +x.iso.slice(5, 7), dd = +x.iso.slice(8, 10);
+      const jsWd = new Date(Date.UTC(y, mo - 1, dd)).getUTCDay();
+      const wdFa = WEEK_FA[(jsWd + 6) % 7] || '';
+      const [, jm, jd] = g2j(y, mo, dd);
+      const tMax = x.temps.length ? Math.max(...x.temps) : null;
+      const tMin = x.temps.length ? Math.min(...x.temps) : null;
+      const midCode = x.codes.length ? x.codes[Math.floor(x.codes.length / 2)] : 0;
+      let sc = skyOf(midCode)[0];
+      if (x.snow >= 2) sc = 'snow';
+      else if (x.rain >= 2) sc = 'rain';
+      let tag = '', tagTone = '';
+      if (x.snow >= 5){ tag = 'برف‌گیر'; tagTone = 'ice'; }
+      else if (x.rain >= 3 && (tMax == null || tMax > 1)){ tag = 'باران مخرب'; tagTone = 'bad'; }
+      else if (tMax != null && tMax >= 6 && sc === 'sunny'){ tag = 'ذوب آفتابی'; tagTone = 'warn'; }
+      return {
+        iso: x.iso, isToday: x.iso === todayIso, isFri: x.iso === friIso, isPast: x.iso < todayIso,
+        wdFa, jal: fa(jd) + ' ' + MONTH_FA[jm],
+        tMax: tMax != null ? rnd(tMax, 0) : null,
+        tMin: tMin != null ? rnd(tMin, 0) : null,
+        snow: rnd(x.snow, 1), rain: rnd(x.rain, 1), sc, tag, tagTone
+      };
+    });
+  }
+
+  /* ───── دریافت داده تک‌لوکیشن ───── */
+  async function loadSingle(force = false){
+    const spot = getSpot(S.spotId);
+    const corr = nearestCorridorFor(spot);
+    const roadKey = corr ? corr.id : null;
+    const now = Date.now();
+
+    const hasSpot = !force && S.cache[spot.id] && (now - S.cache[spot.id].ts) < CACHE_TTL;
+    const hasRoad = !roadKey || (!force && S.roadCache[roadKey] && (now - S.roadCache[roadKey].ts) < CACHE_TTL);
+    const hasMM   = !force && S.mmCache[spot.id] && (now - S.mmCache[spot.id].ts) < CACHE_TTL;
+
+    if (hasSpot && hasRoad && hasMM){
+      S.loading = false; S.error = null;
+      render();
+      return;
+    }
+
+    if (S.singleAC){ try { S.singleAC.abort(); } catch (e){} }
+    S.singleAC = new AbortController();
+    const myReq = ++S.reqId;
+    S.loading = true; S.error = null;
+    render();
+
+    try {
+      const toFetch = [];
+      const fetchTags = [];
+      if (!hasSpot){ toFetch.push({lat: spot.lat, lon: spot.lon}); fetchTags.push('spot'); }
+      if (roadKey && !hasRoad){ toFetch.push({lat: corr.roadLat, lon: corr.roadLon}); fetchTags.push('road'); }
+
+      const pHourly = toFetch.length ? fetchHourlyBatch(toFetch, 7, S.singleAC.signal) : Promise.resolve([]);
+      const pMulti  = hasMM ? Promise.resolve(S.mmCache[spot.id].models) : fetchMultiModel(spot, S.singleAC.signal);
+
+      const [hrArr] = await Promise.all([pHourly, pMulti]);
+      if (myReq !== S.reqId) return;
+
+      const ts = Date.now();
+      fetchTags.forEach((tag, idx) => {
+        const rec = hrArr[idx];
+        if (!rec || !rec.hourly) return;
+        if (tag === 'spot') S.cache[spot.id] = {ts, hourly: rec.hourly, elevation: rec.elevation};
+        if (tag === 'road' && roadKey) S.roadCache[roadKey] = {ts, hourly: rec.hourly, elevation: rec.elevation};
+      });
+
+      if (!S.cache[spot.id]) throw new Error('دریافت دادهٔ هواشناسی برای این نقطه ناموفق بود.');
+      S.loading = false;
+      if (ST.page === 'snow') render();
+    } catch (e){
+      if (e && e.name === 'AbortError') return;
+      if (myReq !== S.reqId) return;
+      S.loading = false;
+      S.error = (e && e.message) ? e.message : 'خطا در اتصال به سرور هواشناسی';
+      if (ST.page === 'snow') render();
+    }
+  }
+
+  /* ───── مقایسه اختیاری همه لوکیشن‌ها (فقط با کلیک کاربر) ───── */
+  async function runCompare(force = false){
+    if (S.cmpAC){ try { S.cmpAC.abort(); } catch (e){} }
+    S.cmpAC = new AbortController();
+    const myCmp = ++S.cmpReqId;
+    const spots = allSpots();
+    const now = Date.now();
+
+    const roadKeys = ['javaherdeh', 'dalkhani', 'dohezar', 'sehezar'].filter(k =>
+      force || !S.roadCache[k] || (now - S.roadCache[k].ts) >= CACHE_TTL
+    );
+    const needSpots = spots.filter(sp =>
+      force || !S.cache[sp.id] || (now - S.cache[sp.id].ts) >= CACHE_TTL
+    );
+
+    S.cmpTotal = needSpots.length + (roadKeys.length ? 1 : 0);
+    S.cmpDone = 0;
+    S.cmpLoading = S.cmpTotal > 0;
+    render();
+    if (!S.cmpLoading) return;
+
+    try {
+      if (roadKeys.length){
+        const rPts = roadKeys.map(k => ({lat: CORRIDORS[k].roadLat, lon: CORRIDORS[k].roadLon}));
+        const rArr = await fetchHourlyBatch(rPts, 7, S.cmpAC.signal);
+        if (myCmp !== S.cmpReqId) return;
+        const ts = Date.now();
+        roadKeys.forEach((k, i) => {
+          if (rArr[i] && rArr[i].hourly) S.roadCache[k] = {ts, hourly: rArr[i].hourly, elevation: rArr[i].elevation};
+        });
+        S.cmpDone++;
+        if (ST.page === 'snow') render();
+      }
+
+      for (let b = 0; b < needSpots.length; b += 6){
+        const chunk = needSpots.slice(b, b + 6);
+        const res = await fetchHourlyBatch(chunk.map(sp => ({lat: sp.lat, lon: sp.lon})), 7, S.cmpAC.signal);
+        if (myCmp !== S.cmpReqId) return;
+        const ts = Date.now();
+        chunk.forEach((sp, i) => {
+          if (res[i] && res[i].hourly) S.cache[sp.id] = {ts, hourly: res[i].hourly, elevation: res[i].elevation};
+        });
+        S.cmpDone += chunk.length;
+        if (ST.page === 'snow') render();
+      }
+      S.cmpLoading = false;
+      if (ST.page === 'snow') render();
+    } catch (e){
+      if (e && e.name === 'AbortError') return;
+      if (myCmp !== S.cmpReqId) return;
+      S.cmpLoading = false;
+      toast('برخی نقاط در مقایسه دریافت نشدند؛ نتایج موجود نمایش داده شد.');
+      if (ST.page === 'snow') render();
+    }
+  }
+
+  function nasaWorldviewUrl(spot){
+    const d = new Date(Date.now() - 86400000);
+    const ymd = d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2);
+    const bbox = [
+      (spot.lon - 0.30).toFixed(4),
+      (spot.lat - 0.20).toFixed(4),
+      (spot.lon + 0.30).toFixed(4),
+      (spot.lat + 0.20).toFixed(4)
+    ].join(',');
+    return 'https://worldview.earthdata.nasa.gov/?v=' + bbox
+      + '&t=' + ymd
+      + '&l=Reference_Labels_15m,Coastlines_15m,MODIS_Terra_NDSI_Snow_Cover(hidden),MODIS_Terra_CorrectedReflectance_TrueColor';
+  }
+
+  function buildLeaderReport(A){
+    const corr = nearestCorridorFor(A.spot);
+    const lines = [
+      '🏔️ گزارش برف و سرسره ' + A.friObj.jalaliFull + ' — SabaWeather',
+      '📍 ' + A.spot.name + (corr ? (' (' + corr.short + ')') : '') + ' · ارتفاع ' + fa(A.elev) + ' متر · ' + A.aspectInfo.label,
+      '',
+      '❄️ عمق برف تخمینی: ' + fa(A.estDepthCm) + ' سانتی‌متر (بازه مدل‌ها: ' + fa(A.depthLoCm) + ' تا ' + fa(A.depthHiCm) + ' سانت)',
+      '🎯 نسبت به معیار ۶۰ سانت: ' + A.depthStatus.label + ' | امتیاز سرسره: ' + fa(A.sledScore) + '/۱۰۰',
+      '🛷 جنس برف (۱۰:۳۰–۱۴:۳۰): ' + A.texture.icon + ' ' + A.texture.label,
+      (A.snowLineFri != null ? ('📏 خط برف واقعی جمعه: حدود ' + fa(A.snowLineFri) + ' متر') : ''),
+      '',
+      '🚗 جاده ۰۶:۰۰–۰۷:۳۰ (' + A.roadInfo.roadName + '): ' + A.roadInfo.label + (A.roadInfo.minT != null ? (' · کمینه ' + dispT(A.roadInfo.minT) + tUnit()) : ''),
+      '🥾 صعود و صبحانه (۰۷:۳۰–۱۰:۳۰): دما ' + fmtRng(A.winAscent.tMin, A.winAscent.tMax) + ' · حسی ' + (A.winAscent.feelsMin != null ? dispT(A.winAscent.feelsMin) + tUnit() : '—') + ' · باد تا ' + fmtWind(A.winAscent.gustMax || 0),
+      '⛷️ سرسره و ناهار (۱۰:۳۰–۱۴:۳۰): دما ' + fmtRng(A.winPlay.tMin, A.winPlay.tMax) + ' · ' + A.winPlay.sky[1] + (A.winPlay.snow > 0 ? (' · برف ' + fa(A.winPlay.snow, 1) + ' سانت') : '') + (A.winPlay.rain > 0 ? (' · باران ' + fa(A.winPlay.rain, 1) + 'mm') : ''),
+      '⬇️ فرود و برگشت (۱۴:۳۰–۱۷:۳۰): دما ' + fmtRng(A.winReturn.tMin, A.winReturn.tMax) + (A.roadInfo.retFreeze ? ' · ⚠️ خطر یخ‌زدگی عصرگاهی جاده' : ''),
+      '',
+      '📊 خلاصه هفته تا جمعه: برف فعلی ~' + fa(A.curDepthCm) + ' سانت + برف جدید ~' + fa(A.futureSnowCm, 1) + ' سانت' + (A.rosMm72h >= 1 ? (' · ⚠️ باران روی برف ۷۲ساعت اخیر: ' + fa(A.rosMm72h, 1) + 'mm') : ''),
+      (A.mmInfo && A.mmInfo.validCount ? ('🤖 توافق مدل‌ها: ' + fa(A.mmInfo.validCount) + ' مدل · اطمینان ' + A.mmInfo.confLabel + ' (' + fa(A.mmInfo.confPct) + '٪)') : ''),
+      '🔗 https://sabazabet.github.io/sabaweather/?tab=snow'
+    ];
+    return lines.filter(l => l !== null && l !== undefined).join('\n').replace(/\n{3,}/g, '\n\n');
+  }
+
+  function fmtRng(a, b){
+    if (a == null && b == null) return '—';
+    if (a == null) return dispT(b) + tUnit();
+    if (b == null) return dispT(a) + tUnit();
+    if (Math.round(a) === Math.round(b)) return dispT(a) + tUnit();
+    return dispT(a) + ' تا ' + dispT(b) + tUnit();
+  }
+
+  async function copyLeaderReport(){
+    const spot = getSpot(S.spotId);
+    const corr = nearestCorridorFor(spot);
+    const A = analyzeSpot(spot, S.cache[spot.id], corr ? S.roadCache[corr.id] : null, S.mmCache[spot.id] && S.mmCache[spot.id].models, getActiveFriday());
+    if (!A){ toast('ابتدا صبر کنید گزارش آماده شود'); return; }
+    const txt = buildLeaderReport(A);
+    let ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        await navigator.clipboard.writeText(txt);
+        ok = true;
+      }
+    } catch (e){}
+    if (!ok){
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+        document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e){}
+    }
+    toast(ok ? 'گزارش آماده برای لیدر کپی شد ✓' : 'کپی خودکار انجام نشد');
+  }
+
+  function parseCoordPair(raw){
+    const s = normDigits(raw).trim();
+    if (!s) return null;
+    const m = s.match(/3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/)
+      || s.match(/(-?\d{1,2}(?:\.\d+)?)\s*[\s,]+\s*(-?\d{1,3}(?:\.\d+)?)/);
+    if (!m) return null;
+    const lat = Number(m[1]), lon = Number(m[2]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+    if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+    return {lat: +lat.toFixed(6), lon: +lon.toFixed(6)};
+  }
+
+  function addCustomSpotFromForm(){
+    const elCoord = $('sn-in-coord'), elName = $('sn-in-name'), elAsp = $('sn-in-asp');
+    const parsed = parseCoordPair(elCoord ? elCoord.value : '');
+    if (!parsed){ toast('مختصات معتبر وارد کنید (مثلاً 36.8441, 50.4514)'); return; }
+    const nm = (elName && elName.value.trim()) || ('نقطهٔ ' + fa(parsed.lat, 2) + '، ' + fa(parsed.lon, 2));
+    const asp = (elAsp && ASPECTS[elAsp.value]) ? elAsp.value : 'open_sun';
+    const list = loadCustomSpots();
+    const id = 'sn_' + Math.abs([...(parsed.lat + ',' + parsed.lon)].reduce((a, c) => (a * 33 + c.charCodeAt(0)) % 1e9, 17));
+    const exist = list.findIndex(x => x.id === id);
+    const obj = {id, name: nm.slice(0, 48), corridor: 'custom', lat: parsed.lat, lon: parsed.lon, estElev: null, aspect: asp, custom: true};
+    if (exist >= 0) list[exist] = obj; else list.push(obj);
+    saveCustomSpots(list);
+    S.spotId = id;
+    S.drawerOpen = false;
+    S.compareMode = false;
+    try { localStorage.setItem(LS_LAST, id); } catch (e){}
+    toast('نقطهٔ «' + obj.name + '» ذخیره و انتخاب شد ✓');
+    loadSingle(true);
+  }
+
+  function useCurrentSiteLoc(){
+    const cur = (typeof L === 'function') ? L() : null;
+    if (!cur || !Number.isFinite(cur.lat) || !Number.isFinite(cur.lon)){
+      toast('مکان فعلی سایت هنوز بارگذاری نشده است'); return;
+    }
+    const elCoord = $('sn-in-coord'), elName = $('sn-in-name');
+    if (elCoord) elCoord.value = cur.lat.toFixed(5) + ', ' + cur.lon.toFixed(5);
+    if (elName) elName.value = cur.name || '';
+  }
+
+  function deleteCustomSpot(id){
+    const list = loadCustomSpots().filter(x => x.id !== id);
+    saveCustomSpots(list);
+    delete S.cache[id];
+    delete S.mmCache[id];
+    if (S.spotId === id){
+      S.spotId = PRESET_SPOTS[0].id;
+      try { localStorage.setItem(LS_LAST, S.spotId); } catch (e){}
+      loadSingle(false);
+    } else {
+      render();
+    }
+    toast('نقطهٔ دلخواه حذف شد');
+  }
+
+  function renderSpotOptions(selectedId){
+    const list = allSpots();
+    const order = ['javaherdeh', 'dalkhani', 'dohezar', 'sehezar', 'custom'];
+    let h = '';
+    order.forEach(cid => {
+      const grp = list.filter(s => s.corridor === cid);
+      if (!grp.length) return;
+      h += '<optgroup label="' + esc(CORRIDORS[cid].name) + '">';
+      grp.forEach(s => {
+        const star = s.userSpot ? '★ ' : '';
+        const elev = (S.cache[s.id] && Number.isFinite(S.cache[s.id].elevation))
+          ? Math.round(S.cache[s.id].elevation) : s.estElev;
+        const elevTxt = elev != null ? (' (' + fa(elev) + 'م)') : '';
+        h += '<option value="' + esc(s.id) + '"' + (s.id === selectedId ? ' selected' : '') + '>'
+          + esc(star + s.name + elevTxt) + '</option>';
+      });
+      h += '</optgroup>';
+    });
+    return h;
+  }
+
+  function renderDrawer(){
+    const customs = loadCustomSpots();
+    let chips = '';
+    if (customs.length){
+      chips = '<div class="sn-saved-list">' + customs.map(c =>
+        '<span class="sn-saved-chip"><span>' + esc(c.name) + '</span>'
+        + '<button type="button" data-act="del-custom" data-id="' + esc(c.id) + '" title="حذف">✕</button></span>'
+      ).join('') + '</div>';
+    }
+    return '<div class="sn-drawer' + (S.drawerOpen ? ' open' : '') + '" id="sn-drawer">'
+      + '<h3>افزودن نقطهٔ دلخواه برای بررسی برف</h3>'
+      + '<div class="sn-form-grid">'
+      + '<input class="sn-inp ltr" id="sn-in-coord" placeholder="مختصات یا لینک گوگل‌مپ: 36.8441, 50.4514">'
+      + '<input class="sn-inp" id="sn-in-name" placeholder="نام لوکیشن (مثلاً قله یا ییلاق)">'
+      + '<select class="sn-inp" id="sn-in-asp">'
+      + '<option value="open_sun">دامنهٔ باز و آفتاب‌گیر</option>'
+      + '<option value="semi_sun">دامنهٔ باز و نیمه‌آفتاب‌گیر</option>'
+      + '<option value="forest_sun">دامنهٔ باز و جنگلی / آفتاب‌گیر</option>'
+      + '<option value="north_shade">دامنهٔ شمالی / سایه‌گیر</option>'
+      + '</select>'
+      + '</div>'
+      + '<div class="sn-drawer-acts">'
+      + '<button type="button" class="sn-btn pri" data-act="save-custom">ذخیره و بررسی</button>'
+      + '<button type="button" class="sn-btn" data-act="use-cur">📍 از مکان فعلی سایت</button>'
+      + '<button type="button" class="sn-btn" data-act="toggle-drawer">بستن</button>'
+      + '</div>' + chips + '</div>';
+  }
+
+  function renderSingleView(spot, fri){
+    if (S.loading && !S.cache[spot.id]){
+      return '<div class="sn-loading"><div class="sn-spin"></div>'
+        + '<b>در حال محاسبهٔ تراز برف و اجماع مدل‌ها برای «' + esc(spot.name) + '»…</b><br>'
+        + '<span style="font-size:11.5px;color:var(--mut)">بررسی ۷ روز گذشته + پیش‌بینی تا ' + esc(fri.jalaliFull) + ' + وضعیت جادهٔ دسترسی</span></div>';
+    }
+    if (S.error && !S.cache[spot.id]){
+      return '<div class="sn-err"><b>خطا در دریافت اطلاعات:</b> ' + esc(S.error)
+        + '<div style="margin-top:10px"><button type="button" class="sn-btn pri" data-act="refresh">تلاش مجدد ↻</button></div></div>';
+    }
+    const corr = nearestCorridorFor(spot);
+    const A = analyzeSpot(spot, S.cache[spot.id], corr ? S.roadCache[corr.id] : null, S.mmCache[spot.id] && S.mmCache[spot.id].models, fri);
+    if (!A){
+      return '<div class="sn-err">دادهٔ تاریخ ' + esc(fri.jalaliFull) + ' در بازهٔ پیش‌بینی موجود نیست.</div>';
+    }
+
+    const barMax = 120;
+    const fillPct = Math.min(100, Math.round((A.estDepthCm / barMax) * 100));
+    const mark60Pct = Math.round((TARGET_CM / barMax) * 100);
+    const fillGrad = A.estDepthCm >= 80 ? 'linear-gradient(90deg,#2e9e5b,#3ddc84)'
+      : A.estDepthCm >= 60 ? 'linear-gradient(90deg,#38b6ff,#52d68a)'
+      : A.estDepthCm >= 40 ? 'linear-gradient(90deg,#f59e0b,#ffd166)'
+      : 'linear-gradient(90deg,#c94a3d,#ef5350)';
+
+    const scoreColor = (sc) => sc >= 75 ? '#52e092' : sc >= 50 ? '#ffd166' : '#ff8a87';
+
+    let h = '<div class="sn-hero">'
+      + '<div class="sn-hero-top">'
+      + '<div><div class="sn-spot-title">'
+      + (spot.userSpot ? '<span class="sn-tag star">★ لوکیشن گروه</span>' : '')
+      + '<span>' + esc(spot.name) + '</span>'
+      + '</div>'
+      + '<div class="sn-spot-meta">' + esc(corr ? corr.name : 'مکان دلخواه')
+      + ' · ارتفاع واقعی DEM: <b>' + fa(A.elev) + ' متر</b> · ' + esc(A.aspectInfo.label) + '</div></div>'
+      + '<div style="display:flex;gap:5px;flex-wrap:wrap">'
+      + '<span class="sn-tag ' + A.depthStatus.tone + '">' + esc(A.depthStatus.label) + '</span>'
+      + '<span class="sn-tag ' + A.texture.tone + '">' + A.texture.icon + ' ' + esc(A.texture.label) + '</span>'
+      + '</div></div>'
+
+      + '<div class="sn-depth-row">'
+      + '<div><div class="sn-depth-big"><span class="num">' + fa(A.estDepthCm) + '</span><span class="unit">سانتی‌متر برف</span></div>'
+      + '<div class="sn-depth-rng">بازهٔ احتمالی مدل‌ها: <b>' + fa(A.depthLoCm) + ' تا ' + fa(A.depthHiCm) + ' سانت</b>'
+      + (A.snowLineFri != null ? (' · خط برف جمعه: <b>' + fa(A.snowLineFri) + ' متر</b>') : '') + '</div></div>'
+      + '<div class="sn-gauges">'
+      + '<div class="sn-gbox"><div class="gv" style="color:' + scoreColor(A.sledScore) + '">' + fa(A.sledScore) + '<small style="font-size:11px;color:var(--mut)">/۱۰۰</small></div><div class="gk">امتیاز سرسره</div></div>'
+      + '<div class="sn-gbox"><div class="gv" style="color:' + scoreColor(A.safeScore) + '">' + fa(A.safeScore) + '<small style="font-size:11px;color:var(--mut)">/۱۰۰</small></div><div class="gk">ایمنی کوه</div></div>'
+      + '</div></div>'
+
+      + '<div class="sn-meter">'
+      + '<span class="sn-meter-60lbl" style="right:' + mark60Pct + '%">حداقل گروه: ۶۰ سانت</span>'
+      + '<div class="sn-meter-trk"><div class="sn-meter-fill" style="width:' + fillPct + '%;background:' + fillGrad + '"></div></div>'
+      + '<div class="sn-meter-60" style="right:' + mark60Pct + '%"></div>'
+      + '<div class="sn-meter-scale"><span>۰ سانت</span><span>۴۰ (لب‌مرز)</span><span>۶۰ (استاندارد)</span><span>۸۰+ (عالی)</span><span>۱۲۰+</span></div>'
+      + '</div>'
+
+      + '<div class="sn-verdict-box"><b>حکم سرسره‌بازی ' + esc(fri.jalaliFull) + ':</b> ' + esc(A.depthStatus.verdict) + ' ' + esc(A.texture.note) + '</div>'
+
+      + '<div class="sn-actions">'
+      + '<button type="button" class="sn-btn ok" data-act="copy-leader">📋 کپی گزارش آماده برای لیدر</button>'
+      + '<a class="sn-btn" href="' + esc(nasaWorldviewUrl(spot)) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none">🛰️ پوشش برف ماهواره‌ای (NASA)</a>'
+      + '<button type="button" class="sn-btn" data-act="refresh">' + (S.loading ? 'در حال بروزرسانی…' : '↻ بروزرسانی') + '</button>'
+      + '</div></div>';
+
+    h += '<div class="sect"><h2>برنامهٔ جمعه به تفکیک ساعات گروه</h2><div class="ln"></div></div>';
+    h += '<div class="sn-phases">';
+
+    h += '<div class="sn-ph">'
+      + '<div class="sn-ph-hd"><div class="sn-ph-tt">🚗 حرکت تا روستا و جاده</div><span class="sn-ph-tm">06:00 – 07:30</span></div>'
+      + '<div style="margin-bottom:7px"><span class="sn-tag ' + A.roadInfo.tone + '">' + esc(A.roadInfo.label) + '</span>'
+      + ' <span style="font-size:11px;color:var(--mut)">' + esc(A.roadInfo.roadName) + ' (' + fa(A.roadInfo.roadElev) + 'م)</span></div>'
+      + '<div class="sn-ph-grid">'
+      + '<div class="sn-ph-m"><div class="v ltr">' + (A.roadInfo.minT != null ? dispT(A.roadInfo.minT) + tUnit() : '—') + '</div><div class="k">کمینه جاده تا صبح</div></div>'
+      + '<div class="sn-ph-m"><div class="v">' + fa(A.roadInfo.snow48h, 1) + ' سانت</div><div class="k">برف ۴۸ساعت جاده</div></div>'
+      + '<div class="sn-ph-m"><div class="v">' + fa(A.roadInfo.roadDepth) + ' سانت</div><div class="k">عمق روی جاده</div></div>'
+      + '</div><div class="sn-ph-tx">' + esc(A.roadInfo.note) + '</div></div>';
+
+    const visAsc = A.winAscent.visMinKm != null ? (A.winAscent.visMinKm < 2 ? ('مه · ' + fa(A.winAscent.visMinKm, 1) + ' km') : (fa(A.winAscent.visMinKm, 0) + ' km')) : '—';
+    h += '<div class="sn-ph">'
+      + '<div class="sn-ph-hd"><div class="sn-ph-tt">🥾 صعود ۳ ساعته + صبحانه (~۰۸:۰۰)</div><span class="sn-ph-tm">07:30 – 10:30</span></div>'
+      + '<div class="sn-ph-grid">'
+      + '<div class="sn-ph-m"><div class="v ltr">' + fmtRng(A.winAscent.tMin, A.winAscent.tMax) + '</div><div class="k">دمای مسیر</div></div>'
+      + '<div class="sn-ph-m"><div class="v ltr">' + (A.winAscent.feelsMin != null ? dispT(A.winAscent.feelsMin) + tUnit() : '—') + '</div><div class="k">حسی زمان صبحانه</div></div>'
+      + '<div class="sn-ph-m"><div class="v">' + fmtWind(A.winAscent.gustMax || 0) + '</div><div class="k">بیشینه تندباد</div></div>'
+      + '</div><div class="sn-ph-tx">وضعیت آسمان: <b>' + esc(A.winAscent.sky[1]) + '</b> · دید افقی: <b>' + esc(visAsc) + '</b>'
+      + (A.winAscent.snow >= 0.3 ? (' · بارش برف حین صعود: <b>' + fa(A.winAscent.snow, 1) + ' سانت</b>') : '')
+      + (A.winAscent.rain >= 0.3 ? (' · ⚠️ باران حین صعود: <b>' + fa(A.winAscent.rain, 1) + ' میلی‌متر</b>') : '')
+      + '</div></div>';
+
+    h += '<div class="sn-ph hl">'
+      + '<div class="sn-ph-hd"><div class="sn-ph-tt">🛷 پنجرهٔ طلایی سرسره‌بازی و ناهار</div><span class="sn-ph-tm">10:30 – 14:30</span></div>'
+      + '<div class="sn-ph-grid">'
+      + '<div class="sn-ph-m"><div class="v ltr">' + fmtRng(A.winPlay.tMin, A.winPlay.tMax) + '</div><div class="k">دمای دامنه</div></div>'
+      + '<div class="sn-ph-m"><div class="v ltr">' + (A.winPlay.feelsAvg != null ? dispT(A.winPlay.feelsAvg) + tUnit() : '—') + '</div><div class="k">دمای حسی</div></div>'
+      + '<div class="sn-ph-m"><div class="v">' + fmtWind(A.winPlay.gustMax || 0) + '</div><div class="k">باد روی دامنه</div></div>'
+      + '</div><div class="sn-ph-tx">آسمان: <b>' + esc(A.winPlay.sky[1]) + '</b> · جنس برف: <b>' + A.texture.icon + ' ' + esc(A.texture.label) + '</b>'
+      + (A.winPlay.snow >= 0.3 ? (' · برف فعال: <b>' + fa(A.winPlay.snow, 1) + ' سانت</b>') : '')
+      + (A.winPlay.rain >= 0.3 ? (' · ⚠️ باران: <b>' + fa(A.winPlay.rain, 1) + ' mm</b>') : '')
+      + '</div></div>';
+
+    const fogRet = (A.winReturn.visMinKm != null && A.winReturn.visMinKm < 2.5);
+    h += '<div class="sn-ph">'
+      + '<div class="sn-ph-hd"><div class="sn-ph-tt">⬇️ فرود به روستا و رانندگی برگشت</div><span class="sn-ph-tm">14:30 – 17:30</span></div>'
+      + '<div class="sn-ph-grid">'
+      + '<div class="sn-ph-m"><div class="v ltr">' + fmtRng(A.winReturn.tMin, A.winReturn.tMax) + '</div><div class="k">دمای فرود</div></div>'
+      + '<div class="sn-ph-m"><div class="v ltr">' + (A.roadInfo.retMinT != null ? dispT(A.roadInfo.retMinT) + tUnit() : '—') + '</div><div class="k">دمای جاده برگشت</div></div>'
+      + '<div class="sn-ph-m"><div class="v">' + (fogRet ? 'مه عصرگاهی' : 'دید مناسب') + '</div><div class="k">دید برگشت</div></div>'
+      + '</div><div class="sn-ph-tx">'
+      + (A.roadInfo.retFreeze ? '⚠️ <b>هشدار برگشت:</b> با افت دمای عصر و غروب، احتمال یخ‌زدگی مجدد جاده وجود دارد؛ حرکت از دامنه را دیرتر از ۱۴:۳۰ نیندازید.'
+        : 'شرایط فرود و رانندگی برگشت تا غروب نسبتاً پایدار پیش‌بینی می‌شود.')
+      + '</div></div>';
+
+    h += '</div>';
+
+    h += '<div class="gcard"><h3>📅 روند برف و باران هفته تا ' + esc(fri.jalali) + '</h3>'
+      + '<div class="sn-hstrip">'
+      + A.weekDays.map(d =>
+          '<div class="sn-wday' + (d.isFri ? ' fri' : '') + (d.tagTone === 'bad' ? ' ros' : '') + '">'
+          + '<div class="wd">' + esc(d.isFri ? '★ جمعه' : (d.isToday ? 'امروز' : d.wdFa)) + '</div>'
+          + '<div class="jd">' + esc(d.jal) + (d.isPast ? ' (گذشته)' : '') + '</div>'
+          + '<div class="ic">' + wic(d.sc, false) + '</div>'
+          + '<div class="tm">' + (d.tMax != null ? dispT(d.tMax) : '—') + ' / ' + (d.tMin != null ? dispT(d.tMin) : '—') + '</div>'
+          + (d.snow >= 0.3 ? ('<div class="snw">❄ ' + fa(d.snow, 1) + ' سانت</div>') : '<div class="snw" style="opacity:.4">❄ ۰</div>')
+          + (d.rain >= 0.4 ? ('<div class="rn">💧 ' + fa(d.rain, 1) + ' mm</div>') : '')
+          + (d.tag ? ('<span class="tag sn-tag ' + d.tagTone + '">' + esc(d.tag) + '</span>') : '')
+          + '</div>'
+        ).join('')
+      + '</div></div>';
+
+    h += '<div class="sn-lower-grid">';
+
+    h += '<div class="gcard"><h3>⚖️ تراز فیزیکی برف و عوامل مخرب</h3>'
+      + '<div class="statrow">'
+      + '<div class="st"><div class="v">' + fa(A.curDepthCm) + ' <small style="font-size:11px;color:var(--mut)">سانت</small></div><div class="k">برف فعلی زمین</div></div>'
+      + '<div class="st"><div class="v" style="color:#9fe6ff">+' + fa(A.futureSnowCm, 1) + ' <small style="font-size:11px;color:var(--mut)">سانت</small></div><div class="k">برف جدید تا جمعه</div></div>'
+      + '<div class="st"><div class="v" style="color:' + (A.rosMm72h >= 3 ? '#ff8a87' : '#ffd166') + '">−' + fa(A.futureMeltCm, 1) + ' <small style="font-size:11px;color:var(--mut)">سانت</small></div><div class="k">ذوب آفتاب/باران</div></div>'
+      + '</div>'
+      + '<div class="note">'
+      + '• <b>باران روی برف (۷۲ ساعت منتهی به جمعه):</b> '
+      + (A.rosMm72h >= 4 ? ('<b style="color:#ff8a87">' + fa(A.rosMm72h, 1) + ' میلی‌متر (مخرب — برف را سنگین/یخی می‌کند)</b>')
+        : A.rosMm72h >= 1 ? ('<b style="color:#ffd166">' + fa(A.rosMm72h, 1) + ' میلی‌متر (اثر جزئی روی لایهٔ رویی)</b>')
+        : '<b style="color:#6fd39b">ندارد (ایده‌آل)</b>')
+      + '<br>• <b>یخبندان شب پنج‌شنبه تا صبح جمعه:</b> ' + (A.thuNightMinT != null ? ('کمینه <b dir="ltr">' + dispT(A.thuNightMinT) + tUnit() + '</b>') : '—')
+      + '<br>• <b>برف نشسته ۷ روز گذشته:</b> ' + fa(A.pastSnowCm, 1) + ' سانتی‌متر · ضریب ذوب دامنه: <b>' + esc(A.aspectInfo.label) + '</b>.'
+      + '</div></div>';
+
+    const mm = A.mmInfo;
+    h += '<div class="gcard"><h3>🤖 توافق مدل‌های جهانی (اعتماد روز یکشنبه)</h3>';
+    if (mm && mm.validCount > 0){
+      h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+        + '<span class="sn-tag ' + mm.confTone + '">اطمینان ' + esc(mm.confLabel) + ' · ' + fa(mm.confPct) + '٪ (' + fa(mm.validCount) + ' از ' + fa(mm.totalModels) + ' مدل)</span>'
+        + '<span style="font-size:11.5px;color:#b8cfe8">برف هفته: <b>' + fa(mm.snowMin, 1) + ' تا ' + fa(mm.snowMax, 1) + ' سانت</b></span>'
+        + '</div>'
+        + '<div class="note">' + esc(mm.leaderAdvice) + '</div>'
+        + '<div class="sn-mchips">'
+        + mm.perModel.map(m =>
+            '<div class="sn-mc"><div class="nm"><span>' + esc(m.code) + '</span><span>❄ ' + fa(m.totSnow, 1) + '</span></div>'
+            + '<div class="sb">جمعه: ' + (m.friTmax != null ? dispT(m.friTmax) : '—') + ' / ' + (m.friTmin != null ? dispT(m.friTmin) : '—') + tUnit() + '</div>'
+            + '</div>'
+          ).join('')
+        + '</div>';
+    } else {
+      h += '<div class="note">دادهٔ چندمدلی برای این افق زمانی محدود بود و محاسبه بر پایهٔ مدل اصلی با ارتفاع DEM انجام شده است.</div>';
+    }
+    h += '</div></div>';
+
+    return h;
+  }
+
+  function renderCompareView(fri){
+    const spots = allSpots();
+    const filterPills = [
+      ['all', 'همه (' + fa(spots.length) + ')'],
+      ['group', 'مختصات گروه ★'],
+      ['javaherdeh', 'جواهرده'],
+      ['dalkhani', 'دالخانی'],
+      ['dohezar', 'دوهزار'],
+      ['sehezar', 'سه‌هزار'],
+      ['custom', 'دلخواه']
+    ];
+    let h = '<div class="sn-cmp-head">'
+      + '<div style="font-size:14px;font-weight:900;color:#eef6ff">⚖️ رتبه‌بندی همهٔ لوکیشن‌ها برای ' + esc(fri.jalaliFull) + '</div>'
+      + '<div style="display:flex;gap:6px">'
+      + '<button type="button" class="sn-btn" data-act="cmp-refresh">↻ بروزرسانی همه</button>'
+      + '<button type="button" class="sn-btn pri" data-act="toggle-compare">← نمای تک‌لوکیشن</button>'
+      + '</div></div>';
+
+    h += '<div class="sn-cmp-pills">'
+      + filterPills.map(([k, lbl]) =>
+          '<button type="button" class="sn-pill' + (S.cmpFilter === k ? ' on' : '') + '" data-act="cmp-filter" data-val="' + k + '">' + esc(lbl) + '</button>'
+        ).join('')
+      + '</div>';
+
+    if (S.cmpLoading){
+      const pct = S.cmpTotal > 0 ? Math.min(100, Math.round((S.cmpDone / S.cmpTotal) * 100)) : 15;
+      h += '<div class="sn-prog"><div style="font-size:12px;font-weight:800;color:#d6e9ff">در حال تحلیل ارتفاعات ۴ محور (' + fa(S.cmpDone) + ' از ' + fa(S.cmpTotal) + ')…</div>'
+        + '<div class="sn-prog-bar"><i style="width:' + pct + '%"></i></div></div>';
+    }
+
+    const filtered = spots.filter(sp => {
+      if (S.cmpFilter === 'all') return true;
+      if (S.cmpFilter === 'group') return !!sp.userSpot;
+      return sp.corridor === S.cmpFilter;
+    });
+
+    const rows = [];
+    filtered.forEach(sp => {
+      const rec = S.cache[sp.id];
+      if (!rec) return;
+      const corr = nearestCorridorFor(sp);
+      const A = analyzeSpot(sp, rec, corr ? S.roadCache[corr.id] : null, S.mmCache[sp.id] && S.mmCache[sp.id].models, fri);
+      if (A) rows.push(A);
+    });
+
+    rows.sort((a, b) => (b.sledScore - a.sledScore) || (b.estDepthCm - a.estDepthCm));
+
+    if (!rows.length && !S.cmpLoading){
+      h += '<div class="sn-loading">در این دسته موردی ثبت نشده یا هنوز بارگذاری نشده است.</div>';
+      return h;
+    }
+
+    h += '<div class="sn-cmp-list">';
+    rows.forEach((A, idx) => {
+      const corr = nearestCorridorFor(A.spot);
+      h += '<div class="sn-cmp-row" data-act="pick-from-cmp" data-id="' + esc(A.spot.id) + '">'
+        + '<div class="sn-rank' + (idx < 3 ? ' top' : '') + '">' + fa(idx + 1) + '</div>'
+        + '<div>'
+        + '<div class="sn-cmp-nm">' + (A.spot.userSpot ? '<span style="color:#ffd166">★</span>' : '')
+        + '<span>' + esc(A.spot.name) + '</span>'
+        + '<span class="sn-tag ' + A.depthStatus.tone + '" style="font-size:10px;padding:1.5px 7px">' + fa(A.sledScore) + '/۱۰۰</span>'
+        + '<span class="sn-tag ' + A.roadInfo.tone + '" style="font-size:10px;padding:1.5px 7px">' + esc(A.roadInfo.level === 'mandatory' ? 'زنجیرچرخ الزامی' : A.roadInfo.level === 'recommended' ? 'احتیاط جاده' : 'جاده باز') + '</span>'
+        + '</div>'
+        + '<div class="sn-cmp-sb">' + esc(corr ? corr.short : 'دلخواه') + ' · ' + fa(A.elev) + ' متر · '
+        + A.texture.icon + ' ' + esc(A.texture.label) + ' · ظهر جمعه: ' + fmtRng(A.winPlay.tMin, A.winPlay.tMax) + '</div>'
+        + '</div>'
+        + '<div class="sn-cmp-rt">'
+        + '<div class="sn-cmp-dp">' + fa(A.estDepthCm) + ' <small>سانت</small></div>'
+        + '<div style="font-size:10.5px;color:#9fd8ff">برف هفته: +' + fa(A.futureSnowCm, 1) + '</div>'
+        + '</div></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  function render(fromExternal){
+    const pg = $('pg-snow');
+    if (!pg) return;
+    if (fromExternal && S.drawerOpen){
+      const ae = document.activeElement;
+      if (ae && ae.closest && ae.closest('#sn-drawer')) return;
+    }
+    const spot = getSpot(S.spotId);
+    const fridays = getFridays();
+    const fri = getActiveFriday();
+
+    let h = '<div class="sn-head"><div>'
+      + '<h2>❄️ برف و سرسره جمعه</h2>'
+      + '<div class="sn-sub">پیش‌بینی اختصاصی ارتفاعات ۱۸۰۰+ متر شمال · معیار سرسره: <b>۶۰+ سانت</b> · برنامه <b>۰۶:۰۰ تا ۱۴:۳۰</b></div>'
+      + '</div></div>';
+
+    h += '<div class="sn-bar-top">'
+      + '<div class="sn-sel-wrap"><select class="sn-sel" id="sn-spot-sel" aria-label="انتخاب لوکیشن برف‌بازی">'
+      + renderSpotOptions(spot.id)
+      + '</select></div>'
+      + '<button type="button" class="sn-btn' + (S.drawerOpen ? ' on' : '') + '" data-act="toggle-drawer">+ نقطهٔ دلخواه</button>'
+      + '<button type="button" class="sn-btn' + (S.compareMode ? ' on' : ' pri') + '" data-act="toggle-compare">⚖️ مقایسه همه</button>'
+      + '</div>';
+
+    const leadTxt = fri.offset === 0 ? 'امروز جمعه!' : (fa(fri.offset) + ' روز مانده به جمعه');
+    h += '<div class="sn-fri-row">'
+      + '<button type="button" class="sn-pill' + (S.friIdx === 0 ? ' on' : '') + '" data-act="set-fri" data-val="0">جمعهٔ پیشِ رو (' + esc(fridays[0].jalali) + ')</button>'
+      + '<button type="button" class="sn-pill' + (S.friIdx === 1 ? ' on' : '') + '" data-act="set-fri" data-val="1"' + (fridays[1].inRange ? '' : ' disabled title="بیش از ۱۳ روز آینده (خارج از افق مدل)"') + '>جمعهٔ بعدی (' + esc(fridays[1].jalali) + ')</button>'
+      + '<span class="sn-lead-tag">' + esc(leadTxt) + '</span>'
+      + '</div>';
+
+    h += renderDrawer();
+    h += S.compareMode ? renderCompareView(fri) : renderSingleView(spot, fri);
+    pg.innerHTML = h;
+  }
+
+  function bindOnce(){
+    if (S.inited) return;
+    S.inited = true;
+    try {
+      const last = localStorage.getItem(LS_LAST);
+      if (last && allSpots().some(s => s.id === last)) S.spotId = last;
+    } catch (e){}
+
+    const pg = $('pg-snow');
+    if (!pg) return;
+
+    pg.addEventListener('change', (e) => {
+      if (e.target && e.target.id === 'sn-spot-sel'){
+        S.spotId = e.target.value;
+        S.compareMode = false;
+        try { localStorage.setItem(LS_LAST, S.spotId); } catch (er){}
+        loadSingle(false);
+      }
+    });
+
+    pg.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!btn) return;
+      const act = btn.dataset.act;
+      if (act === 'toggle-drawer'){
+        S.drawerOpen = !S.drawerOpen;
+        render();
+      } else if (act === 'save-custom'){
+        addCustomSpotFromForm();
+      } else if (act === 'use-cur'){
+        useCurrentSiteLoc();
+      } else if (act === 'del-custom'){
+        e.stopPropagation();
+        deleteCustomSpot(btn.dataset.id);
+      } else if (act === 'set-fri'){
+        const idx = Number(btn.dataset.val);
+        if (idx === 0 || (idx === 1 && getFridays()[1].inRange)){
+          S.friIdx = idx;
+          render();
+        }
+      } else if (act === 'refresh'){
+        loadSingle(true);
+      } else if (act === 'copy-leader'){
+        copyLeaderReport();
+      } else if (act === 'toggle-compare'){
+        S.compareMode = !S.compareMode;
+        if (S.compareMode){
+          runCompare(false);
+        } else {
+          if (S.cmpAC){ try { S.cmpAC.abort(); } catch (er){} }
+          S.cmpLoading = false;
+          loadSingle(false);
+        }
+      } else if (act === 'cmp-refresh'){
+        runCompare(true);
+      } else if (act === 'cmp-filter'){
+        S.cmpFilter = btn.dataset.val || 'all';
+        render();
+      } else if (act === 'pick-from-cmp'){
+        const id = btn.dataset.id;
+        if (id){
+          S.spotId = id;
+          S.compareMode = false;
+          if (S.cmpAC){ try { S.cmpAC.abort(); } catch (er){} }
+          S.cmpLoading = false;
+          try { localStorage.setItem(LS_LAST, id); } catch (er){}
+          loadSingle(false);
+        }
+      }
+    });
+  }
+
+  function open(){
+    bindOnce();
+    const wel = $('welcome');
+    if (wel) wel.style.display = 'none';
+    if (S.compareMode) runCompare(false);
+    else loadSingle(false);
+  }
+
+  function leave(){
+    if (S.cmpAC){ try { S.cmpAC.abort(); } catch (e){} S.cmpAC = null; }
+    S.cmpLoading = false;
+  }
+
+  function init(){
+    bindOnce();
+    try {
+      const sp = new URLSearchParams(location.search || '');
+      if ((sp.get('tab') || '').toLowerCase() === 'snow' || location.hash === '#snow'){
+        setTimeout(() => goPage('snow'), 50);
+      }
+    } catch (e){}
+  }
+
+  return {init, open, leave, render};
+})();
+
+window.addEventListener('DOMContentLoaded', () => { boot(); NARUTO.init(); SNOW_LAB.init(); });
 
 </script>
 <noscript>
