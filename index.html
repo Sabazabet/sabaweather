@@ -141,7 +141,14 @@ b{font-weight:800}
 .wic svg{width:100%;height:100%}
 
 /* ───── کاشی‌های «الان» ───── */
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:14px 0 4px}
+.tiles .tile{grid-column:span 2}
+.tiles .tile:nth-child(3n+1):last-child{grid-column:1 / -1}
+.tiles .tile:nth-child(3n+1):nth-last-child(2),
+.tiles .tile:nth-child(3n+2):last-child{grid-column:span 3}
+.tiles .tile:first-child:nth-last-child(4),
+.tiles .tile:first-child:nth-last-child(4) ~ .tile{grid-column:span 3}
+.tiles .tile .tw-bar,.tiles .tile .tw-spec,.tiles .tile .tw-wave{max-width:210px}
 .tile{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 55%),var(--card);border:1px solid rgba(255,255,255,.13);border-radius:17px;padding:12px 8px 11px;text-align:center;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.22)}
 .tile .k{font-size:11.5px;color:var(--mut);font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px}
 .tile .k svg{width:12px;height:12px;opacity:.85}
@@ -235,17 +242,25 @@ b{font-weight:800}
 .summary{background:linear-gradient(135deg,rgba(88,183,245,.09),rgba(139,123,247,.07));
   border:1px solid rgba(88,183,245,.22);border-radius:var(--r);padding:13px 15px;line-height:2;font-size:13px}
 .summary .fin{margin-top:7px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.14);font-size:12.5px;color:#d7e6f9}
-.alerts{display:flex;flex-direction:column;gap:8px}
-.alert{display:flex;align-items:center;gap:11px;border-radius:15px;padding:11px 13px;border:1px solid}
-.alert svg{width:20px;height:20px;flex-shrink:0}
-.alert .tx{font-size:12px;line-height:1.75}
-.alert .tx .tt{font-size:13px;font-weight:800;margin-bottom:1px}
-.alert.mod{background:rgba(255,179,0,.09);border-color:rgba(255,179,0,.35);color:#ffd166}
-.alert.mod svg{color:#ffd166}
-.alert.high{background:rgba(239,83,80,.1);border-color:rgba(239,83,80,.4);color:#ff8a87}
-.alert.high svg{color:#ff8a87}
-.alert.info{background:rgba(79,195,247,.08);border-color:rgba(79,195,247,.3);color:#7fd4ff}
-.alert.info svg{color:#7fd4ff}
+.wx-alerts{display:flex;flex-direction:column;gap:8px}
+.wx-alert{display:flex;align-items:center;gap:11px;border-radius:15px;padding:11px 13px;
+  border:1px solid rgba(110,195,255,.30);background:rgba(13,24,46,.72);color:#e2effd;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 6px 18px rgba(3,8,20,.22)}
+.wx-alert svg{width:20px;height:20px;flex-shrink:0}
+.wx-alert .tx{font-size:12px;line-height:1.75;min-width:0}
+.wx-alert .tx .tt{font-size:13px;font-weight:800;margin-bottom:1px}
+.wx-alert.mod{background:rgba(255,179,0,.13);border-color:rgba(255,179,0,.40);color:#ffd56b}
+.wx-alert.mod svg{color:#ffd56b}
+.wx-alert.high{background:rgba(239,83,80,.14);border-color:rgba(239,83,80,.44);color:#ff9491}
+.wx-alert.high svg{color:#ff9491}
+.wx-alert.info{background:rgba(79,195,247,.12);border-color:rgba(79,195,247,.36);color:#8fdcff}
+.wx-alert.info svg{color:#8fdcff}
+.aq-home-pols{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.aq-home-pols span{font-size:11px;font-weight:700;color:#cfe2f8;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);padding:2.5px 8px;border-radius:9px;white-space:nowrap}
+.aq-home-pols span b{color:#fff}
+.aq-home-adv{font-size:11.5px;color:#b7cbe4;line-height:1.75;margin-top:9px}
 
 /* ───── مترولوگرام ───── */
 .mgram{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 10px 8px}
@@ -1001,7 +1016,7 @@ body.desk .metar-sub{font-size:12px}
 body.desk .metar-chips span{font-size:12px;padding:3.5px 10px}
 
 body.desk .home-side-col{display:flex;flex-direction:column;gap:16px}
-body.desk .tiles{grid-template-columns:repeat(3,1fr);gap:14px;margin:0}
+body.desk .tiles{grid-template-columns:repeat(6,1fr);gap:14px;margin:0}
 body.desk .tile{padding:16px 12px 14px;min-height:140px;border-radius:20px}
 body.desk .tile:hover{border-color:rgba(110,195,255,.32);transform:translateY(-2px)}
 body.desk .tile .k{font-size:13px;gap:6px}
@@ -1032,17 +1047,23 @@ body.desk .hs-arr.prev{right:-12px}
 body.desk .hs-arr.next{left:-12px}
 
 /* ردیف پایین خانه دسکتاپ */
-body.desk .home-bottom{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
-body.desk .home-bottom.single-aux{grid-template-columns:1.5fr 1fr}
+body.desk .home-bottom{display:grid;grid-template-columns:1.32fr 1fr;gap:20px;align-items:stretch}
+body.desk .home-bottom.single-aux{grid-template-columns:1.42fr 1fr}
+body.desk .home-bottom.solo-main{grid-template-columns:1fr}
+body.desk .home-main-col,body.desk .home-aux-col{display:flex;flex-direction:column;min-width:0}
+body.desk .home-main-col .summary{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+body.desk .home-aux-col .aq-home-card{flex:1;display:flex;flex-direction:column;justify-content:center;margin-bottom:0}
+body.desk .home-aux-col .aq-home-adv{font-size:12.5px}
+body.desk .home-aux-col .aq-home-pols span{font-size:12px;padding:3px 10px}
 body.desk .summary{padding:18px 22px;border-radius:22px}
 body.desk .sum-list{gap:8px}
 body.desk .sum-list li{font-size:14.5px;line-height:1.9;padding-inline-start:16px}
 body.desk .sum-list li::before{top:11px;width:6px;height:6px}
 body.desk .summary .fin{font-size:13.5px;margin-top:12px;padding-top:12px}
-body.desk .alert{padding:14px 16px;border-radius:18px}
-body.desk .alert svg{width:24px;height:24px}
-body.desk .alert .tx{font-size:13.5px}
-body.desk .alert .tx .tt{font-size:15px}
+body.desk .wx-alert{padding:14px 16px;border-radius:18px}
+body.desk .wx-alert svg{width:24px;height:24px}
+body.desk .wx-alert .tx{font-size:13.5px}
+body.desk .wx-alert .tx .tt{font-size:15px}
 body.desk .credit{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
   text-align:start;padding:14px 20px;margin:28px 0 4px;border-radius:18px}
 body.desk .credit .a{font-size:14px}
@@ -5274,65 +5295,76 @@ function renderHome(){
       + '</div>';
   });
   h += '</div></div>';
-  /* ردیف پایین: خلاصه + هشدارها + کیفیت هوا */
-  /* هشدارها — بررسی اعتبار هشدار رسمی پیش از چاپ تیتر */
+  /* ردیف پایین: خلاصه + هشدارها + کیفیت هوا — چیدمان متقارن و بدون فضای خالی در همه حالت‌ها */
+  const validAlerts = (Array.isArray(Lc.alerts) ? Lc.alerts : []).filter(a => a && a.title);
   const oaMeta = (ST.data.meta && ST.data.meta.official_alerts) || {items: []};
   const oaVU = (typeof OFFICIAL_ALERTS !== 'undefined' && OFFICIAL_ALERTS.valid_until)
     ? Date.parse(OFFICIAL_ALERTS.valid_until) : NaN;
-  const oaShow = (isNaN(oaVU) || Date.now() <= oaVU) ? (oaMeta.items || []) : [];
-  const hasAlerts = !!(Lc.alerts.length || oaShow.length);
-  h += '<div class="home-bottom' + (hasAlerts ? '' : ' single-aux') + '">';
-  h += '<div class="home-main-col">';
-  if (hasAlerts){
-    h += '<div class="mob-only"><div class="sect"><h2>هشدارها</h2><div class="ln"></div></div><div class="alerts">';
-    Lc.alerts.forEach(a => {
+  const oaShow = (isNaN(oaVU) || Date.now() <= oaVU)
+    ? (Array.isArray(oaMeta.items) ? oaMeta.items : []).filter(o => o && o.title) : [];
+  const hasAlerts = !!(validAlerts.length || oaShow.length);
+  const hasAq = !!(Lc.aq && Lc.aq.aqi != null && Number.isFinite(Lc.aq.aqi));
+  const hasAux = hasAlerts || hasAq;
+
+  const renderAlertItems = () => {
+    let out = '<div class="wx-alerts">';
+    validAlerts.forEach(a => {
       const ic = a.id === 'snow' ? 'snow' : a.id === 'rain' ? 'rain' : a.id === 'storm' ? 'storm'
         : a.id === 'freeze' ? 'thermo' : a.id === 'pdrop' ? 'gauge' : 'wind';
-      h += '<div class="alert ' + a.level + '">' + svgIc(ic)
+      const lvl = (a.level === 'high' || a.level === 'mod' || a.level === 'info') ? a.level : 'mod';
+      out += '<div class="wx-alert ' + lvl + '">' + svgIc(ic)
         + '<div class="tx"><div class="tt">' + a.title + '</div>' + alertShown(a.detail) + '</div></div>';
     });
     oaShow.forEach(o => {
       const chk = o.checked_at || oaMeta.checked_at || '—';
-      h += '<div class="alert info">' + svgIc('info')
+      out += '<div class="wx-alert info">' + svgIc('info')
         + '<div class="tx"><div class="tt">' + o.title + ' (سطح ' + o.level + ')</div>'
         + o.text + '<div style="margin-top:3px;font-size:11px;opacity:.75">بررسی دستی — ' + chk + ' · در صورت گذشت بیش از ۴۸ ساعت، از منابع رسمی تأیید کنید</div></div></div>';
     });
-    h += '</div></div>';
+    return out + '</div>';
+  };
+
+  const botCls = !hasAux ? ' solo-main' : (hasAlerts ? '' : ' single-aux');
+  h += '<div class="home-bottom' + botCls + '">';
+  h += '<div class="home-main-col">';
+  if (hasAlerts){
+    h += '<div class="mob-only"><div class="sect"><h2>هشدارها</h2><div class="ln"></div></div>' + renderAlertItems() + '</div>';
   }
   /* خلاصه گزارش ۲۴ ساعته — v4.9.4: هم‌خوان با پنجرهٔ ۲۴ ساعت آینده از لحظهٔ باز شدن */
   const sum24 = homeSummary24(Lc, n24);
   h += '<div class="sect"><h2>خلاصه ۲۴ ساعت آینده</h2><div class="ln"></div></div>'
     + '<div class="summary">' + fixBidiHtml(sum24.html)
     + '<div class="fin">' + fixBidiHtml(sum24.final) + '</div></div>';
-  h += '</div><div class="home-aux-col">';
-  if (hasAlerts){
-    h += '<div class="desk-block"><div class="sect"><h2>هشدارها</h2><div class="ln"></div></div><div class="alerts">';
-    Lc.alerts.forEach(a => {
-      const ic = a.id === 'snow' ? 'snow' : a.id === 'rain' ? 'rain' : a.id === 'storm' ? 'storm'
-        : a.id === 'freeze' ? 'thermo' : a.id === 'pdrop' ? 'gauge' : 'wind';
-      h += '<div class="alert ' + a.level + '">' + svgIc(ic)
-        + '<div class="tx"><div class="tt">' + a.title + '</div>' + alertShown(a.detail) + '</div></div>';
-    });
-    oaShow.forEach(o => {
-      const chk = o.checked_at || oaMeta.checked_at || '—';
-      h += '<div class="alert info">' + svgIc('info')
-        + '<div class="tx"><div class="tt">' + o.title + ' (سطح ' + o.level + ')</div>'
-        + o.text + '<div style="margin-top:3px;font-size:11px;opacity:.75">بررسی دستی — ' + chk + ' · در صورت گذشت بیش از ۴۸ ساعت، از منابع رسمی تأیید کنید</div></div></div>';
-    });
-    h += '</div></div>';
+  h += '</div>';
+
+  if (hasAux){
+    h += '<div class="home-aux-col">';
+    if (hasAlerts){
+      h += '<div class="desk-block"><div class="sect"><h2>هشدارها</h2><div class="ln"></div></div>' + renderAlertItems() + '</div>';
+    }
+    if (hasAq){
+      const aqPct = Math.max(4, Math.min(100, Math.round((Lc.aq.aqi / 200) * 100)));
+      const topPols = Array.isArray(Lc.aq.pols)
+        ? Lc.aq.pols.filter(p => p && p.short && p.v != null && Number.isFinite(p.v)).slice(0, 3) : [];
+      h += '<div class="sect"><h2>کیفیت هوا</h2><div class="ln"></div></div>'
+        + '<div class="gcard aq-home-card" onclick="goPage(\'health\')" style="cursor:pointer">'
+        + '<div style="display:flex;align-items:center;gap:13px">'
+        + '<div style="font-size:36px;font-weight:900;line-height:1;color:' + Lc.aq.color + '">' + fa(Lc.aq.aqi) + '</div>'
+        + '<div style="flex:1;min-width:0"><div style="font-weight:800">' + Lc.aq.cat
+        + (Lc.aq.dom_fa ? ' · غالب: ' + Lc.aq.dom_fa : '') + '</div>'
+        + '<div style="font-size:11.5px;color:var(--mut);margin-top:3px">' + Lc.aq.trend_note + '</div></div>'
+        + '<div style="color:var(--ac);font-size:18px">‹</div></div>'
+        + (!hasAlerts
+          ? ('<div class="tw-bar" style="width:100%;margin-top:13px"><i style="width:' + aqPct + '%;background:' + Lc.aq.color + '"></i></div>'
+            + '<div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:5px"><span>پاک (۰)</span><span>متوسط (۵۰–۱۰۰)</span><span>ناسالم (۱۵۰+)</span></div>'
+            + (Lc.aq.advice ? '<div class="aq-home-adv">' + Lc.aq.advice + '</div>' : '')
+            + (topPols.length ? '<div class="aq-home-pols">' + topPols.map(p => '<span>' + p.short + ': <b>' + fa(p.v, 1) + '</b></span>').join('') + '</div>' : ''))
+          : '')
+        + '</div>';
+    }
+    h += '</div>';
   }
-  /* کیفیت هوا (کوچک) */
-  if (Lc.aq){
-    h += '<div class="sect"><h2>کیفیت هوا</h2><div class="ln"></div></div>'
-      + '<div class="gcard" onclick="goPage(\'health\')" style="cursor:pointer">'
-      + '<div style="display:flex;align-items:center;gap:13px">'
-      + '<div style="font-size:34px;font-weight:800;color:' + Lc.aq.color + '">' + fa(Lc.aq.aqi) + '</div>'
-      + '<div style="flex:1"><div style="font-weight:800">' + Lc.aq.cat
-      + (Lc.aq.dom_fa ? ' · غالب: ' + Lc.aq.dom_fa : '') + '</div>'
-      + '<div style="font-size:11px;color:var(--mut);margin-top:3px">' + Lc.aq.trend_note + '</div></div>'
-      + '<div style="color:var(--ac);font-size:18px">‹</div></div></div>';
-  }
-  h += '</div></div>';
+  h += '</div>';
 
   /* امضای سازنده */
   h += '<div class="credit">'
